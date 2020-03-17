@@ -35,7 +35,7 @@
    <center>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="169.0" prefWidth="421.0" style="-fx-border-color: brown;" text="The goal is to add the game cells until you have at least one cell with a value of 2048. Move the keyboard arrows in these directions (↑ ↓ ← →) to move and add the game cells." textAlignment="CENTER" textFill="#793101" wrapText="true">
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="208.0" prefWidth="382.0" style="-fx-border-color: brown;" text="The goal is to add the game cells with the same value until you will have at least one cell with a value of 2048. Move the keyboard arrows in these directions (↑ ↓ ← →) to move and add the game cells." textAlignment="CENTER" textFill="#793101" wrapText="true">
                <font>
                   <Font name="Ebrima Bold" size="20.0" />
                </font>
