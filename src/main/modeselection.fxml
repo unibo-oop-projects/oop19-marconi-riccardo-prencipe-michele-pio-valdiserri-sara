@@ -15,13 +15,10 @@
             <Font name="Ebrima Bold" size="64.0" />
          </font>
          <BorderPane.margin>
-            <Insets top="10.0" />
+            <Insets top="20.0" />
          </BorderPane.margin>
       </Label>
    </top>
-   <padding>
-      <Insets top="20.0" />
-   </padding>
    <center>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0" BorderPane.alignment="CENTER">
          <children>

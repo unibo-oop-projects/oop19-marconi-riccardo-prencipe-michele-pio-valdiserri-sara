@@ -13,11 +13,11 @@
          <font>
             <Font name="Ebrima Bold" size="64.0" />
          </font>
+         <BorderPane.margin>
+            <Insets top="20.0" />
+         </BorderPane.margin>
       </Label>
    </top>
-   <padding>
-      <Insets top="20.0" />
-   </padding>
    <bottom>
       <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: red;" text="TURN BACK" BorderPane.alignment="CENTER">
          <BorderPane.margin>
