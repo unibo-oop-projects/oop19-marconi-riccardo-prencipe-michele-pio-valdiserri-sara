@@ -48,7 +48,7 @@
             </Button>
          </children>
          <BorderPane.margin>
-            <Insets bottom="100.0" />
+            <Insets />
          </BorderPane.margin>
       </HBox>
    </center>
