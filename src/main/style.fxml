@@ -13,7 +13,7 @@
    <top>
       <Label alignment="CENTER" text="WELCOME TO 2048" textFill="#793101" BorderPane.alignment="CENTER">
          <font>
-            <Font name="Ebrima Bold" size="50.0" />
+            <Font name="Ebrima Bold" size="64.0" />
          </font>
          <BorderPane.margin>
             <Insets top="20.0" />
