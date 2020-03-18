@@ -1,4 +1,4 @@
-package view.scene;
+package view.sceneLoader;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
