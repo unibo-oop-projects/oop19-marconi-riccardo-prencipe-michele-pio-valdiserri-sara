@@ -1,4 +1,4 @@
-package main;
+package controller.scene;
 
 public class Controller {
 	
