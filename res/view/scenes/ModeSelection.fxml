@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: orange; -fx-border-color: brown;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"  fx:controller="controller.scene.ModeSelectionController">
+<BorderPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: orange; -fx-border-color: brown;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scene.ModeSelectionController">
    <top>
       <Label text="CHOOSE MODE" textFill="#793101" BorderPane.alignment="CENTER">
          <font>
@@ -63,7 +63,7 @@
       </HBox>
    </center>
    <bottom>
-      <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: red;" text="TURN BACK" textAlignment="CENTER" BorderPane.alignment="CENTER">
+      <Button mnemonicParsing="false" onAction="#pressTurnBackCM" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: red;" text="TURN BACK" textAlignment="CENTER" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets bottom="30.0" left="610.0" />
          </BorderPane.margin>
