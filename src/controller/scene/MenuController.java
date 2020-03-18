@@ -21,17 +21,16 @@ public class MenuController{
     @FXML // URL location of the FXML file that was given to the FXMLLoader
     private URL location;
 
+
     @FXML
     void pressHowToPlay(ActionEvent event) throws IOException {
-    	System.out.println("HOWTOPLAY");
-        this.rootPane.getChildren().clear();
+    	this.rootPane.getChildren().clear();
         Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.HOWTOPLAY.getPath()));
         this.rootPane.getChildren().add(root);
     }
 
     @FXML
     void pressModeSelection(ActionEvent event) throws IOException {
-    	System.out.println("MODE");
         this.rootPane.getChildren().clear();
         Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
         this.rootPane.getChildren().add(root);
