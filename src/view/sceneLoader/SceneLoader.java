@@ -1,23 +1,39 @@
 package view.sceneLoader;
 
+import java.io.IOException;
+
 import javafx.application.Application;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 public class SceneLoader extends Application{
-	
-	@Override
-	public void start(Stage primaryStage) {
-		try {
-			Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
-			Scene scene = new Scene(root);
-			//scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
-			primaryStage.setScene(scene);
-			primaryStage.show();
-		} catch(Exception e) {
-			e.printStackTrace();
-		}
-	}
+	 /**
+	   * This field is the main stage of the game.
+	   */
+	  private Stage primaryStage = new Stage();
+
+	  @Override
+	  public void start(final Stage primaryStage) throws IOException {
+	    this.primaryStage.setTitle("2048");
+	    this.primaryStage.initStyle(StageStyle.TRANSPARENT);
+	    showGame();
+	  }
+	  
+	  /**
+	   * This method show the men� of the game.
+	   * @throws IOException if the method fails to save the field.
+	   */
+	  @FXML
+	  private void showGame() throws IOException {
+	    Parent root;
+	    FXMLLoader loader = new FXMLLoader();
+	    loader.setLocation((getClass().getResource(FXMLPath.MAINMENU.getPath())));
+	    root = loader.load();
+	    primaryStage.setScene(new Scene(root));
+	    primaryStage.show();
+	  }
 }
