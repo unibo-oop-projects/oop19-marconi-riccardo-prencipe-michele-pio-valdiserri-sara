@@ -13,7 +13,6 @@ public class SceneLoader extends Application{
 		try {
 			Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
 			Scene scene = new Scene(root);
-			//scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
 			primaryStage.setScene(scene);
 			primaryStage.show();
 		} catch(Exception e) {

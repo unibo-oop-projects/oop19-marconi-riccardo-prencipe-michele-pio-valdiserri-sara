@@ -21,7 +21,6 @@ public class MenuController{
     @FXML // URL location of the FXML file that was given to the FXMLLoader
     private URL location;
 
-
     @FXML
     void pressHowToPlay(ActionEvent event) throws IOException {
     	System.out.println("HOWTOPLAY");
