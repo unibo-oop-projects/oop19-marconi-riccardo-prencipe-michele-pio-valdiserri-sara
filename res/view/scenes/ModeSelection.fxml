@@ -23,7 +23,7 @@
    <center>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" prefHeight="75.0" prefWidth="200.0" style="-fx-background-color: beige;" text="CLASSIC">
+            <Button mnemonicParsing="false" onAction="#pressClassic" prefHeight="75.0" prefWidth="200.0" style="-fx-background-color: beige;" text="CLASSIC">
                <font>
                   <Font name="Ebrima Bold" size="20.0" />
                </font>
@@ -34,7 +34,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button mnemonicParsing="false" prefHeight="75.0" prefWidth="200.0" style="-fx-background-color: yellow;" text="CUSTOM GRID" textAlignment="CENTER" wrapText="true">
+            <Button mnemonicParsing="false" onAction="#pressCustom" prefHeight="75.0" prefWidth="200.0" style="-fx-background-color: yellow;" text="CUSTOM GRID" textAlignment="CENTER" wrapText="true">
                <font>
                   <Font name="Ebrima Bold" size="20.0" />
                </font>
@@ -45,7 +45,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button mnemonicParsing="false" prefHeight="75.0" prefWidth="200.0" style="-fx-background-color: red;" text="ALTERNATIVE">
+            <Button mnemonicParsing="false" onAction="#pressAlternative" prefHeight="75.0" prefWidth="200.0" style="-fx-background-color: red;" text="ALTERNATIVE">
                <font>
                   <Font name="Ebrima Bold" size="20.0" />
                </font>

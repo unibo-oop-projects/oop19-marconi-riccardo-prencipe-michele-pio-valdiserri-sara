@@ -27,7 +27,20 @@ public class ModeSelectionController {
 	        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
 	        this.rootPane.getChildren().add(root);
 	    }
+	    @FXML
+	    void pressAlternative(ActionEvent event) {
 
+	    }
+
+	    @FXML
+	    void pressClassic(ActionEvent event) {
+
+	    }
+
+	    @FXML
+	    void pressCustom(ActionEvent event) {
+
+	    }
 	    @FXML
 	    void initialize() {
 	        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'ModeSelection.fxml'.";
