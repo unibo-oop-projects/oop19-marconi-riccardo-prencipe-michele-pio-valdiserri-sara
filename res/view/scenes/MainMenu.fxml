@@ -23,7 +23,7 @@
    <center>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0" BorderPane.alignment="CENTER">
          <children>
-            <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="250.0" style="-fx-background-color: red;" text="MODE SELECTION" textAlignment="CENTER">
+            <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="250.0" style="-fx-background-color: red;" text="MODE SELECTION" textAlignment="CENTER" onAction="#pressModeSelection">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
