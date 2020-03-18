@@ -5,6 +5,6 @@ import javafx.application.Application;
 public class Main {
 	
 	public static void main(String[] args) {
-		Application.launch(view.scene.SceneLoader.class,args);
+		Application.launch(view.sceneLoader.SceneLoader.class,args);
 	}
 }

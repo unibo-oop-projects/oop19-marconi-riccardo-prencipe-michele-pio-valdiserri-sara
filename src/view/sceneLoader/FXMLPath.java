@@ -1,4 +1,4 @@
-package view.scene;
+package view.sceneLoader;
 
 public enum FXMLPath {
 	/**
@@ -12,7 +12,7 @@ public enum FXMLPath {
     
     HOWTOPLAY("HowToPlay"),
     
-    MODE("ChooseMode");
+    MODE("ModeSelection");
 
   /**
    * This fields save the generic path of the scene.
