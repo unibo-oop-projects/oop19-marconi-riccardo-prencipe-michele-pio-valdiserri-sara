@@ -29,22 +29,22 @@ public class ModeSelectionController {
 	    }
 	    @FXML
 	    void pressAlternative(ActionEvent event) {
-
+	    	//TODO
 	    }
 
 	    @FXML
 	    void pressClassic(ActionEvent event) {
-
+	    	//TODO
 	    }
 
 	    @FXML
 	    void pressCustom(ActionEvent event) {
-
+	    	//TODO
 	    }
 	    @FXML
 	    void initialize() {
 	        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'ModeSelection.fxml'.";
-
+	        //TODO
 	    }
 
 }
