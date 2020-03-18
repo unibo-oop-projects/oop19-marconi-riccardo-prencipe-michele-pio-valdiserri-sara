@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: orange; -fx-border-color: brown;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <Label text="HOW TO PLAY" textFill="#793101" BorderPane.alignment="CENTER">
+         <font>
+            <Font name="Ebrima Bold" size="64.0" />
+         </font>
+         <BorderPane.margin>
+            <Insets top="20.0" />
+         </BorderPane.margin>
+      </Label>
+   </top>
+   <bottom>
+      <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: red;" text="TURN BACK" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="30.0" left="610.0" />
+         </BorderPane.margin>
+         <font>
+            <Font name="Ebrima Bold" size="14.0" />
+         </font>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
+      </Button>
+   </bottom>
+   <center>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="208.0" prefWidth="382.0" style="-fx-border-color: brown;" text="The goal is to add the game cells with the same value until you will have at least one cell with a value of 2048. Move the keyboard arrows in these directions (↑ ↓ ← →) to move and add the game cells." textAlignment="CENTER" textFill="#793101" wrapText="true">
+               <font>
+                  <Font name="Ebrima Bold" size="20.0" />
+               </font>
+               <HBox.margin>
+                  <Insets top="250.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+   </center>
+</BorderPane>
