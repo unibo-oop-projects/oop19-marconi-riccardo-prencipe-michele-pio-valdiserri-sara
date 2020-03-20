@@ -1,1 +1,5 @@
 /* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
+
+.button:hover{
+	-fx-effect: dropshadow(gaussian,white, 10,0,0,0);
+}
