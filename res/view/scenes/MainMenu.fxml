@@ -13,13 +13,16 @@
 
 <BorderPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="900.0" style="-fx-background-color: orange; -fx-border-color: brown;" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scene.MenuController">
    <bottom>
-      <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #ffc500;" text="RANKING" BorderPane.alignment="CENTER">
+      <Button mnemonicParsing="false" prefHeight="60.0" prefWidth="150.0" style="-fx-background-color: #ffc500;" text="RANKING" BorderPane.alignment="CENTER">
          <font>
             <Font name="Ebrima Bold" size="14.0" />
          </font>
          <BorderPane.margin>
             <Insets bottom="30.0" />
          </BorderPane.margin>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
       </Button>
    </bottom>
    <top>
@@ -30,7 +33,7 @@
                   <Font name="Ebrima Bold" size="64.0" />
                </font>
             </Label>
-            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="194.0" fitWidth="206.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/2048.png" />
                </image>
@@ -39,7 +42,7 @@
       </VBox>
    </top>
    <center>
-      <HBox alignment="CENTER" prefHeight="207.0" prefWidth="553.0" spacing="75.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" prefHeight="262.0" prefWidth="898.0" spacing="75.0" BorderPane.alignment="CENTER">
          <children>
             <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" onAction="#pressModeSelection" prefHeight="100.0" prefWidth="250.0" style="-fx-background-color: #ff5959;" text="MODE SELECTION" textAlignment="CENTER">
                <font>
