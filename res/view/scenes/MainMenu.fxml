@@ -49,7 +49,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button alignment="CENTER" mnemonicParsing="false" onAction="#pressHowToPlay" prefHeight="100.0" prefWidth="250.0" style="-fx-background-color: #ffffc9;" text="HOW TO PLAY">
+            <Button alignment="CENTER" mnemonicParsing="false" onAction="#pressHowToPlay" styleClass="BackBtn" prefHeight="100.0" prefWidth="250.0" style="-fx-background-color: #ffffc9;" text="HOW TO PLAY">
                <font>
                   <Font name="Ebrima Bold" size="22.0" />
                </font>

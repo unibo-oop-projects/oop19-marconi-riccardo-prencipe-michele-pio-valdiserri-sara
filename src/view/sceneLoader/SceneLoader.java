@@ -19,6 +19,7 @@ private Stage primaryStage = new Stage();
   public void start(final Stage primaryStage) throws IOException {
 	this.primaryStage.setTitle("2048");
 	this.primaryStage.setResizable(false);
+
 	showGame();
   }
   
