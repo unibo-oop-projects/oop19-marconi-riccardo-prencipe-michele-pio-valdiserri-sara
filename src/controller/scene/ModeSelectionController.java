@@ -41,6 +41,12 @@ public class ModeSelectionController {
 	    void pressCustom(ActionEvent event) {
 	    	//TODO
 	    }
+	    
+	    @FXML
+	    void pressXModeSelection(ActionEvent event) {
+	    	System.exit(0);
+	    }
+	    
 	    @FXML
 	    void initialize() {
 	        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'ModeSelection.fxml'.";

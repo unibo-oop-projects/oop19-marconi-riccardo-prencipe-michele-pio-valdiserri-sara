@@ -28,7 +28,11 @@ public class MenuController{
         Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.HOWTOPLAY.getPath()));
         this.rootPane.getChildren().add(root);
     }
-
+    
+    @FXML
+    void pressXMenu(ActionEvent event) {
+    	System.exit(0);
+    }
     @FXML
     void pressModeSelection(ActionEvent event) throws IOException {
         this.rootPane.getChildren().clear();

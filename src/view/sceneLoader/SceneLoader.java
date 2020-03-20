@@ -8,6 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 public class SceneLoader extends Application{
  /**
@@ -18,6 +19,7 @@ private Stage primaryStage = new Stage();
 @Override
   public void start(final Stage primaryStage) throws IOException {
 	this.primaryStage.setTitle("2048");
+    this.primaryStage.initStyle(StageStyle.TRANSPARENT);
 	showGame();
   }
   

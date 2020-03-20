@@ -27,7 +27,10 @@ public class HowToPlayController {
 	        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
 	        this.rootPane.getChildren().add(root);
 	    }
-
+	    @FXML
+	    void pressXHowToPlay(ActionEvent event) {
+	    	System.exit(0);
+	    }
 	    @FXML
 	    void initialize() {
 	        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'HowToPlay.fxml'.";
