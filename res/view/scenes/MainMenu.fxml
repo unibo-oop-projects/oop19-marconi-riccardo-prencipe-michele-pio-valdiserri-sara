@@ -20,6 +20,9 @@
          <BorderPane.margin>
             <Insets bottom="30.0" />
          </BorderPane.margin>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
       </Button>
    </bottom>
    <top>
@@ -30,7 +33,7 @@
                   <Font name="Ebrima Bold" size="64.0" />
                </font>
             </Label>
-            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="194.0" fitWidth="206.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/2048.png" />
                </image>
@@ -39,7 +42,7 @@
       </VBox>
    </top>
    <center>
-      <HBox alignment="CENTER" prefHeight="207.0" prefWidth="553.0" spacing="75.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" prefHeight="262.0" prefWidth="898.0" spacing="75.0" BorderPane.alignment="CENTER">
          <children>
             <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" onAction="#pressModeSelection" prefHeight="100.0" prefWidth="250.0" style="-fx-background-color: #ff5959;" text="MODE SELECTION" textAlignment="CENTER">
                <font>

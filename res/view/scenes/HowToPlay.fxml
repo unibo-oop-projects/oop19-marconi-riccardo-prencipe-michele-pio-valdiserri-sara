@@ -39,7 +39,7 @@
                   <Image url="@../images/howtoplay.jpg" />
                </image>
             </ImageView>
-            <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="177.0" maxWidth="421.0" prefHeight="177.0" prefWidth="381.0" style="-fx-border-color: brown;" text="The goal is to add the game cells with the same value until you will have at least one cell with a value of 2048. Move the keyboard arrows in these directions (↑ ↓ ← →) to move and add the game cells." textAlignment="CENTER" textFill="#793101" wrapText="true">
+            <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="178.0" maxWidth="550.0" prefHeight="178.0" prefWidth="550.0" style="-fx-border-color: brown;" text="The goal is to add the game cells with the same value until you will have at least one cell with a value of 2048. Move the keyboard arrows in these directions (↑ ↓ ← →) to move and add the game cells. You lose if the table is full and you cannot move cells." textAlignment="CENTER" textFill="#793101" wrapText="true">
                <font>
                   <Font name="Ebrima Bold" size="20.0" />
                </font>
