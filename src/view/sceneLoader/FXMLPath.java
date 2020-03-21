@@ -10,13 +10,15 @@ public enum FXMLPath {
 	/**
      * Fields to manage panels of the game.
      */    
-    HIGHSCORE("HighScore"),
+    RANKING("Ranking"),
     
     MAINMENU("MainMenu"),
     
     HOWTOPLAY("HowToPlay"),
     
-    MODE("ModeSelection");
+    MODE("ModeSelection"),
+	
+	CLASSIC("ClassicGame");
 
 	/** 
 	 * This fields save the generic path of the scene.

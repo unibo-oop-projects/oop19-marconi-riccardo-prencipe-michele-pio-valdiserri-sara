@@ -37,13 +37,15 @@ public class ModeSelectionController {
 	    }
 	    
 	    @FXML
-	    void pressAlternative(ActionEvent event) {
+	    void pressAlternative(ActionEvent event) throws IOException {
 	    	//TODO
 	    }
 
 	    @FXML
-	    void pressClassic(ActionEvent event) {
-	    	//TODO
+	    void pressClassic(ActionEvent event) throws IOException {
+	    	this.rootPane.getChildren().clear();
+	        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.CLASSIC.getPath()));
+	        this.rootPane.getChildren().add(root);
 	    }
 
 	    @FXML

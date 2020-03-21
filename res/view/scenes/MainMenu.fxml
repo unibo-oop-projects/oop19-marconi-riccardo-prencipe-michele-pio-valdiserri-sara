@@ -13,7 +13,7 @@
 
 <BorderPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="900.0" style="-fx-background-color: orange; -fx-border-color: brown;" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scene.MenuController">
    <bottom>
-      <Button mnemonicParsing="false" prefHeight="60.0" prefWidth="150.0" style="-fx-background-color: #ffc500;" text="RANKING" BorderPane.alignment="CENTER">
+      <Button mnemonicParsing="false" prefHeight="60.0" prefWidth="150.0" style="-fx-background-color: #ffc500;" text="RANKING" BorderPane.alignment="CENTER" onAction="#pressRanking">
          <font>
             <Font name="Ebrima Bold" size="14.0" />
          </font>
