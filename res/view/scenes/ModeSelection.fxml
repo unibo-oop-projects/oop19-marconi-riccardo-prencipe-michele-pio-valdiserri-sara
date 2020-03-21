@@ -16,7 +16,7 @@
             <Font name="Ebrima Bold" size="64.0" />
          </font>
          <BorderPane.margin>
-            <Insets top="20.0" />
+            <Insets />
          </BorderPane.margin>
       </Label>
    </top>

@@ -14,19 +14,19 @@
 
 <AnchorPane fx:id="rootPane" prefHeight="700.0" prefWidth="900.0" style="-fx-background-color: orange; -fx-border-color: brown;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scene.ClassicModeController">
    <children>
-      <Pane disable="true" focusTraversable="true" layoutX="240.0" layoutY="227.0" prefHeight="420.0" prefWidth="420.0" style="-fx-background-color: grey;" />
-      <GridPane alignment="CENTER" hgap="10.0" layoutX="250.0" layoutY="239.0" prefHeight="400.0" prefWidth="400.0" vgap="10.0">
+      <Pane disable="true" focusTraversable="true" layoutX="235.0" layoutY="220.0" prefHeight="435.0" prefWidth="430.0" style="-fx-background-color: #cfb178; -fx-border-color: grey;" />
+      <GridPane alignment="CENTER" hgap="10.0" layoutX="250.0" layoutY="239.0" prefHeight="400.0" prefWidth="400.0" vgap="15.0">
         <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="0.0" prefWidth="100.0" />
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="0.0" prefWidth="100.0" />
         </columnConstraints>
         <rowConstraints>
-          <RowConstraints minHeight="0.0" prefHeight="10.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="0.0" prefHeight="15.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="0.0" prefHeight="15.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="15.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="0.0" prefHeight="100.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="0.0" prefHeight="100.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="0.0" prefHeight="100.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="0.0" prefHeight="100.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
             <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="102.0" prefWidth="122.0" style="-fx-border-color: grey; -fx-background-color: beige;" textAlignment="CENTER">
@@ -126,7 +126,7 @@
             <Font name="Ebrima" size="32.0" />
          </font>
       </Text>
-      <Button layoutX="768.0" layoutY="599.0" mnemonicParsing="false" onAction="#pressTurnBackClassicMode" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: red;" text="TURN BACK" textAlignment="CENTER">
+      <Button layoutX="768.0" layoutY="615.0" mnemonicParsing="false" onAction="#pressTurnBackClassicMode" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: red;" text="TURN BACK" textAlignment="CENTER">
          <font>
             <Font name="Ebrima Bold" size="14.0" />
          </font>
@@ -137,7 +137,7 @@
             <Cursor fx:constant="HAND" />
          </cursor>
       </Button>
-      <Button layoutX="768.0" layoutY="532.0" mnemonicParsing="false" onAction="#pressReset" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #fff1bc;" text="RESET" textAlignment="CENTER">
+      <Button layoutX="768.0" layoutY="550.0" mnemonicParsing="false" onAction="#pressReset" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #fff1bc;" text="RESET" textAlignment="CENTER">
          <font>
             <Font name="Ebrima Bold" size="14.0" />
          </font>
@@ -148,5 +148,10 @@
             <Cursor fx:constant="HAND" />
          </cursor>
       </Button>
+      <Text fill="#793101" layoutX="445.0" layoutY="187.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0">
+         <font>
+            <Font name="Ebrima" size="20.0" />
+         </font>
+      </Text>
    </children>
 </AnchorPane>
