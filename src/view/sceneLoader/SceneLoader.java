@@ -8,6 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import view.utils.ImageViewObject;
 
 /**
  * This class start and manage the main menu of the game
@@ -26,6 +27,7 @@ public class SceneLoader extends Application{
 	public void start(final Stage primaryStage) throws IOException {
 		this.primaryStage.setTitle("2048");
 		this.primaryStage.setResizable(false);
+		this.primaryStage.getIcons().add(ImageViewObject.LOGO.getImage());
 		showGame();
 	}
   
