@@ -1,8 +1,6 @@
 package controller.scene;
 
 import java.io.IOException;
-import java.net.URL;
-import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,25 +8,40 @@ import javafx.scene.Parent;
 import javafx.scene.layout.Pane;
 import view.sceneLoader.FXMLPath;
 
+/**
+ * this class manage the main menu of the game
+ * 
+ * @author MARCONI RICCARDO
+ *
+ */
 public class MenuController{	
 	
+	/**
+	 * Field of the scene's panel
+	 */
 	@FXML
 	private Pane rootPane;
 	
-	@FXML // ResourceBundle that was given to the FXMLLoader
-    private ResourceBundle resources;
 
-    @FXML // URL location of the FXML file that was given to the FXMLLoader
-    private URL location;
-
-
+	/**
+     * This method allows to turn to how to play window
+	 * 
+     * @param event
+     * @throws IOException
+    */
     @FXML
     void pressHowToPlay(ActionEvent event) throws IOException {
     	this.rootPane.getChildren().clear();
         Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.HOWTOPLAY.getPath()));
         this.rootPane.getChildren().add(root);
     }
-
+    
+    /**
+     * This method allows to turn to start game window
+	 * 
+     * @param event
+     * @throws IOException
+    */
     @FXML
     void pressModeSelection(ActionEvent event) throws IOException {
         this.rootPane.getChildren().clear();
@@ -36,8 +49,11 @@ public class MenuController{
         this.rootPane.getChildren().add(root);
     }
 
+    /**
+     * This method initialize a root pane if it doesn't exist
+     */
 	@FXML
 	public void initialize() {
-		
+        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'HowToPlay.fxml'.";
 	}
 }

@@ -1,26 +1,32 @@
 package controller.scene;
 
 import java.io.IOException;
-import java.net.URL;
-import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.BorderPane;
 import view.sceneLoader.FXMLPath;
-
+/**
+ * this class manage the how to play scene of the game
+ * 
+ * @author MARCONI RICCARDO
+ *
+ */
 public class HowToPlayController {
 
-	    @FXML
-	    private ResourceBundle resources;
-
-	    @FXML
-	    private URL location;
-
+		/**
+		 * Field of the scene's panel
+		 */
 	    @FXML
 	    private BorderPane rootPane;
 
+	    /**
+	     * This method allows to turn back to main menu 
+ 	     * 
+	     * @param event
+	     * @throws IOException
+	     */
 	    @FXML
 	    void pressTurnBackHTP(ActionEvent event) throws IOException {
 	    	this.rootPane.getChildren().clear();
@@ -28,10 +34,12 @@ public class HowToPlayController {
 	        this.rootPane.getChildren().add(root);
 	    }
 
+	    /**
+	     * This method initialize a root pane if it doesn't exist
+	     */
 	    @FXML
 	    void initialize() {
 	        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'HowToPlay.fxml'.";
-
 	    }
 
 }

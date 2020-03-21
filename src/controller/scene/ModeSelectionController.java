@@ -1,8 +1,6 @@
 package controller.scene;
 
 import java.io.IOException;
-import java.net.URL;
-import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,23 +8,34 @@ import javafx.scene.Parent;
 import javafx.scene.layout.BorderPane;
 import view.sceneLoader.FXMLPath;
 
+/**
+ * This class manage the mode selection scene of the game
+ * 
+ * @author MARCONI RICCARDO
+ *
+ */
 public class ModeSelectionController {
-
-	    @FXML
-	    private ResourceBundle resources;
-
-	    @FXML
-	    private URL location;
-
+		
+	    /**
+	     * Fields to allow user to move window of the game.
+	     */
 	    @FXML
 	    private BorderPane rootPane;
-
+	    
+	    
+	    /**
+	     * This method allows to turn back to main menu 
+ 	     * 
+	     * @param event
+	     * @throws IOException
+	     */
 	    @FXML
 	    void pressTurnBackCM(ActionEvent event) throws IOException {
 	    	this.rootPane.getChildren().clear();
 	        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
 	        this.rootPane.getChildren().add(root);
 	    }
+	    
 	    @FXML
 	    void pressAlternative(ActionEvent event) {
 	    	//TODO
@@ -41,10 +50,13 @@ public class ModeSelectionController {
 	    void pressCustom(ActionEvent event) {
 	    	//TODO
 	    }
+	    
+	    /**
+	     * This method initialize a root pane if it doesn't exist
+	     */
 	    @FXML
 	    void initialize() {
 	        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'ModeSelection.fxml'.";
-	        //TODO
 	    }
 
 }
