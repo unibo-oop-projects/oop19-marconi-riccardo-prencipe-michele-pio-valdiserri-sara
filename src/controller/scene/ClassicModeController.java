@@ -7,7 +7,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.AnchorPane;
 import view.sceneLoader.FXMLPath;
 
 public class ClassicModeController {
@@ -16,7 +16,7 @@ public class ClassicModeController {
      * Fields to allow user to move window of the game.
      */
     @FXML
-    private BorderPane rootPane;
+    private AnchorPane rootPane;
     
     @FXML
     private ResourceBundle resources;
@@ -25,7 +25,7 @@ public class ClassicModeController {
     private URL location;
 
     @FXML
-    void pressReplay(ActionEvent event) {
+    void pressReset(ActionEvent event) {
     	//TODO
     }
 

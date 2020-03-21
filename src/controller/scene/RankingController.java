@@ -5,7 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.AnchorPane;
 import view.sceneLoader.FXMLPath;
 
 public class RankingController {
@@ -14,7 +14,7 @@ public class RankingController {
      * Fields to allow user to move window of the game.
      */
     @FXML
-    private BorderPane rootPane;
+    private AnchorPane rootPane;
     
     
     /**
