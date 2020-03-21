@@ -1,7 +1,6 @@
 package controller.scene;
 
 import java.io.IOException;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -25,7 +24,7 @@ public class RankingController {
      * @throws IOException
      */
     @FXML
-    void pressTurnBackR(ActionEvent event) throws IOException {
+    void pressTurnBackRanking(ActionEvent event) throws IOException {
     	this.rootPane.getChildren().clear();
         Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
         this.rootPane.getChildren().add(root);
