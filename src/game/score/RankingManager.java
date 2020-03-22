@@ -1,4 +1,4 @@
-package model.score;
+package game.score;
 
 public class RankingManager {
 	
