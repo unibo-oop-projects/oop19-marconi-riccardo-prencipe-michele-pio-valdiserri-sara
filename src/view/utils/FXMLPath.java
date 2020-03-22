@@ -1,4 +1,4 @@
-package view.sceneLoader;
+package view.utils;
 
 /**
  * This class create the string path to upload the scene of the game

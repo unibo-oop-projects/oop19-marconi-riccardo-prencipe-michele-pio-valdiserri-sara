@@ -6,7 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.AnchorPane;
-import view.sceneLoader.FXMLPath;
+import view.utils.FXMLPath;
 
 public class RankingController {
 
