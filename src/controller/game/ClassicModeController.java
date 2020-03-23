@@ -1,4 +1,4 @@
-package controller.scene;
+package controller.game;
 
 import java.io.IOException;
 import java.net.URL;
