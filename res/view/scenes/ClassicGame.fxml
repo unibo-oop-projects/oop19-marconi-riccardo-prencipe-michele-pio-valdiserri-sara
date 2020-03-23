@@ -12,7 +12,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane fx:id="rootPane" prefHeight="700.0" prefWidth="900.0" style="-fx-background-color: orange; -fx-border-color: brown;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scene.ClassicModeController">
+<AnchorPane fx:id="rootPane" prefHeight="700.0" prefWidth="900.0" style="-fx-background-color: orange; -fx-border-color: brown;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.game.ClassicModeController">
    <children>
       <Pane disable="true" focusTraversable="true" layoutX="235.0" layoutY="220.0" prefHeight="435.0" prefWidth="430.0" style="-fx-background-color: #cfb178; -fx-border-color: grey;" />
       <GridPane alignment="CENTER" hgap="10.0" layoutX="250.0" layoutY="239.0" prefHeight="400.0" prefWidth="400.0" vgap="15.0">
