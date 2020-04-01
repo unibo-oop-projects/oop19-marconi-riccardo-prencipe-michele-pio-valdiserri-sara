@@ -1,5 +1,61 @@
 package game.logics;
 
-public class Tile {
+import static game.logics.Value._0;
+import static game.logics.Value._2;
+import static game.logics.Value._4;
+import java.lang.Math;
 
+
+/**
+ * this class describe how the tile is made 
+ * 
+ * @author VALDISERRI SARA 
+ *
+ */
+
+public class Tile {
+	
+	private final Value value;
+	
+	public final static Tile TWO = new Tile(_2);
+    public final static Tile FOUR = new Tile(_4);
+
+  
+    public Tile(Value value){
+    	this.value=value;
+    }
+    
+    
+    /**
+     * test the tile is empty or not. empty means it's value field is Value._0.
+     */
+    boolean empty() {
+        return value == _0;
+    }
+
+    /**
+     * This method generate random the value of the new Tile
+     * 
+     */
+    static Tile randomTile() {
+        return Math.random() < 0.3 ? FOUR : TWO;
+    }
+    
+    
+    /**
+     * this method locates the position of the Tile
+     * 
+     * @param x
+     * @param y
+     * @return
+     */
+    Pair<Integer,Integer> position(int x, int y){
+    	Pair<Integer, Integer> p=new Pair<>(x,y);
+    	return p;
+    }
+
+	public Value getValue() {
+		return value;
+	}
+    
 }
