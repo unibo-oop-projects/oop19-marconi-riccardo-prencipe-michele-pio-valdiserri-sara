@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.text.Text;
 import view.utils.FXMLPath;
 
 public class RankingController {
@@ -16,6 +17,10 @@ public class RankingController {
     @FXML
     private AnchorPane rootPane;
     
+
+    @FXML
+    private Text score;
+
     
     /**
      * This method allows to turn back to main menu 
@@ -29,6 +34,8 @@ public class RankingController {
         Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
         this.rootPane.getChildren().add(root);
     }
+    
+    
     
     /**
      * This method initialize a root pane if it doesn't exist
