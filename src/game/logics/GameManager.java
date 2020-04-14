@@ -10,7 +10,6 @@ public class GameManager extends Group{
 	public GameManager(int gridSize) {  //costruttore per la grandezza della griglia di default 4x4
 		board=new GameBoard();
 		this.getChildren().add(board);
-		
 		startGame();
 	}
 	

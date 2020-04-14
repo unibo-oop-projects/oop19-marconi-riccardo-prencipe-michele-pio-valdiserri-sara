@@ -2,7 +2,6 @@ package game.logics;
 
 import controller.game.GameController;
 import javafx.scene.Scene;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
 import view.utils.ImageViewObject;
 
@@ -13,8 +12,9 @@ public class Game2048 extends Stage {
 	public Game2048() {
 		this.setTitle("2048");
 		this.setResizable(false);
-		this.setHeight(400);
-		this.setWidth(400);
+		this.setHeight(700);
+		this.setWidth(900);
+		this.centerOnScreen();
 		this.getIcons().add(ImageViewObject.LOGO.getImage());
 	}
 	
