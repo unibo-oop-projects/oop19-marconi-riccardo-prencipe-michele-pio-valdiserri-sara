@@ -1,10 +1,13 @@
 package controller.scene;
 
 import java.io.IOException;
+
+import game.logics.Game2048;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import view.utils.FXMLPath;
 
@@ -43,9 +46,9 @@ public class ModeSelectionController {
 
 	    @FXML
 	    void pressClassic(ActionEvent event) throws IOException {
-	    	this.rootPane.getChildren().clear();
-	        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.CLASSIC.getPath()));
-	        this.rootPane.getChildren().add(root);
+	    	Button btn = (Button)event.getSource();
+	        btn.getScene().getWindow().hide();
+	        new Game2048().startGame();
 	    }
 
 	    @FXML

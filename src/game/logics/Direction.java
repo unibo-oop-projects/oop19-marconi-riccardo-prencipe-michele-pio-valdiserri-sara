@@ -27,7 +27,7 @@ public enum Direction {
         return "Direction{" + "y=" + y + ", x=" + x + '}' + name();
     }
 
-    protected static Direction valueFor(KeyCode keyCode) {
+    public static Direction valueFor(KeyCode keyCode) {
         return valueOf(keyCode.name());
     }
 }
