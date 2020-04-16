@@ -5,6 +5,9 @@ import static game.logics.Value._2;
 import static game.logics.Value._4;
 import java.lang.Math;
 
+import javafx.geometry.Pos;
+import javafx.scene.control.Label;
+
 
 /**
  * this class describe how the tile is made 
@@ -13,7 +16,7 @@ import java.lang.Math;
  *
  */
 
-public class Tile {
+public class Tile extends Label{
 	
 	private final Value value;
 	
@@ -22,7 +25,15 @@ public class Tile {
 
   
     public Tile(Value value){
-    	this.value=value;
+    	final int squareSize = 100;
+        setMinSize(squareSize, squareSize);
+        setMaxSize(squareSize, squareSize);
+        setPrefSize(squareSize, squareSize);
+        setAlignment(Pos.CENTER);
+
+        this.value = value;
+        setText(""+value.getValue());
+        getStyleClass().addAll("game-label", "game-tile-" + value.getValue());
     }
     
     

@@ -1,8 +1,8 @@
 package view.windows;
 import java.awt.Font;
 
-import org.graalvm.compiler.nodes.calc.LeftShiftNode;
-
+import game.logics.Tile;
+import game.logics.Value;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Background;
@@ -15,10 +15,14 @@ import javafx.scene.text.TextAlignment;
 
 public class GameBoard extends Pane{
 	
-	private static final int ROWS=4;
-	private static final int COLS=4;
+	private int gridSize;
+	private int ROWS;
+	private int COLS;
 	
-	public GameBoard() {
+	public GameBoard(int gridSize) {
+		this.gridSize=gridSize;
+		this.ROWS=gridSize;
+		this.COLS=gridSize;
 		setBackgroundColor();
 		setGrid();
 	}
@@ -53,8 +57,8 @@ public class GameBoard extends Pane{
 	}
 
 	public void startGame() {
-		// TODO Auto-generated method stub
-		
+		Tile tile=new Tile(Value._1024);
+		this.getChildren().add(tile);
 	}
 		
 }

@@ -8,7 +8,7 @@ public class GameManager extends Group{
 	private GameBoard board;
 	
 	public GameManager(int gridSize) {  //costruttore per la grandezza della griglia di default 4x4
-		board=new GameBoard();
+		board=new GameBoard(gridSize);
 		this.getChildren().add(board);
 		startGame();
 	}
@@ -17,14 +17,16 @@ public class GameManager extends Group{
 		board.startGame();
 	}
 
+	private void initGrid() {
+		
+	}
 	
 	public void move(Direction direction) {
 		// TODO 
 	}
 
 	public void quitGame() {
-		// TODO Auto-generated method stub
-		
+		System.exit(0);
 	}
 
 	
