@@ -1,10 +1,15 @@
 package view.windows;
 import java.awt.Font;
 
+import javax.swing.JButton;
+
+import com.sun.javafx.text.TextLine;
+
 import game.logics.Tile;
 import game.logics.Value;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.control.OverrunStyle;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
@@ -18,31 +23,60 @@ public class GameBoard extends Pane{
 	private int gridSize;
 	private int ROWS;
 	private int COLS;
+	private static int cellsDim=90;
 	
 	public GameBoard(int gridSize) {
 		this.gridSize=gridSize;
 		this.ROWS=gridSize;
 		this.COLS=gridSize;
 		setBackgroundColor();
+		setTitle();
+		setScore();
 		setGrid();
+		setTurnBack();
+	}
+
+	private void setTurnBack() {
+		JButton turnBack= new JButton();
+		turnBack.setSize(100, 40);
+		turnBack.setLocation(768, 615);
+	}
+
+	private void setScore() {
+		Label score = new Label();
+		score.setText("SCORE:");
+		score.getStyleClass().add("game-score");
+		score.autosize();
+		score.setLayoutY(90);
+		score.setLayoutX(390);
+		this.getChildren().add(score);
+	}
+
+	private void setTitle() {
+		Label title = new Label();
+		title.setText("CLASSIC MODE");
+		title.getStyleClass().add("game-title");
+		title.autosize();
+		title.setLayoutX((210));
+		title.setTextAlignment(TextAlignment.CENTER);
+		this.getChildren().add(title);
 	}
 
 	private void setGrid() {
 		GridPane grid = new GridPane();
-		grid.setGridLinesVisible(true);
-		grid.setPrefSize(ROWS*100, ROWS*100);
-		grid.setLayoutX(250);
-		grid.setLayoutY(250);
+		grid.setPrefSize(COLS*50, ROWS*50);
+		grid.getStyleClass().add(".game-grid");
 		Rectangle cells;
 		for (int i=0; i<ROWS; i++) {
 			for (int j=0; j<COLS; j++) {
 				cells = new Rectangle();
-				cells.setWidth(100);
-				cells.setHeight(100);
-				cells.setFill(Color.valueOf("beige"));
+				cells.getStyleClass().add("game-grid-cell");
 				grid.add(cells,i,j);
 			}			
 		}
+		grid.setLayoutX((885 - cellsDim*COLS)/2);
+		grid.setLayoutY(200);
+		grid.setGridLinesVisible(true);
 		this.getChildren().add(grid);
 	}
 
@@ -57,8 +91,6 @@ public class GameBoard extends Pane{
 	}
 
 	public void startGame() {
-		Tile tile=new Tile(Value._1024);
-		this.getChildren().add(tile);
 	}
 		
 }

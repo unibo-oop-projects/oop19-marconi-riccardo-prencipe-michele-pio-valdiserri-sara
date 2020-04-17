@@ -18,9 +18,18 @@
     -fx-font-size: 13px;
     -fx-text-fill: #eee4da;
 }
+
+.game-title {	
+    -fx-font-size: 64px;
+	-fx-text-fill: #793101;
+	-fx-font-weight: bold;
+	-fx-font-family: Ebrima;
+	
+}
 .game-score {
-    -fx-font-size: 25px;
-    -fx-text-fill: white;
+    -fx-font-size: 32px;
+	-fx-text-fill: #793101;
+	-fx-font-family: Ebrima;
 }
 .game-points {
     -fx-font-size: 25px;
@@ -40,13 +49,13 @@
 .game-grid {
     -fx-background-color: #bbada0; 
     -fx-background-radius: 3;
-    -fx-border-radius: 3;
+    -fx-border-radius: 10; 
 }
 .game-grid-cell {
-    -fx-fill: #cdc1b4;
-    -fx-stroke-width: 14px;
-    -fx-stroke-type: centered;
-    -fx-stroke: #BBADA0;
+    -fx-fill: black;
+    -fx-stroke-width: 90px;
+    -fx-border-width: 5; 
+    -fx-stroke: beige;
 }
 
 .game-label {
@@ -55,10 +64,6 @@
     -fx-font-family: 'Clear Sans Bold';
 }
 
-.game-title {
-    -fx-font-size: 80px;
-    -fx-text-fill: #776e65;
-}
 .game-subtitle {
     -fx-font-size: 40px;
     -fx-text-fill: #f2b179; 
@@ -348,4 +353,8 @@ SVG ICONS https://icomoon.io/app/
 #mQuit:pressed {
     -fx-translate-y: 2px;
     -fx-effect: dropshadow(gaussian,derive(-fx-focus-color,-20%),10,0.5,0,0);
+}
+
+.game-cells{
+		-fx-background-color: beige;
 }

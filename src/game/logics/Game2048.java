@@ -20,8 +20,7 @@ public class Game2048 extends Stage{
 	
 	public void startGame() {
 		this.gameController=new GameController();
-		Scene scene=new Scene(gameController);
-		
+		Scene scene=new Scene(gameController);		
 		scene.getStylesheets().add("view/style/style.css");
 		this.setScene(scene);
 		this.show();
