@@ -14,12 +14,9 @@
     -fx-background-radius: 3;
     -fx-border-radius: 3;
 }
-.game-titScore {
-    -fx-font-size: 13px;
-    -fx-text-fill: #eee4da;
-}
 
-.game-title {	
+.game-title {
+	-fx-float: center;
     -fx-font-size: 64px;
 	-fx-text-fill: #793101;
 	-fx-font-weight: bold;
@@ -27,47 +24,41 @@
 	
 }
 .game-score {
+	-fx-float: center;
     -fx-font-size: 32px;
 	-fx-text-fill: #793101;
 	-fx-font-family: Ebrima;
 }
+
 .game-points {
     -fx-font-size: 25px;
     -fx-text-fill: rgba(119, 110, 101, 0.9);
 }
-.game-time {
-    -fx-font-size: 14px;
-    -fx-text-fill: #bbada0;
-}
-.game-backGrid {
-    -fx-background-color: #bbada0;
-    -fx-border-color: #bbada0; 
-    -fx-border-width: 2; 
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
-}
+
 .game-grid {
-    -fx-background-color: #bbada0; 
-    -fx-background-radius: 3;
-    -fx-border-radius: 10; 
+     display: grid;
+	 grid-gap: 500px;
+	 background-color: #2196F3;
 }
 .game-grid-cell {
     -fx-fill: black;
     -fx-stroke-width: 90px;
     -fx-border-width: 5; 
     -fx-stroke: beige;
+     margin-down: 100;
+}
+.turnback-button{		
+    -fx-background-color: red;
+    -fx-font-size: 14px;
+	-fx-font-family: Ebrima;
+	-fx-font-weight: bold;
 }
 
-.game-label {
-    -fx-font-smoothing-type: lcd;
-    -fx-smooth: true;
-    -fx-font-family: 'Clear Sans Bold';
-}
-
-.game-subtitle {
-    -fx-font-size: 40px;
-    -fx-text-fill: #f2b179; 
-    -fx-effect: dropshadow( three-pass-box, rgba(243, 215, 116, 1), 10, 0.5, 0, 0 );
+.reset-button{		
+    -fx-background-color: beige;
+    -fx-font-size: 14px;
+	-fx-font-family: Ebrima;
+	-fx-font-weight: bold;
 }
 
 .game-overlay {

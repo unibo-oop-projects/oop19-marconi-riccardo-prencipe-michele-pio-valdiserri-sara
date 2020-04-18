@@ -8,6 +8,7 @@ import com.sun.javafx.text.TextLine;
 import game.logics.Tile;
 import game.logics.Value;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.OverrunStyle;
 import javafx.scene.layout.Background;
@@ -33,13 +34,25 @@ public class GameBoard extends Pane{
 		setTitle();
 		setScore();
 		setGrid();
-		setTurnBack();
+		setButtons();
 	}
 
-	private void setTurnBack() {
-		JButton turnBack= new JButton();
-		turnBack.setSize(100, 40);
-		turnBack.setLocation(768, 615);
+	private void setButtons() {
+		Button turnBack= new Button();
+		turnBack.setPrefSize(100, 40);
+		turnBack.setLayoutX(768);
+		turnBack.setLayoutY(595);		
+		turnBack.setText("TURN BACK");
+		turnBack.getStyleClass().add("turnback-button");
+		this.getChildren().add(turnBack);
+		
+		Button reset= new Button();
+		reset.setPrefSize(100, 40);
+		reset.setLayoutX(768);
+		reset.setLayoutY(530);		
+		reset.setText("RESET");
+		reset.getStyleClass().add("reset-button");
+		this.getChildren().add(reset);
 	}
 
 	private void setScore() {
@@ -65,7 +78,6 @@ public class GameBoard extends Pane{
 	private void setGrid() {
 		GridPane grid = new GridPane();
 		grid.setPrefSize(COLS*50, ROWS*50);
-		grid.getStyleClass().add(".game-grid");
 		Rectangle cells;
 		for (int i=0; i<ROWS; i++) {
 			for (int j=0; j<COLS; j++) {
@@ -76,6 +88,7 @@ public class GameBoard extends Pane{
 		}
 		grid.setLayoutX((885 - cellsDim*COLS)/2);
 		grid.setLayoutY(200);
+		grid.getStyleClass().add("game-grid");
 		grid.setGridLinesVisible(true);
 		this.getChildren().add(grid);
 	}
