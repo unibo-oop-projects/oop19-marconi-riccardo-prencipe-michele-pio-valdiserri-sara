@@ -1,30 +1,20 @@
 package view.windows;
-import java.awt.Font;
 
-import javax.swing.JButton;
-
-import com.sun.javafx.text.TextLine;
-
-import game.logics.Tile;
-import game.logics.Value;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.OverrunStyle;
-import javafx.scene.layout.Background;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.text.TextAlignment;
 
 public class GameBoard extends Pane{
 	
 	private int gridSize;
 	private int ROWS;
 	private int COLS;
-	private static int cellsDim=90;
+	private static int cellsDim=90;	
 	
 	public GameBoard(int gridSize) {
 		this.gridSize=gridSize;
@@ -33,8 +23,20 @@ public class GameBoard extends Pane{
 		setBackgroundColor();
 		setTitle();
 		setScore();
+		setPoints();
 		setGrid();
 		setButtons();
+	}
+
+	private void setPoints() {
+		Label points = new Label();
+		points.setText("0");
+		points.setAlignment(Pos.CENTER);
+		points.getStyleClass().add("game-points");
+		points.setPrefSize(100, 70);
+		points.setLayoutY(120);
+		points.setLayoutX((885/2)-50);
+		this.getChildren().add(points);
 	}
 
 	private void setButtons() {
@@ -58,26 +60,27 @@ public class GameBoard extends Pane{
 	private void setScore() {
 		Label score = new Label();
 		score.setText("SCORE:");
+		score.setAlignment(Pos.CENTER);
 		score.getStyleClass().add("game-score");
-		score.autosize();
-		score.setLayoutY(90);
-		score.setLayoutX(390);
+		score.setPrefSize(200, 100);
+		score.setLayoutY(55);
+		score.setLayoutX((885/2)-100);
 		this.getChildren().add(score);
 	}
 
 	private void setTitle() {
 		Label title = new Label();
 		title.setText("CLASSIC MODE");
+		title.setAlignment(Pos.CENTER);
+		title.setPrefSize(500, 75);
 		title.getStyleClass().add("game-title");
-		title.autosize();
-		title.setLayoutX((210));
-		title.setTextAlignment(TextAlignment.CENTER);
+		title.setLayoutX(((885/2)-250));
 		this.getChildren().add(title);
 	}
 
 	private void setGrid() {
 		GridPane grid = new GridPane();
-		grid.setPrefSize(COLS*50, ROWS*50);
+		grid.setMaxSize(COLS*50, ROWS*50);
 		Rectangle cells;
 		for (int i=0; i<ROWS; i++) {
 			for (int j=0; j<COLS; j++) {

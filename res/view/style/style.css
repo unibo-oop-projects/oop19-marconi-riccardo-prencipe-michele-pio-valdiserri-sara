@@ -16,36 +16,33 @@
 }
 
 .game-title {
-	-fx-float: center;
     -fx-font-size: 64px;
 	-fx-text-fill: #793101;
 	-fx-font-weight: bold;
 	-fx-font-family: Ebrima;
-	
 }
 .game-score {
-	-fx-float: center;
     -fx-font-size: 32px;
 	-fx-text-fill: #793101;
 	-fx-font-family: Ebrima;
 }
 
 .game-points {
-    -fx-font-size: 25px;
-    -fx-text-fill: rgba(119, 110, 101, 0.9);
+    -fx-font-size: 32px;
+	-fx-text-fill: #793101;
+	-fx-font-family: Ebrima;
 }
 
-.game-grid {
-     display: grid;
-	 grid-gap: 500px;
-	 background-color: #2196F3;
+.game-grid { 
+	-fx-grid-template-columns: 90px 90px 90px 90px;
+  	-fx-grid-template-rows: 90px 90px 90px 90px; 
+	-fx-column-gap: 10px;
+  	-fx-row-gap: 10px;
 }
 .game-grid-cell {
     -fx-fill: black;
     -fx-stroke-width: 90px;
-    -fx-border-width: 5; 
     -fx-stroke: beige;
-     margin-down: 100;
 }
 .turnback-button{		
     -fx-background-color: red;
