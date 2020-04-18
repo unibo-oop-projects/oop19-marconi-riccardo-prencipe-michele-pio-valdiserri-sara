@@ -34,10 +34,6 @@
 }
 
 .game-grid { 
-	-fx-grid-template-columns: 90px 90px 90px 90px;
-  	-fx-grid-template-rows: 90px 90px 90px 90px; 
-	-fx-column-gap: 10px;
-  	-fx-row-gap: 10px;
 }
 .game-grid-cell {
     -fx-fill: black;
