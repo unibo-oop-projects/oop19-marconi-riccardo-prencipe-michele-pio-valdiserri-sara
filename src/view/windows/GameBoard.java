@@ -1,14 +1,25 @@
 package view.windows;
 
+import java.awt.Insets;
+
+import game.logics.Tile;
+import game.logics.Value;
 import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
+
 
 public class GameBoard extends Pane{
 	
@@ -16,6 +27,7 @@ public class GameBoard extends Pane{
 	private int ROWS;
 	private int COLS;
 	private static int cellsDim=90;	
+	private Group gridGroup;
 	
 	public GameBoard(int gridSize) {
 		this.gridSize=gridSize;
@@ -25,7 +37,7 @@ public class GameBoard extends Pane{
 		setTitle();
 		setScore();
 		setPoints();
-		setGrid();
+		createGrid();
 		setButtons();
 	}
 
@@ -78,28 +90,42 @@ public class GameBoard extends Pane{
 		title.setLayoutX(((885/2)-250));
 		this.getChildren().add(title);
 	}
-
-	private void setGrid() {
-		GridPane grid = new GridPane();
-		grid.setMaxSize(COLS*50, ROWS*50);
-		grid.setAlignment(Pos.CENTER);
-		Rectangle cells;
-		for (int i=1; i<ROWS; i++) {
-			for (int j=1; j<COLS; j++) {
-				cells = new Rectangle();
-				cells.getStyleClass().add("game-grid-cell");
-				grid.add(cells,i,j);
-			}			
-		}
-		grid.setLayoutX((885 - cellsDim*(COLS-1))/2);
-		grid.setLayoutY(270);
-		grid.getStyleClass().add("game-grid");
-		grid.setGridLinesVisible(true);
-		this.getChildren().add(grid);
+	
+	private Rectangle createCell(int i, int j) {
+        var cell = new Rectangle(i * cellsDim, j * cellsDim, cellsDim,cellsDim);
+        cell.getStyleClass().add("game-grid-cell");
+        return cell;
 	}
 
+    private void createGrid() {
+        gridGroup=new Group();
+        var vBox=new VBox();
+    	for(int i=0;i<ROWS;i++) {
+    		for(int j=0;j<ROWS;j++) {
+    			gridGroup.getChildren().add(createCell(j,i));
+    		}
+    	}
+
+        gridGroup.setManaged(false);
+        gridGroup.setLayoutX(0);
+        gridGroup.setLayoutY(0);
+
+        var hBottom = new HBox();
+        hBottom.getStyleClass().add("game-backGrid");
+        hBottom.setMinSize(450,450);
+        hBottom.setPrefSize(450, 450);
+        hBottom.setMaxSize(450, 450);
+        hBottom.getChildren().add(gridGroup);
+
+        vBox.getChildren().add(hBottom);
+        vBox.setLayoutX(200);
+        vBox.setLayoutY(300);
+        this.getChildren().add(vBox);
+    }
+	
+
 	private void setBackgroundColor() {
-		Rectangle background = new Rectangle();
+		Rectangle background=new Rectangle();
 		background.setLayoutX(0);
 		background.setWidth(885);
 		background.setHeight(662);		
@@ -108,7 +134,13 @@ public class GameBoard extends Pane{
 		this.getChildren().add(background);
 	}
 
+	
+	
 	public void startGame() {
+		Tile tile=new Tile(Value._1024);
+		tile.setLayoutX(100);
+		tile.setLayoutY(100);
+		gridGroup.getChildren().add(tile);
 	}
 		
 }
