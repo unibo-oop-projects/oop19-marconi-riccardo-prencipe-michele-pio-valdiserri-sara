@@ -27,7 +27,7 @@ public class GameBoard extends Pane{
 	private int gridSize;
 	private int ROWS;
 	private int COLS;
-	private static int cellsDim=90;	
+	private static int cellsDim=100;	
 	private Group gridGroup;
 	
 	public GameBoard(int gridSize) {
@@ -119,8 +119,8 @@ public class GameBoard extends Pane{
         hBottom.getChildren().add(gridGroup);
 
         vBox.getChildren().add(hBottom);
-        vBox.setLayoutX(262);
-        vBox.setLayoutY(270);
+        vBox.setLayoutX((885-cellsDim*ROWS)/2);
+        vBox.setLayoutY(225);
         this.getChildren().add(vBox);
     }
 	
