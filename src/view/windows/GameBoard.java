@@ -112,14 +112,15 @@ public class GameBoard extends Pane{
 
         var hBottom = new HBox();
         hBottom.getStyleClass().add("game-backGrid");
+        
         hBottom.setMinSize(450,450);
         hBottom.setPrefSize(450, 450);
         hBottom.setMaxSize(450, 450);
         hBottom.getChildren().add(gridGroup);
 
         vBox.getChildren().add(hBottom);
-        vBox.setLayoutX(200);
-        vBox.setLayoutY(300);
+        vBox.setLayoutX(262);
+        vBox.setLayoutY(270);
         this.getChildren().add(vBox);
     }
 	
@@ -138,8 +139,6 @@ public class GameBoard extends Pane{
 	
 	public void startGame() {
 		Tile tile=new Tile(Value._1024);
-		tile.setLayoutX(100);
-		tile.setLayoutY(100);
 		gridGroup.getChildren().add(tile);
 	}
 		

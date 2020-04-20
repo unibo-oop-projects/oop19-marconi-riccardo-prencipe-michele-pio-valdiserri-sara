@@ -9,7 +9,7 @@ import game.logics.Direction;
 
 public class GameController extends Pane{
 	
-	private final static int GRID_SIZE=5;
+	private final static int GRID_SIZE=4;
 	
 	private GameManager gameManager;
 	
