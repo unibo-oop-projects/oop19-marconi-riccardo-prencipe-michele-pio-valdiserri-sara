@@ -25,7 +25,7 @@ public class Tile extends Label{
 
   
     public Tile(Value value){
-    	final int squareSize = 100;
+    	final int squareSize = 90;
         setMinSize(squareSize, squareSize);
         setMaxSize(squareSize, squareSize);
         setPrefSize(squareSize, squareSize);

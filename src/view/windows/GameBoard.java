@@ -9,6 +9,7 @@ import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderStroke;
 import javafx.scene.layout.ColumnConstraints;
@@ -112,7 +113,6 @@ public class GameBoard extends Pane{
 
         var hBottom = new HBox();
         hBottom.getStyleClass().add("game-backGrid");
-        
         hBottom.setMinSize(450,450);
         hBottom.setPrefSize(450, 450);
         hBottom.setMaxSize(450, 450);
