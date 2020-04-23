@@ -1,7 +1,10 @@
 package controller.game;
 
 import game.logics.GameManager;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
+
+import java.awt.event.KeyEvent;
 
 import game.logics.Direction;
 
@@ -9,7 +12,8 @@ public class GameController extends Pane {
 	
 	private final static int GRID_SIZE=4;
 	private boolean isKeyPressed=false;
-	private GameManager gameManager;
+	private GameManager gameManager;	
+	private KeyCode control=KeyCode.CONTROL;
 	
 	public GameController() {
         gameManager = new GameManager(GRID_SIZE);
@@ -37,6 +41,12 @@ public class GameController extends Pane {
 		
 		this.setOnKeyReleased(ke->{
 			isKeyPressed=false;
+		});
+		
+		this.setOnKeyTyped(e ->{
+			if(isKeyPressed) {
+				//TODO
+			}
 		});
 	}
 
