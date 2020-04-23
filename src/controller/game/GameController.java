@@ -2,25 +2,20 @@ package controller.game;
 
 import game.logics.GameManager;
 import javafx.scene.layout.Pane;
-
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-
-
 import game.logics.Direction;
 
-public class GameController extends Pane implements KeyListener{
+
+public class GameController extends Pane {
 	
 	private final static int GRID_SIZE=4;
 	private boolean isKeyPressed;
 	private GameManager gameManager;
-	private Direction currentDirection = null;
 	
 	public GameController() {
         gameManager = new GameManager(GRID_SIZE);
         getChildren().add(gameManager);
+		this.addKeyListener();
     }
-
 
     private void move(Direction direction) {
         gameManager.move(direction);
@@ -29,40 +24,26 @@ public class GameController extends Pane implements KeyListener{
 	public GameManager getGameManager() {
 		return gameManager;
 	}
-
-
-	@Override
-	public void keyTyped(KeyEvent e) { }
-
-	@Override
-	public void keyPressed(KeyEvent e) {
-		 if (!isKeyPressed) {
-		      isKeyPressed = true;
-		      if(e.equals(KeyEvent.VK_U)) {
-				gameManager.move(Direction.UP);
-				currentDirection=Direction.UP;
+	
+	private void addKeyListener() {
+		
+		gameManager.getScene().setOnKeyPressed(e -> {			
+			if (!isKeyPressed) {
+			      isKeyPressed = true;
+			      switch(e.getCode()) {			      
+			      	case Q: gameManager.quitGame(); break;
+			      	case UP: move(Direction.UP); break;
+			      	case DOWN: move(Direction.DOWN); break;
+			      	case LEFT: move(Direction.LEFT); break;
+			      	case RIGHT: move(Direction.RIGHT); break;
+			      	default: System.out.println("Premere un tasto"); break;
+			      }
 			}
-			if(e.equals(KeyEvent.VK_DOWN)) {
-				gameManager.move(Direction.DOWN);
-				currentDirection=Direction.DOWN;
-			}
-			if(e.equals(KeyEvent.VK_LEFT)) {
-				gameManager.move(Direction.LEFT);
-				currentDirection=Direction.LEFT;
-			}
-			if(e.equals(KeyEvent.VK_RIGHT)) {
-				gameManager.move(Direction.RIGHT);
-				currentDirection=Direction.RIGHT;
-			}
-		}
-	}
-
-	@Override
-	public void keyReleased(KeyEvent e) {
-		if(currentDirection != null) {
-			isKeyPressed=false;
-			currentDirection = null;
-			gameManager.move(null);
-		}
+		});		
+		
+		gameManager.getScene().setOnKeyReleased(e -> {
+				isKeyPressed=false;
+		});
+		
 	}
 }
