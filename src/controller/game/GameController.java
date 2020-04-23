@@ -4,8 +4,6 @@ import game.logics.GameManager;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
 
-import java.awt.event.KeyEvent;
-
 import game.logics.Direction;
 
 public class GameController extends Pane {
@@ -28,12 +26,12 @@ public class GameController extends Pane {
 				isKeyPressed=true;
 				switch(e.getCode()) {
 				
-				case ESCAPE: gameManager.quitGame();System.out.println("tasto premuto " + e.getCode());break;
-				case S: move(Direction.DOWN);System.out.println("tasto premuto " + e.getCode());break;
-				case D: move(Direction.RIGHT);System.out.println("tasto premuto " + e.getCode());break;
-				case A: move(Direction.LEFT);System.out.println("tasto premuto " + e.getCode());break;
-				case W: move(Direction.UP);System.out.println("tasto premuto " + e.getCode());break;
-				default: System.out.println("tasto premuto " + e.getCode() + " premi le freccie per muoverti");
+				case ESCAPE: gameManager.quitGame();System.out.println("Hai premuto " + e.getCode());break;
+				case S: move(Direction.DOWN);System.out.println("Hai premuto " + e.getCode());break;
+				case D: move(Direction.RIGHT);System.out.println("Hai premuto " + e.getCode());break;
+				case A: move(Direction.LEFT);System.out.println("Hai premuto " + e.getCode());break;
+				case W: move(Direction.UP);System.out.println("Hai premuto " + e.getCode());break;
+				default: System.out.println("Tasto errato: " + e.getCode() + " usa 'A' 'W' 'S' 'D' per muovere la griglia");
 				
 				}
 			}			
