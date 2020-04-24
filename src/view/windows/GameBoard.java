@@ -1,19 +1,11 @@
 package view.windows;
 
-import java.awt.Insets;
-
 import game.logics.Tile;
 import game.logics.Value;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.Border;
-import javafx.scene.layout.BorderStroke;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -27,6 +19,8 @@ public class GameBoard extends Pane{
 	private int gridSize;
 	private int ROWS;
 	private int COLS;
+	public static final int SCREEN_WIDTH = 885;
+	public static final int SCREEN_HEIGTH = 662;
 	private static int cellsDim=100;	
 	private Group gridGroup;
 	
@@ -49,7 +43,7 @@ public class GameBoard extends Pane{
 		points.getStyleClass().add("game-points");
 		points.setPrefSize(100, 70);
 		points.setLayoutY(120);
-		points.setLayoutX((885/2)-50);
+		points.setLayoutX((SCREEN_WIDTH/2)-50);
 		this.getChildren().add(points);
 	}
 
@@ -78,7 +72,7 @@ public class GameBoard extends Pane{
 		score.getStyleClass().add("game-score");
 		score.setPrefSize(200, 100);
 		score.setLayoutY(55);
-		score.setLayoutX((885/2)-100);
+		score.setLayoutX((SCREEN_WIDTH/2)-100);
 		this.getChildren().add(score);
 	}
 
@@ -88,7 +82,7 @@ public class GameBoard extends Pane{
 		title.setAlignment(Pos.CENTER);
 		title.setPrefSize(500, 75);
 		title.getStyleClass().add("game-title");
-		title.setLayoutX(((885/2)-250));
+		title.setLayoutX(((SCREEN_WIDTH/2)-250));
 		this.getChildren().add(title);
 	}
 	
@@ -106,7 +100,7 @@ public class GameBoard extends Pane{
     			gridGroup.getChildren().add(createCell(j,i));
     		}
     	}
-
+    	
         gridGroup.setManaged(false);
         gridGroup.setLayoutX(0);
         gridGroup.setLayoutY(0);
@@ -119,7 +113,7 @@ public class GameBoard extends Pane{
         hBottom.getChildren().add(gridGroup);
 
         vBox.getChildren().add(hBottom);
-        vBox.setLayoutX((885-cellsDim*ROWS)/2);
+        vBox.setLayoutX((SCREEN_WIDTH-cellsDim*ROWS)/2);
         vBox.setLayoutY(225);
         this.getChildren().add(vBox);
     }
@@ -128,14 +122,12 @@ public class GameBoard extends Pane{
 	private void setBackgroundColor() {
 		Rectangle background=new Rectangle();
 		background.setLayoutX(0);
-		background.setWidth(885);
-		background.setHeight(662);		
+		background.setWidth(SCREEN_WIDTH);
+		background.setHeight(SCREEN_HEIGTH);		
 		background.setFill(Color.ORANGE);
 		background.setStroke(Paint.valueOf("#793101"));
 		this.getChildren().add(background);
-	}
-
-	
+	}	
 	
 	public void startGame() {
 		Tile tile=new Tile(Value._1024);
