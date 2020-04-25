@@ -65,7 +65,7 @@ public class GameBoard extends Pane{
 		this.getChildren().add(reset);
 	}
 
-	private void setScore() {
+	private void setScore() {  //quando si prova a cambiare lo score non si può ,c'è bisogno di un campo
 		Label score = new Label();
 		score.setText("SCORE:");
 		score.setAlignment(Pos.CENTER);
@@ -102,8 +102,8 @@ public class GameBoard extends Pane{
     	}
     	
         gridGroup.setManaged(false);
-        gridGroup.setLayoutX(0);
-        gridGroup.setLayoutY(0);
+        gridGroup.setLayoutX(5); //fare un campo statico con bordo della cella
+        gridGroup.setLayoutY(5); 
 
         var hBottom = new HBox();
         hBottom.getStyleClass().add("game-backGrid");
@@ -129,16 +129,31 @@ public class GameBoard extends Pane{
 		this.getChildren().add(background);
 	}	
 	
-	private Value addTile(int x, int y){
+	public Tile addTile(int x, int y){
 		Tile tile = new Tile(Value._0);
 		tile=Tile.randomTile();
-		return tile.getValue();
+		tile.setLayoutX(x*cellsDim+5);
+		tile.setLayoutY(y*cellsDim+5);
+		return tile;
 		
 	}
 	
 	public void startGame() {
-		Tile tile=new Tile/*(Value._2048);*/(addTile(1,1));
+		Tile tile=addTile(3,3);
 		gridGroup.getChildren().add(tile);
 	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 		
 }

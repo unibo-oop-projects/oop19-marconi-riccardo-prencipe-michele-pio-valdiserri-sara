@@ -18,7 +18,7 @@ import javafx.scene.control.Label;
 
 public class Tile extends Label{
 	
-	private final Value value;
+	private final Value value; // c'è bisogno di un campo per la position con i metodi getter and setter
 	
 	public final static Tile TWO = new Tile(_2);
     public final static Tile FOUR = new Tile(_4);
