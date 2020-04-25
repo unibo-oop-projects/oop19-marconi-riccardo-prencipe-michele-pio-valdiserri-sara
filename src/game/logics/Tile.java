@@ -48,7 +48,7 @@ public class Tile extends Label{
      * This method generate random the value of the new Tile
      * 
      */
-    static Tile randomTile() {
+    public static Tile randomTile() {
         return Math.random() < 0.3 ? FOUR : TWO;
     }
     
@@ -60,7 +60,7 @@ public class Tile extends Label{
      * @param y
      * @return
      */
-    Pair<Integer,Integer> position(int x, int y){
+    public static Pair<Integer,Integer> position(int x, int y){
     	Pair<Integer, Integer> p=new Pair<>(x,y);
     	return p;
     }
