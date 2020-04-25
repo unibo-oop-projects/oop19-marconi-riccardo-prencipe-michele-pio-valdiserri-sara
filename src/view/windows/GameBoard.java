@@ -2,6 +2,7 @@ package view.windows;
 
 import game.logics.Tile;
 import game.logics.Value;
+import game.logics.Pair;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
@@ -12,7 +13,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
-
 
 public class GameBoard extends Pane{
 	
@@ -129,8 +129,15 @@ public class GameBoard extends Pane{
 		this.getChildren().add(background);
 	}	
 	
+	private Value addTile(int x, int y){
+		Tile tile = new Tile(Value._0);
+		tile=Tile.randomTile();
+		return tile.getValue();
+		
+	}
+	
 	public void startGame() {
-		Tile tile=new Tile(Value._1024);
+		Tile tile=new Tile/*(Value._2048);*/(addTile(1,1));
 		gridGroup.getChildren().add(tile);
 	}
 		
