@@ -22,7 +22,7 @@ public class GameManager extends Group{
 	}
 	
 	public void move(Direction direction) {
-		// TODO 
+		board.updateGrid();
 	}
 
 	public void quitGame() {

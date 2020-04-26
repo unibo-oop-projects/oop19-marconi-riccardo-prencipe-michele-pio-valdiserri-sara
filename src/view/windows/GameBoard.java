@@ -2,6 +2,10 @@ package view.windows;
 
 import game.logics.Tile;
 import game.logics.Value;
+
+import java.awt.List;
+import java.util.ArrayList;
+
 import game.logics.Pair;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
@@ -23,6 +27,7 @@ public class GameBoard extends Pane{
 	public static final int SCREEN_HEIGTH = 662;
 	private static int cellsDim=100;	
 	private Group gridGroup;
+	private VBox vBox;
 	
 	public GameBoard(int gridSize) {
 		this.gridSize=gridSize;
@@ -94,7 +99,7 @@ public class GameBoard extends Pane{
 
     private void createGrid() {
         gridGroup=new Group();
-        var vBox=new VBox();
+        vBox=new VBox();
     	for(int i=0;i<ROWS;i++) {
     		for(int j=0;j<ROWS;j++) {
     			gridGroup.getChildren().add(createCell(j,i));
@@ -139,10 +144,23 @@ public class GameBoard extends Pane{
 	}
 	
 	public void startGame() {
-		Tile tile=addTile(3,3);
-		gridGroup.getChildren().add(tile);
+		
 	}
 	
+	public void updateGrid() {
+		ArrayList<Tile> tiles=new ArrayList<>();
+		for(int i=0;i<ROWS;i++) {
+			for(int j=0;j<COLS;j++) {
+				Tile tile=new Tile(Value._1024);
+				tile.setLayoutX(i*cellsDim+5);
+				tile.setLayoutY(j*cellsDim+5);
+				tiles.add(tile);
+			}
+		}
+		createGrid();
+		gridGroup.getChildren().addAll(tiles);
+		vBox.getChildren().add(gridGroup);
+	}
 	
 	
 	

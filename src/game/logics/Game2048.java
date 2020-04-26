@@ -5,7 +5,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import view.utils.ImageViewObject;
 
-public class Game2048 extends Stage{	
+public class Game2048 extends Stage {	
 	
 	private GameController gameController;
 	public Game2048() {
@@ -25,5 +25,4 @@ public class Game2048 extends Stage{
 		this.setScene(scene);
 		this.show();
 	}
-	
 }
