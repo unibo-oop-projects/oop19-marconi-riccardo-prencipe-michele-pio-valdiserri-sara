@@ -42,6 +42,8 @@ public class GameBoard extends Pane{
 	
 	private Button turnBack;
 	private Button reset;
+	private ArrayList<Tile> tiles=new ArrayList<>();
+	
 	
 	public GameBoard(int gridSize) {
 		this.gridSize=gridSize;
@@ -79,7 +81,7 @@ public class GameBoard extends Pane{
 	
 	private void pressRT() {
 		System.out.println("Clicco reset");
-		board = new GameBoard(gridSize);
+		gridGroup.getChildren().removeAll(tiles);		
 	}
 
 	private void pressTB(){
@@ -193,7 +195,6 @@ public class GameBoard extends Pane{
 	public void updateGrid(HashMap<Tile, Pair<Integer, Integer>> grid) {
 		// TODO Auto-generated method stub
 		//prova di esempio,ridisegno la griglia 
-		/*ArrayList<Tile> tiles=new ArrayList<>();
 		for(int i=0;i<ROWS;i++) {
 			for(int j=0;j<COLS;j++) {
 				Tile tile=new Tile(Value._1024); //si puo anche fare con il metodo addTile ma da errore perchè tile non viene istanziato (cambiare costruttore di tile)
@@ -204,8 +205,8 @@ public class GameBoard extends Pane{
 		}
 		createGrid();
 		gridGroup.getChildren().addAll(tiles);
-		vBox.getChildren().add(gridGroup);*/
-		
+		vBox.getChildren().add(gridGroup);
+		System.out.println("Griglia aggiornata");
 	}
 	
 	
