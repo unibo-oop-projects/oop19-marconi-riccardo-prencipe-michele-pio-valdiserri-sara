@@ -1,5 +1,5 @@
 .button:hover{
-	-fx-effect: dropshadow(gaussian,white, 10,0,0,0);
+	-fx-effect: dropshadow(gaussian,white, 10,0,0,0);	
 }
 
 .button{
@@ -47,6 +47,7 @@
     -fx-font-size: 14px;
 	-fx-font-family: Ebrima;
 	-fx-font-weight: bold;
+	-fx-cursor: hand;
 }
 
 .reset-button{		
@@ -54,7 +55,7 @@
     -fx-font-size: 14px;
 	-fx-font-family: Ebrima;
 	-fx-font-weight: bold;
-	-fx-border-color: black;
+	-fx-cursor: hand;
 }
 
 .game-overlay {
