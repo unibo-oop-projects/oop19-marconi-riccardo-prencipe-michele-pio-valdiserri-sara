@@ -34,10 +34,12 @@
 }
 
 .game-grid-cell {
-    -fx-fill: #cdc1b4;
-    -fx-stroke-width: 14px;
+    -fx-fill: #fff2d8;
+    -fx-stroke: #cfb178;
+    -fx-stroke-width: 18px;
     -fx-stroke-type: centered;
-    -fx-stroke: grey;
+    -fx-border-color: grey;
+    -fx-border: 5;
 }
 
 .turnback-button{		
@@ -52,6 +54,7 @@
     -fx-font-size: 14px;
 	-fx-font-family: Ebrima;
 	-fx-font-weight: bold;
+	-fx-border-color: black;
 }
 
 .game-overlay {
@@ -124,7 +127,7 @@
 }
 
 .game-cells{
-	-fx-background-color: beige;	
+	-fx-background-color:  #cfb178;	
 }
 
 .game-tile-2    { 

@@ -36,7 +36,7 @@ public class GameBoard extends Pane{
 	private int COLS;
 	public static final int SCREEN_WIDTH = 900;
 	public static final int SCREEN_HEIGTH = 700;
-	private static int cellsDim=100;	
+	private static int cellsDim=105;	
 	private Group gridGroup;
 	private VBox vBox;	
 	
@@ -59,19 +59,19 @@ public class GameBoard extends Pane{
 	
 	private void setButtons() {
 		Button turnBack= new Button();
-		turnBack.setPrefSize(100, 40);
-		turnBack.setLayoutX(750);
-		turnBack.setLayoutY(615);		
-		turnBack.setText("TURN BACK");
+		turnBack.setPrefSize(80, 80);
+		turnBack.setLayoutX(800);
+		turnBack.setLayoutY(580);		
+		turnBack.setText("TURN\nBACK");
 		turnBack.getStyleClass().add("turnback-button");
 		turnBack.setOnAction(e -> pressTB());
 		
 		this.getChildren().add(turnBack);
 		
 		Button reset= new Button();
-		reset.setPrefSize(100, 40);
-		reset.setLayoutX(750);
-		reset.setLayoutY(555);		
+		reset.setPrefSize(80, 80);
+		reset.setLayoutX(800);
+		reset.setLayoutY(480);		
 		reset.setText("RESET");
 		reset.getStyleClass().add("reset-button");
 		reset.setOnAction(e -> pressRT());
@@ -150,7 +150,6 @@ public class GameBoard extends Pane{
         gridGroup.setLayoutY(5); 
 
         var hBottom = new HBox();
-        hBottom.getStyleClass().add("game-backGrid");
         hBottom.setMinSize(450,450);
         hBottom.setPrefSize(450, 450);
         hBottom.setMaxSize(450, 450);
@@ -158,7 +157,7 @@ public class GameBoard extends Pane{
 
         vBox.getChildren().add(hBottom);
         vBox.setLayoutX((SCREEN_WIDTH-cellsDim*ROWS)/2 - 6);
-        vBox.setLayoutY(250);
+        vBox.setLayoutY(230);
         this.getChildren().add(vBox);
     }
 	
@@ -198,9 +197,9 @@ public class GameBoard extends Pane{
 		//prova di esempio,ridisegno la griglia 
 		for(int i=0;i<ROWS;i++) {
 			for(int j=0;j<COLS;j++) {
-				Tile tile=new Tile(Value._2048); //si puo anche fare con il metodo addTile ma da errore perchè tile non viene istanziato (cambiare costruttore di tile)
-				tile.setLayoutX(i*cellsDim+5);
-				tile.setLayoutY(j*cellsDim+5); //servono campi per i numeri 
+				Tile tile=new Tile(Value._2); //si puo anche fare con il metodo addTile ma da errore perchè tile non viene istanziato (cambiare costruttore di tile)
+				tile.setLayoutX(i*cellsDim+8);
+				tile.setLayoutY(j*cellsDim+8); //servono campi per i numeri 
 				tiles.add(tile);
 			}
 		}
