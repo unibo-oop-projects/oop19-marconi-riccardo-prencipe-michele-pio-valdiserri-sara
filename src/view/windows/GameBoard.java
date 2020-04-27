@@ -30,6 +30,7 @@ import view.utils.FXMLPath;
 public class GameBoard extends Pane{
 	
 	private GameBoard board;
+	private Label points;
 	private int gridSize;
 	private int ROWS;
 	private int COLS;
@@ -185,8 +186,7 @@ public class GameBoard extends Pane{
 	
 	//questo metodo deve aggiornare la label dello score
 	public void updateScore(int score) {
-		//TODO 
-		//servono dei campi all'interno di questa classe,per aggiornare lo score
+		points.setText(Integer.toString(score));
 	}
 
 	//questo metodo deve ridisegnare la griglia 
