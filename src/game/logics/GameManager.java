@@ -40,6 +40,5 @@ public class GameManager extends Group{
 	public HashMap<Tile,Pair<Integer,Integer>> getGrid() {
 		return this.grid;
 	}
-
 	
 }

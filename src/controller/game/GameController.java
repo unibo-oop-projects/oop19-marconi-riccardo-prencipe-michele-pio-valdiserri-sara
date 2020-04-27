@@ -34,15 +34,13 @@ public class GameController extends Pane {
 		this.setOnKeyPressed(e->{
 			if(!isKeyPressed) {
 				isKeyPressed=true;
-				switch(e.getCode()) {
-				
+				switch(e.getCode()) {				
 				case ESCAPE: gameManager.quitGame();System.out.println("Hai premuto " + e.getCode());break;
 				case S: move(Direction.DOWN);System.out.println("Hai premuto " + e.getCode());break;
 				case D: move(Direction.RIGHT);System.out.println("Hai premuto " + e.getCode());break;
 				case A: move(Direction.LEFT);System.out.println("Hai premuto " + e.getCode());break;
 				case W: move(Direction.UP);System.out.println("Hai premuto " + e.getCode());break;
-				default: System.out.println("Tasto errato: " + e.getCode() + " usa 'A' 'W' 'S' 'D' per muovere la griglia");
-				
+				default: System.out.println("Tasto errato: " + e.getCode() + " usa 'A' 'W' 'S' 'D' per muovere la griglia");				
 				}
 			}			
 		});
@@ -65,8 +63,5 @@ public class GameController extends Pane {
 	public GameManager getGameManager() {
 		return gameManager;
 	}
-
-	
-	
 
 }

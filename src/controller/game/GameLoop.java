@@ -82,7 +82,6 @@ public class GameLoop implements Runnable{
 		});
 	}
 
-
 	private void update() {
 		//non so cosa devo fare qui
 	}
