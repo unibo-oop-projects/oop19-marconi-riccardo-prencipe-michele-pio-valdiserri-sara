@@ -81,7 +81,8 @@ public class GameBoard extends Pane{
 	
 	private void pressRT() {
 		System.out.println("Clicco reset");
-		gridGroup.getChildren().removeAll(tiles);		
+		gridGroup.getChildren().removeAll(tiles);
+		tiles.clear();
 	}
 
 	private void pressTB(){
