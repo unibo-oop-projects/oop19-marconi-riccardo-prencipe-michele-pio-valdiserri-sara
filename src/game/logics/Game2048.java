@@ -11,8 +11,8 @@ public class Game2048 extends Stage {
 	public Game2048() {
 		this.setTitle("2048");
 		this.setResizable(false);
-		this.setHeight(700);
-		this.setWidth(900);
+		this.setHeight(737);
+		this.setWidth(914);
 		this.centerOnScreen();
 		this.getIcons().add(ImageViewObject.LOGO.getImage());
 	}

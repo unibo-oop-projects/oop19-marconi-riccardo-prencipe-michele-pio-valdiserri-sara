@@ -33,8 +33,8 @@ public class GameBoard extends Pane{
 	private int gridSize;
 	private int ROWS;
 	private int COLS;
-	public static final int SCREEN_WIDTH = 885;
-	public static final int SCREEN_HEIGTH = 662;
+	public static final int SCREEN_WIDTH = 900;
+	public static final int SCREEN_HEIGTH = 700;
 	private static int cellsDim=100;	
 	private Group gridGroup;
 	private VBox vBox;	
@@ -53,25 +53,12 @@ public class GameBoard extends Pane{
 		createGrid();
 		setButtons();
 	}
-
-	private void setPoints() {
-		Label points = new Label();
-		points.setText("0");
-		points.setAlignment(Pos.CENTER);
-		points.getStyleClass().add("game-points");
-		points.setPrefSize(100, 70);
-		points.setLayoutY(120);
-		points.setLayoutX((SCREEN_WIDTH/2)-50);
-		this.getChildren().add(points);
-	}
 	
-	
-
 	private void setButtons() {
 		Button turnBack= new Button();
 		turnBack.setPrefSize(100, 40);
 		turnBack.setLayoutX(750);
-		turnBack.setLayoutY(590);		
+		turnBack.setLayoutY(615);		
 		turnBack.setText("TURN BACK");
 		turnBack.getStyleClass().add("turnback-button");
 		turnBack.setOnAction(e -> pressTB());
@@ -81,7 +68,7 @@ public class GameBoard extends Pane{
 		Button reset= new Button();
 		reset.setPrefSize(100, 40);
 		reset.setLayoutX(750);
-		reset.setLayoutY(530);		
+		reset.setLayoutY(555);		
 		reset.setText("RESET");
 		reset.getStyleClass().add("reset-button");
 		reset.setOnAction(e -> pressRT());
@@ -105,6 +92,17 @@ public class GameBoard extends Pane{
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+	}
+
+	private void setPoints() {
+		Label points = new Label();
+		points.setText("0");
+		points.getStyleClass().add("game-points");
+		points.setPrefSize(100, 70);
+		points.setLayoutY(120);
+		points.setAlignment(Pos.CENTER);
+		points.setLayoutX((SCREEN_WIDTH/2)-50);
+		this.getChildren().add(points);
 	}
 
 	private void setScore() {  //quando si prova a cambiare lo score non si può ,c'è bisogno di un campo
@@ -155,8 +153,8 @@ public class GameBoard extends Pane{
         hBottom.getChildren().add(gridGroup);
 
         vBox.getChildren().add(hBottom);
-        vBox.setLayoutX((SCREEN_WIDTH-cellsDim*ROWS)/2);
-        vBox.setLayoutY(225);
+        vBox.setLayoutX((SCREEN_WIDTH-cellsDim*ROWS)/2 - 6);
+        vBox.setLayoutY(250);
         this.getChildren().add(vBox);
     }
 	

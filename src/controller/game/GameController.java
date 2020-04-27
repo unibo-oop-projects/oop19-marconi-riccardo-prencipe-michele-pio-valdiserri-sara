@@ -57,19 +57,6 @@ public class GameController extends Pane {
 			}
 		});
 	}
-    
-    @FXML
-    void pressTurnBack(ActionEvent event) throws IOException {
-    	this.getChildren().clear();
-        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
-        this.getChildren().add(root);
-    }
-    
-    @FXML
-    void pressReset(ActionEvent event) throws IOException {
-    	gameManager.quitGame();
-    	new GameController();
-    }
 
 	private void move(Direction direction) {
         gameManager.move(direction);
