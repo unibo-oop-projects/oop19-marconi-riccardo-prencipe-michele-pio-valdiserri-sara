@@ -3,10 +3,18 @@ package controller.game;
 import game.logics.GameManager;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
+import view.utils.FXMLPath;
+
+import java.io.IOException;
 
 import game.logics.Direction;
+import game.logics.Game2048;
 
 public class GameController extends Pane {
 	
@@ -49,6 +57,19 @@ public class GameController extends Pane {
 			}
 		});
 	}
+    
+    @FXML
+    void pressTurnBack(ActionEvent event) throws IOException {
+    	this.getChildren().clear();
+        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
+        this.getChildren().add(root);
+    }
+    
+    @FXML
+    void pressReset(ActionEvent event) throws IOException {
+    	gameManager.quitGame();
+    	new GameController();
+    }
 
 	private void move(Direction direction) {
         gameManager.move(direction);

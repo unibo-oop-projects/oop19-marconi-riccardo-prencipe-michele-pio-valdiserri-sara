@@ -4,14 +4,18 @@ import game.logics.Tile;
 import game.logics.Value;
 
 import java.awt.List;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
 import controller.game.GameController;
 import controller.game.GameLoop;
 import game.logics.Pair;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -21,9 +25,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import view.utils.FXMLPath;
 
 public class GameBoard extends Pane{
 	
+	private GameBoard board;
 	private int gridSize;
 	private int ROWS;
 	private int COLS;
@@ -31,7 +37,10 @@ public class GameBoard extends Pane{
 	public static final int SCREEN_HEIGTH = 662;
 	private static int cellsDim=100;	
 	private Group gridGroup;
-	private VBox vBox;
+	private VBox vBox;	
+	
+	private Button turnBack;
+	private Button reset;
 	
 	public GameBoard(int gridSize) {
 		this.gridSize=gridSize;
@@ -45,7 +54,6 @@ public class GameBoard extends Pane{
 		setButtons();
 	}
 
-
 	private void setPoints() {
 		Label points = new Label();
 		points.setText("0");
@@ -56,6 +64,8 @@ public class GameBoard extends Pane{
 		points.setLayoutX((SCREEN_WIDTH/2)-50);
 		this.getChildren().add(points);
 	}
+	
+	
 
 	private void setButtons() {
 		Button turnBack= new Button();
@@ -64,6 +74,8 @@ public class GameBoard extends Pane{
 		turnBack.setLayoutY(590);		
 		turnBack.setText("TURN BACK");
 		turnBack.getStyleClass().add("turnback-button");
+		turnBack.setOnAction(e -> pressTB());
+		
 		this.getChildren().add(turnBack);
 		
 		Button reset= new Button();
@@ -72,7 +84,27 @@ public class GameBoard extends Pane{
 		reset.setLayoutY(530);		
 		reset.setText("RESET");
 		reset.getStyleClass().add("reset-button");
+		reset.setOnAction(e -> pressRT());
+		
 		this.getChildren().add(reset);
+	}
+	
+	private void pressRT() {
+		System.out.println("Clicco reset");
+		board = new GameBoard(gridSize);
+	}
+
+	private void pressTB(){
+		System.out.println("Clicco turnback");
+    	this.getChildren().clear();
+        Parent root;
+		try {
+			root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
+	        this.getChildren().add(root);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 
 	private void setScore() {  //quando si prova a cambiare lo score non si può ,c'è bisogno di un campo
@@ -149,7 +181,7 @@ public class GameBoard extends Pane{
 	}
 	
 	public void startGame() {
-		
+		System.out.println("Inizia il gioco");
 	}
 
 	
