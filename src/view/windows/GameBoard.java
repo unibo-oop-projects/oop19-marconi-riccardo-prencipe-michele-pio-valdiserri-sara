@@ -5,7 +5,10 @@ import game.logics.Value;
 
 import java.awt.List;
 import java.util.ArrayList;
+import java.util.HashMap;
 
+import controller.game.GameController;
+import controller.game.GameLoop;
 import game.logics.Pair;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
@@ -17,6 +20,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 
 public class GameBoard extends Pane{
 	
@@ -40,6 +44,7 @@ public class GameBoard extends Pane{
 		createGrid();
 		setButtons();
 	}
+
 
 	private void setPoints() {
 		Label points = new Label();
@@ -146,20 +151,31 @@ public class GameBoard extends Pane{
 	public void startGame() {
 		
 	}
+
 	
-	public void updateGrid() {
-		ArrayList<Tile> tiles=new ArrayList<>();
+	//questo metodo deve aggiornare la label dello score
+	public void updateScore(int score) {
+		//TODO 
+		//servono dei campi all'interno di questa classe,per aggiornare lo score
+	}
+
+	//questo metodo deve ridisegnare la griglia 
+	public void updateGrid(HashMap<Tile, Pair<Integer, Integer>> grid) {
+		// TODO Auto-generated method stub
+		//prova di esempio,ridisegno la griglia 
+		/*ArrayList<Tile> tiles=new ArrayList<>();
 		for(int i=0;i<ROWS;i++) {
 			for(int j=0;j<COLS;j++) {
-				Tile tile=new Tile(Value._1024);
+				Tile tile=new Tile(Value._1024); //si puo anche fare con il metodo addTile ma da errore perchè tile non viene istanziato (cambiare costruttore di tile)
 				tile.setLayoutX(i*cellsDim+5);
-				tile.setLayoutY(j*cellsDim+5);
+				tile.setLayoutY(j*cellsDim+5); //servono campi per i numeri 
 				tiles.add(tile);
 			}
 		}
 		createGrid();
 		gridGroup.getChildren().addAll(tiles);
-		vBox.getChildren().add(gridGroup);
+		vBox.getChildren().add(gridGroup);*/
+		
 	}
 	
 	

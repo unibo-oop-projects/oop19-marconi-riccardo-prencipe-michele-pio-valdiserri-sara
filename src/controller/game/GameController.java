@@ -1,6 +1,8 @@
 package controller.game;
 
 import game.logics.GameManager;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
 
@@ -8,15 +10,15 @@ import game.logics.Direction;
 
 public class GameController extends Pane {
 	
-	private final static int GRID_SIZE=5;
+	private final static int GRID_SIZE=4;
 	private boolean isKeyPressed=false;
 	private GameManager gameManager;	
-	private KeyCode control=KeyCode.CONTROL;
 	
 	public GameController() {
         gameManager = new GameManager(GRID_SIZE);
         getChildren().add(gameManager);
         this.addKeyListener();
+        new GameLoop(); //aggiunto un gameLoop non so se va bene non ho provato a stampare gli fps,forse bisgona aggiungere in questa classe un metodo start(?) e stop(?)
     }
 
     private void addKeyListener() {
@@ -55,5 +57,8 @@ public class GameController extends Pane {
 	public GameManager getGameManager() {
 		return gameManager;
 	}
+
+	
+	
 
 }
