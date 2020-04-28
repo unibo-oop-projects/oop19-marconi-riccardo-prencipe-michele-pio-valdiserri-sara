@@ -7,9 +7,11 @@ import java.awt.List;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 import controller.game.GameController;
 import controller.game.GameLoop;
+import game.logics.GameManager;
 import game.logics.Pair;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -172,6 +174,16 @@ public class GameBoard extends Pane{
 		this.getChildren().add(background);
 	}	
 	
+<<<<<<< HEAD
+	public void addTile(Tile tile){
+        double layoutX = tile.getPosition().getX()+ 5;
+        double layoutY = tile.getPosition().getY() +5;
+
+        tile.setLayoutX(layoutX);
+        tile.setLayoutY(layoutY);
+        gridGroup.getChildren().add(tile);
+    }
+=======
 	public Tile addTile(int x, int y){
 		Tile tile = new Tile(Tile.randomTile());
 		tile.setLayoutX(x*cellsDim+5);
@@ -179,8 +191,10 @@ public class GameBoard extends Pane{
 		return tile;
 		
 	}
+>>>>>>> a6b9eff721774b4e66fc7a3c158537dd34bd8b66
 	
-	public void startGame(HashMap<Pair<Integer, Integer>, Tile> grid) {
+	public void startGame() {
+		
 		System.out.println("Inizia il gioco");
 	}
 
@@ -191,7 +205,11 @@ public class GameBoard extends Pane{
 	}
 
 	//questo metodo deve ridisegnare la griglia 
-	public void updateGrid(HashMap<Pair<Integer, Integer>, Tile> grid) {
+<<<<<<< HEAD
+	public void updateGrid(Map<Pair<Integer,Integer>,Tile> grid) {
+		//da implementare (?) o fa già gameManager(?)
+=======
+	public void updateGrid(HashMap<Tile, Pair<Integer, Integer>> grid) {
 		// TODO Auto-generated method stub
 		//prova di esempio,ridisegno la griglia 
 		for(int i=0;i<ROWS;i++) {
@@ -206,6 +224,7 @@ public class GameBoard extends Pane{
 		gridGroup.getChildren().addAll(tiles);
 		vBox.getChildren().add(gridGroup);
 		System.out.println("Griglia aggiornata");
+>>>>>>> a6b9eff721774b4e66fc7a3c158537dd34bd8b66
 	}
 	
 }
