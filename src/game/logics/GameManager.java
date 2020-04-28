@@ -28,10 +28,10 @@ public class GameManager extends Group{
 	}
 	
 	private void startGame() {
-		Tile tile0 = new Tile(1024);
-		//Tile tile1 = Tile.newRandomTile();
-        tile0.setPosition(new Pair<>(1,2)); //prova con un nuovo pair già settato da mettere random dopo
-        //tile1.setPosition(new Pair<>(2,2));
+		Tile tile0 =Tile.newRandomTile();
+		Tile tile1 = Tile.newRandomTile();
+        tile0.setPosition(new Pair<>(1,2)); //prova con un nuovo pair già settato da mettere random dopo 
+        tile1.setPosition(new Pair<>(2,2));
 
         Arrays.asList(tile0).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
 
@@ -47,7 +47,7 @@ public class GameManager extends Group{
 	private void initGrid() {
 			for(int i=0;i<gridSize;i++) {
 				for(int j=0;j<gridSize;j++) {
-					grid.put(new Pair<>(j,i),Tile.empty()); //si può anche fare un metodo statico in tile tipo Tile.empty al posto di null
+					grid.put(new Pair<>(j,i),null); //si può anche fare un metodo statico in tile tipo Tile.empty al posto di null
 				}
 			}
 	}
