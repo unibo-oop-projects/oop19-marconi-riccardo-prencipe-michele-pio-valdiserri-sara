@@ -38,7 +38,7 @@ public class GameBoard extends Pane{
 	private int COLS;
 	public static final int SCREEN_WIDTH = 900;
 	public static final int SCREEN_HEIGTH = 700;
-	private static int cellsDim=105;	
+	private static final double CELL_SIZE=105;	
 	private Group gridGroup;
 	private VBox vBox;	
 	
@@ -133,7 +133,7 @@ public class GameBoard extends Pane{
 	}
 	
 	private Rectangle createCell(int i, int j) {
-        var cell = new Rectangle(i * cellsDim, j * cellsDim, cellsDim,cellsDim);
+        var cell = new Rectangle(i *CELL_SIZE,j * CELL_SIZE, CELL_SIZE,CELL_SIZE);
         cell.getStyleClass().add("game-grid-cell");
         return cell;
 	}
@@ -158,7 +158,7 @@ public class GameBoard extends Pane{
         hBottom.getChildren().add(gridGroup);
 
         vBox.getChildren().add(hBottom);
-        vBox.setLayoutX((SCREEN_WIDTH-cellsDim*ROWS)/2 - 6);
+        vBox.setLayoutX((SCREEN_WIDTH-CELL_SIZE*ROWS)/2 - 6);
         vBox.setLayoutY(230);
         this.getChildren().add(vBox);
     }
@@ -176,8 +176,8 @@ public class GameBoard extends Pane{
 	
 <<<<<<< HEAD
 	public void addTile(Tile tile){
-        double layoutX = tile.getPosition().getX()+ 5;
-        double layoutY = tile.getPosition().getY() +5;
+        double layoutX = tile.getPosition().getX()*CELL_SIZE+ 5;
+        double layoutY = tile.getPosition().getY()*CELL_SIZE +5;
 
         tile.setLayoutX(layoutX);
         tile.setLayoutY(layoutY);
