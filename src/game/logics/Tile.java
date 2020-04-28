@@ -19,90 +19,32 @@ import javafx.scene.control.Label;
 
 public class Tile extends Label{
 	
-
+	//private final Value value; // c'è bisogno di un campo per la position con i metodi getter and setter
 	private final int value;
+	private final int squareSize = 90;
 	
-	//private final Value value;
-	/*public final static Tile TWO = new Tile(_2);
-    public final static Tile FOUR = new Tile(_4);*/
-
-  /*
-    public Tile(Value value){
-    	final int squareSize = 90;
-        setMinSize(squareSize, squareSize);
-        setMaxSize(squareSize, squareSize);
-        setPrefSize(squareSize, squareSize);
-        setAlignment(Pos.CENTER);
-
-        this.value = value;
-        setText(""+value.getValue());
-        getStyleClass().addAll("game-label", "game-tile-" + value.getValue());
-    }
-    */
 	
 	public Tile(int value){
-		final int squareSize = 90;
-        setMinSize(squareSize, squareSize);
+		setMinSize(squareSize, squareSize);
         setMaxSize(squareSize, squareSize);
         setPrefSize(squareSize, squareSize);
         setAlignment(Pos.CENTER);
 
 		this.value=value;
-		setText(""+value);
-		 getStyleClass().addAll("game-label", "game-tile-" + value);
-		
+		setText(Integer.toString(value));
+		getStyleClass().addAll("game-label", "game-tile-" + value);		
 	}
-    
 	
-
-    /**
-     * test the tile is empty or not. empty means it's value field is Value._0.
-     */
-
 	boolean empty() {
 		return value==0;
 	}
 	
-	/*
-    boolean empty() {
-       return value == _0;
-    }
-    */
-	
-	
-    /**
-     * This method generate random the value of the new Tile
-     * 
-     */
-
 	public static int randomTile(){
 		return Math.random() < 0.3 ? 4 : 2;
 	}
 	
-	/*
-    public static Tile randomTile() {
-        return Math.random() < 0.3 ? FOUR : TWO;
-    }
-    */
-	
-    
-    /**
-     * this method locates the position of the Tile
-     * 
-     * @param x
-     * @param y
-     * @return
-     */
-	/*
-    public static Pair<Integer,Integer> position(int x, int y){
-    	Pair<Integer, Integer> p=new Pair<>(x,y);
-    	return p;
-    }
-   */
 	public int getValue() {
 		return value;
 	}
-
-    
 }
 
