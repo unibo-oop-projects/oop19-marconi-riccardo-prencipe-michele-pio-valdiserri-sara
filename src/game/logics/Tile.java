@@ -34,7 +34,7 @@ public class Tile extends Label{
 		setText(Integer.toString(value));
 		getStyleClass().addAll("game-label", "game-tile-" + value);		
 	}
-	
+
 	boolean empty() {
 		return value==0;
 	}

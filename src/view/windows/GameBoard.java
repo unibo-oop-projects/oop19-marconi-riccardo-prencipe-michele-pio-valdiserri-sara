@@ -180,7 +180,7 @@ public class GameBoard extends Pane{
 		
 	}
 	
-	public void startGame() {
+	public void startGame(HashMap<Pair<Integer, Integer>, Tile> grid) {
 		System.out.println("Inizia il gioco");
 	}
 
@@ -191,7 +191,7 @@ public class GameBoard extends Pane{
 	}
 
 	//questo metodo deve ridisegnare la griglia 
-	public void updateGrid(HashMap<Tile, Pair<Integer, Integer>> grid) {
+	public void updateGrid(HashMap<Pair<Integer, Integer>, Tile> grid) {
 		// TODO Auto-generated method stub
 		//prova di esempio,ridisegno la griglia 
 		for(int i=0;i<ROWS;i++) {
