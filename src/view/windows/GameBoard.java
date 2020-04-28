@@ -1,19 +1,12 @@
 package view.windows;
 
 import game.logics.Tile;
-import game.logics.Value;
-
-import java.awt.List;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
-import controller.game.GameController;
-import controller.game.GameLoop;
-import game.logics.GameManager;
 import game.logics.Pair;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
@@ -26,31 +19,24 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
 import view.utils.FXMLPath;
 
 public class GameBoard extends Pane{
 	
-	private GameBoard board;
 	private Label points;
 	private int gridSize;
-	private int ROWS;
-	private int COLS;
+	
 	public static final int SCREEN_WIDTH = 900;
 	public static final int SCREEN_HEIGTH = 700;
 	private static final double CELL_SIZE=105;	
 	private Group gridGroup;
 	private VBox vBox;	
 	
-	private Button turnBack;
-	private Button reset;
-	private ArrayList<Tile> tiles=new ArrayList<>();
+	private Map<Pair<Integer,Integer>, Tile> tiles = new HashMap<>();
 	
 	
 	public GameBoard(int gridSize) {
 		this.gridSize=gridSize;
-		this.ROWS=gridSize;
-		this.COLS=gridSize;
 		setBackgroundColor();
 		setTitle();
 		setScore();
@@ -83,8 +69,8 @@ public class GameBoard extends Pane{
 	
 	private void pressRT() {
 		System.out.println("Clicco reset");
-		gridGroup.getChildren().removeAll(tiles);
-		tiles.clear();
+		tiles.entrySet().stream().map(e -> e.getValue()).collect(Collectors.toList()).clear();
+		updateGrid(tiles);
 	}
 
 	private void pressTB(){
@@ -141,8 +127,8 @@ public class GameBoard extends Pane{
     private void createGrid() {
         gridGroup=new Group();
         vBox=new VBox();
-    	for(int i=0;i<ROWS;i++) {
-    		for(int j=0;j<ROWS;j++) {
+    	for(int i=0;i<gridSize;i++) {
+    		for(int j=0;j<gridSize;j++) {
     			gridGroup.getChildren().add(createCell(j,i));
     		}
     	}
@@ -158,7 +144,7 @@ public class GameBoard extends Pane{
         hBottom.getChildren().add(gridGroup);
 
         vBox.getChildren().add(hBottom);
-        vBox.setLayoutX((SCREEN_WIDTH-CELL_SIZE*ROWS)/2 - 6);
+        vBox.setLayoutX((SCREEN_WIDTH-CELL_SIZE*gridSize)/2 - 6);
         vBox.setLayoutY(230);
         this.getChildren().add(vBox);
     }
@@ -183,19 +169,21 @@ public class GameBoard extends Pane{
         gridGroup.getChildren().add(tile);
     }
 	
-	public void startGame() {		
+	public void startGame(Map<Pair<Integer, Integer>, Tile> grid){		
 		System.out.println("Inizia il gioco");
+		this.tiles=grid;
 	}
 
-	
-	//questo metodo deve aggiornare la label dello score
 	public void updateScore(int score) {
 		points.setText(Integer.toString(score));
 	}
 
 	//questo metodo deve ridisegnare la griglia 
 	public void updateGrid(Map<Pair<Integer,Integer>,Tile> grid) {
-		//da implementare (?) o fa già gameManager(?)
-	}
-	
+		for(int i=0;i<gridSize;i++) {
+			for(int j=0;j<gridSize;j++) {
+				gridGroup.getChildren().add(tiles.get(new Pair<>(i,j)));
+			}
+		}
+	}	
 }

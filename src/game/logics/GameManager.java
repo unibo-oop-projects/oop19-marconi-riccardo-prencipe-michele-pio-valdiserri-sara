@@ -49,10 +49,10 @@ public class GameManager extends Group{
         tile0.setPosition(position0);
         tile1.setPosition(position1);
         Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
-
+        grid.put(position0, tile0);
+        grid.put(position1, tile1);
         redrawTilesInGameGrid();
-
-        board.startGame();
+        board.startGame(grid);
 	}
 
 	private void redrawTilesInGameGrid() {
