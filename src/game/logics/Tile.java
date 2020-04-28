@@ -19,9 +19,10 @@ import javafx.scene.control.Label;
 
 public class Tile extends Label{
 	
-	//private final Value value; // c'è bisogno di un campo per la position con i metodi getter and setter
+
 	private final int value;
-	private final Pair<Integer,Integer> position;
+	
+	//private final Value value;
 	/*public final static Tile TWO = new Tile(_2);
     public final static Tile FOUR = new Tile(_4);*/
 
@@ -38,7 +39,8 @@ public class Tile extends Label{
         getStyleClass().addAll("game-label", "game-tile-" + value.getValue());
     }
     */
-	public Tile(int value, Pair<Integer,Integer> position){
+	
+	public Tile(int value){
 		final int squareSize = 90;
         setMinSize(squareSize, squareSize);
         setMaxSize(squareSize, squareSize);
@@ -46,7 +48,6 @@ public class Tile extends Label{
         setAlignment(Pos.CENTER);
 
 		this.value=value;
-		this.position= position;
 		setText(""+value);
 		 getStyleClass().addAll("game-label", "game-tile-" + value);
 		
@@ -57,27 +58,32 @@ public class Tile extends Label{
     /**
      * test the tile is empty or not. empty means it's value field is Value._0.
      */
+
+	boolean empty() {
+		return value==0;
+	}
+	
 	/*
     boolean empty() {
        return value == _0;
     }
     */
-	boolean empty() {
-		return value==0;
-	}
-
+	
+	
     /**
      * This method generate random the value of the new Tile
      * 
      */
+
+	public static int randomTile(){
+		return Math.random() < 0.3 ? 4 : 2;
+	}
+	
 	/*
     public static Tile randomTile() {
         return Math.random() < 0.3 ? FOUR : TWO;
     }
     */
-	public static int randomTile(){
-		return Math.random() < 0.3 ? 4 : 2;
-	}
 	
     
     /**
@@ -97,9 +103,6 @@ public class Tile extends Label{
 		return value;
 	}
 
-	public Pair<Integer,Integer> getPosition() {
-		return position;
-	}
     
 }
 
