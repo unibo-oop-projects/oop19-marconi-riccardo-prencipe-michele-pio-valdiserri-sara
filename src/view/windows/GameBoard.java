@@ -7,9 +7,11 @@ import java.awt.List;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 import controller.game.GameController;
 import controller.game.GameLoop;
+import game.logics.GameManager;
 import game.logics.Pair;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -172,16 +174,17 @@ public class GameBoard extends Pane{
 		this.getChildren().add(background);
 	}	
 	
-	public Tile addTile(int x, int y){
-		Tile tile = new Tile(Value._0);
-		tile=Tile.randomTile();
-		tile.setLayoutX(x*cellsDim+5);
-		tile.setLayoutY(y*cellsDim+5);
-		return tile;
-		
-	}
+	public void addTile(Tile tile){
+        double layoutX = tile.getPosition().getX()+ 5;
+        double layoutY = tile.getPosition().getY() +5;
+
+        tile.setLayoutX(layoutX);
+        tile.setLayoutY(layoutY);
+        gridGroup.getChildren().add(tile);
+    }
 	
 	public void startGame() {
+		
 		System.out.println("Inizia il gioco");
 	}
 
@@ -192,21 +195,8 @@ public class GameBoard extends Pane{
 	}
 
 	//questo metodo deve ridisegnare la griglia 
-	public void updateGrid(HashMap<Tile, Pair<Integer, Integer>> grid) {
-		// TODO Auto-generated method stub
-		//prova di esempio,ridisegno la griglia 
-		for(int i=0;i<ROWS;i++) {
-			for(int j=0;j<COLS;j++) {
-				Tile tile=new Tile(Value._2); //si puo anche fare con il metodo addTile ma da errore perchè tile non viene istanziato (cambiare costruttore di tile)
-				tile.setLayoutX(i*cellsDim+8);
-				tile.setLayoutY(j*cellsDim+8); //servono campi per i numeri 
-				tiles.add(tile);
-			}
-		}
-		createGrid();
-		gridGroup.getChildren().addAll(tiles);
-		vBox.getChildren().add(gridGroup);
-		System.out.println("Griglia aggiornata");
+	public void updateGrid(Map<Pair<Integer,Integer>,Tile> grid) {
+		//da implementare (?) o fa già gameManager(?)
 	}
 	
 }

@@ -21,7 +21,7 @@ public class Tile extends Label{
 	
 	//private final Value value; // c'è bisogno di un campo per la position con i metodi getter and setter
 	private final int value;
-	private final Pair<Integer,Integer> position;
+	private Pair<Integer,Integer> position;
 	/*public final static Tile TWO = new Tile(_2);
     public final static Tile FOUR = new Tile(_4);*/
 
@@ -38,7 +38,8 @@ public class Tile extends Label{
         getStyleClass().addAll("game-label", "game-tile-" + value.getValue());
     }
     */
-	public Tile(int value, Pair<Integer,Integer> position){
+	public Tile(int value){
+		this.position = null;
 		final int squareSize = 90;
         setMinSize(squareSize, squareSize);
         setMaxSize(squareSize, squareSize);
@@ -46,7 +47,6 @@ public class Tile extends Label{
         setAlignment(Pos.CENTER);
 
 		this.value=value;
-		this.position= position;
 		setText(""+value);
 		 getStyleClass().addAll("game-label", "game-tile-" + value);
 		
@@ -62,8 +62,8 @@ public class Tile extends Label{
        return value == _0;
     }
     */
-	boolean empty() {
-		return value==0;
+	static Tile empty() {
+		return new Tile(0);
 	}
 
     /**
@@ -75,8 +75,8 @@ public class Tile extends Label{
         return Math.random() < 0.3 ? FOUR : TWO;
     }
     */
-	public static int randomTile(){
-		return Math.random() < 0.3 ? 4 : 2;
+	public static Tile newRandomTile(){
+		return new Tile(Math.random() < 0.3 ? 4 : 2);
 	}
 	
     
@@ -100,6 +100,11 @@ public class Tile extends Label{
 	public Pair<Integer,Integer> getPosition() {
 		return position;
 	}
+	
+	public void setPosition(Pair<Integer,Integer> p) {
+		this.position=p;
+	}
+	
     
 }
 
