@@ -173,8 +173,7 @@ public class GameBoard extends Pane{
 	}	
 	
 	public Tile addTile(int x, int y){
-		Tile tile = new Tile(Value._0);
-		tile=Tile.randomTile();
+		Tile tile = new Tile(Tile.randomTile());
 		tile.setLayoutX(x*cellsDim+5);
 		tile.setLayoutY(y*cellsDim+5);
 		return tile;
@@ -197,7 +196,7 @@ public class GameBoard extends Pane{
 		//prova di esempio,ridisegno la griglia 
 		for(int i=0;i<ROWS;i++) {
 			for(int j=0;j<COLS;j++) {
-				Tile tile=new Tile(Value._2); //si puo anche fare con il metodo addTile ma da errore perchè tile non viene istanziato (cambiare costruttore di tile)
+				Tile tile=new Tile(2); //si puo anche fare con il metodo addTile ma da errore perchè tile non viene istanziato (cambiare costruttore di tile)
 				tile.setLayoutX(i*cellsDim+8);
 				tile.setLayoutY(j*cellsDim+8); //servono campi per i numeri 
 				tiles.add(tile);
