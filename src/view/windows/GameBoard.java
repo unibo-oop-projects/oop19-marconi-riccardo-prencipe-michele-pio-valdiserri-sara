@@ -24,7 +24,7 @@ import view.utils.FXMLPath;
 public class GameBoard extends Pane{
 	
 	private Label points;
-	private int gridSize;
+	private final int gridSize;
 	
 	public static final int SCREEN_WIDTH = 900;
 	public static final int SCREEN_HEIGTH = 700;
@@ -32,8 +32,7 @@ public class GameBoard extends Pane{
 	private Group gridGroup;
 	private VBox vBox;	
 	
-	private Map<Pair<Integer,Integer>, Tile> tiles = new HashMap<>();
-	
+	private Map<Pair<Integer,Integer>, Tile> tiles = new HashMap<>();	
 	
 	public GameBoard(int gridSize) {
 		this.gridSize=gridSize;
