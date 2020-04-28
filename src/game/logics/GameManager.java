@@ -28,24 +28,34 @@ public class GameManager extends Group{
 		initGrid();
 	}
 	
-	private void startGame() {
+	private Pair<Integer,Integer> randomPosition() {
 		randX = new Random();
 		randY= new Random();
 		
-		Tile tile0 =Tile.newRandomTile();
 		int x= randX.nextInt(gridSize);
 		int y= randY.nextInt(gridSize);
 		
-        tile0.setPosition(new Pair<>(x,y)); //prova con un nuovo pair già settato da mettere random dopo
-
-        Arrays.asList(tile0).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
+		return new Pair<>(x,y);
+	}
+	
+	private void startGame() {
+		
+		Pair<Integer,Integer> position0=randomPosition();
+		Pair<Integer,Integer> position1=randomPosition();
+		
+		Tile tile0 =Tile.newRandomTile();
+		Tile tile1 =Tile.newRandomTile();
+		
+        tile0.setPosition(position0); //prova con un nuovo pair già settato da mettere random dopo
+        tile1.setPosition(position1);
+        Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
 
         redrawTilesInGameGrid();
 
         board.startGame();
 	}
 
-	public void redrawTilesInGameGrid() {
+	private void redrawTilesInGameGrid() {
 		grid.values().stream().filter(Objects::nonNull).forEach(t -> board.addTile(t));
 	}
 
