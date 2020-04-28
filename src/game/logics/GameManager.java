@@ -16,7 +16,7 @@ public class GameManager extends Group{
 	private GameBoard board;
 	private int score;
 	private Map<Pair<Integer,Integer>,Tile> grid;
-	private Set<Pair<Integer,Integer>> selected= new HashSet();
+	private Set<Pair<Integer,Integer>> selected;
 	private int gridSize;
 	private Random randX;
 	private Random randY;
@@ -54,6 +54,9 @@ public class GameManager extends Group{
 		
 		tile0 =Tile.newRandomTile();
 		tile1 =Tile.newRandomTile();
+		
+        tile0.setPosition(position0);
+        tile1.setPosition(position1);
         
         Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
         
