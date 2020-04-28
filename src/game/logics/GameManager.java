@@ -20,8 +20,13 @@ public class GameManager extends Group{
 	private int gridSize;
 	private Random randX;
 	private Random randY;
+	private Pair<Integer,Integer> position0;
+	private Pair<Integer,Integer> position1;
+	private Tile tile0;
+	private Tile tile1;
 	private int x;
 	private int y;
+	
 	public GameManager(int gridSize) {  //costruttore per la grandezza della griglia di default 4x4
 		this.gridSize=gridSize;
 		this.grid=new HashMap<>();
@@ -44,15 +49,11 @@ public class GameManager extends Group{
 	}
 	
 	private void startGame() {		
-		Pair<Integer,Integer> position0;
-		Pair<Integer,Integer> position1;
 		position0=randomPosition();
 		position1=randomPosition();
 		
-		Tile tile0 =Tile.newRandomTile();
-		Tile tile1 =Tile.newRandomTile();		
-        tile0.setPosition(position0);
-        tile1.setPosition(position1);
+		tile0 =Tile.newRandomTile();
+		tile1 =Tile.newRandomTile();
         
         Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
         
