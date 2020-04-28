@@ -46,7 +46,7 @@ public class GameManager extends Group{
 		Tile tile0 =Tile.newRandomTile();
 		Tile tile1 =Tile.newRandomTile();
 		
-        tile0.setPosition(position0); //prova con un nuovo pair già settato da mettere random dopo
+        tile0.setPosition(position0);
         tile1.setPosition(position1);
         Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
 
