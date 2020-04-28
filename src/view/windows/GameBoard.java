@@ -174,27 +174,16 @@ public class GameBoard extends Pane{
 		this.getChildren().add(background);
 	}	
 	
-<<<<<<< HEAD
 	public void addTile(Tile tile){
-        double layoutX = tile.getPosition().getX()*CELL_SIZE+ 5;
-        double layoutY = tile.getPosition().getY()*CELL_SIZE +5;
+        double layoutX = tile.getPosition().getX()*CELL_SIZE + 8;
+        double layoutY = tile.getPosition().getY()*CELL_SIZE + 8;
 
         tile.setLayoutX(layoutX);
         tile.setLayoutY(layoutY);
         gridGroup.getChildren().add(tile);
     }
-=======
-	public Tile addTile(int x, int y){
-		Tile tile = new Tile(Tile.randomTile());
-		tile.setLayoutX(x*cellsDim+5);
-		tile.setLayoutY(y*cellsDim+5);
-		return tile;
-		
-	}
->>>>>>> a6b9eff721774b4e66fc7a3c158537dd34bd8b66
 	
-	public void startGame() {
-		
+	public void startGame() {		
 		System.out.println("Inizia il gioco");
 	}
 
@@ -205,26 +194,8 @@ public class GameBoard extends Pane{
 	}
 
 	//questo metodo deve ridisegnare la griglia 
-<<<<<<< HEAD
 	public void updateGrid(Map<Pair<Integer,Integer>,Tile> grid) {
 		//da implementare (?) o fa già gameManager(?)
-=======
-	public void updateGrid(HashMap<Tile, Pair<Integer, Integer>> grid) {
-		// TODO Auto-generated method stub
-		//prova di esempio,ridisegno la griglia 
-		for(int i=0;i<ROWS;i++) {
-			for(int j=0;j<COLS;j++) {
-				Tile tile=new Tile(2); //si puo anche fare con il metodo addTile ma da errore perchè tile non viene istanziato (cambiare costruttore di tile)
-				tile.setLayoutX(i*cellsDim+8);
-				tile.setLayoutY(j*cellsDim+8); //servono campi per i numeri 
-				tiles.add(tile);
-			}
-		}
-		createGrid();
-		gridGroup.getChildren().addAll(tiles);
-		vBox.getChildren().add(gridGroup);
-		System.out.println("Griglia aggiornata");
->>>>>>> a6b9eff721774b4e66fc7a3c158537dd34bd8b66
 	}
 	
 }

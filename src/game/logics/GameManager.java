@@ -1,8 +1,6 @@
 package game.logics;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -17,6 +15,9 @@ public class GameManager extends Group{
 	private int score;
 	private Map<Pair<Integer,Integer>,Tile> grid;
 	private int gridSize;
+	private Random randX;
+	private Random randY;
+	
 	
 	public GameManager(int gridSize) {  //costruttore per la grandezza della griglia di default 4x4
 		this.gridSize=gridSize;
@@ -28,10 +29,14 @@ public class GameManager extends Group{
 	}
 	
 	private void startGame() {
+		randX = new Random();
+		randY= new Random();
+		
 		Tile tile0 =Tile.newRandomTile();
-		Tile tile1 = Tile.newRandomTile();
-        tile0.setPosition(new Pair<>(1,2)); //prova con un nuovo pair già settato da mettere random dopo 
-        tile1.setPosition(new Pair<>(2,2));
+		int x= randX.nextInt(gridSize);
+		int y= randY.nextInt(gridSize);
+		
+        tile0.setPosition(new Pair<>(x,y)); //prova con un nuovo pair già settato da mettere random dopo
 
         Arrays.asList(tile0).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
 
@@ -47,7 +52,7 @@ public class GameManager extends Group{
 	private void initGrid() {
 			for(int i=0;i<gridSize;i++) {
 				for(int j=0;j<gridSize;j++) {
-					grid.put(new Pair<>(j,i),null); //si può anche fare un metodo statico in tile tipo Tile.empty al posto di null
+					grid.put(new Pair<>(j,i), Tile.empty()); //si può anche fare un metodo statico in tile tipo Tile.empty al posto di null
 				}
 			}
 	}
