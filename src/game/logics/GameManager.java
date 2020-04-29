@@ -79,11 +79,11 @@ public class GameManager extends Group{
 	}
 	
 	public void move(Direction direction) {
-		moveGrid();
+		moveGrid(direction);
 		board.updateGrid(this.grid);
 	}
 
-	private void moveGrid() {
+	private void moveGrid(Direction direction) {
 		// TODO Auto-generated method stub		
 	}
 
