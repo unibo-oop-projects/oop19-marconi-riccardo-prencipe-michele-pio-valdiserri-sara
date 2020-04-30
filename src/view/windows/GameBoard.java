@@ -6,7 +6,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import game.logics.Game2048;
 import game.logics.Pair;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
@@ -61,15 +63,15 @@ public class GameBoard extends Pane{
 		reset.setLayoutY(480);		
 		reset.setText("RESET");
 		reset.getStyleClass().add("reset-button");
-		reset.setOnAction(e -> pressRT());
+		reset.setOnAction(e -> pressRT(e));
 		
 		this.getChildren().add(reset);
 	}
 	
-	private void pressRT() {
-		System.out.println("Clicco reset");
-		tiles.entrySet().stream().map(e -> e.getValue()).collect(Collectors.toList()).clear();
-		updateGrid(tiles);
+	private void pressRT(ActionEvent e) {
+    	Button btn = (Button)e.getSource();
+        btn.getScene().getWindow().hide();
+        new Game2048().startGame();
 	}
 
 	private void pressTB(){
