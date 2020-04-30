@@ -15,6 +15,10 @@ public class Pair<X,Y> {
 		this.y = y;
 	}
 
+	public Pair<Integer,Integer> offset(Direction direction){
+		return new Pair<>((int)x +direction.getX(),(int)y+direction.getY()); 
+	}
+	
 	public X getX() {
 		return x;
 	}

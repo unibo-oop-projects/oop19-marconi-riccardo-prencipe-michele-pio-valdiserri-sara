@@ -33,7 +33,7 @@ public class Tile extends Label{
 
 		this.value=value;
 		setText(""+value);
-		 getStyleClass().addAll("game-label", "game-tile-" + value);
+		getStyleClass().addAll("game-label", "game-tile-" + value);
 		
 	}
 	

@@ -29,8 +29,8 @@ public class GameBoard extends Pane{
 	public static final int SCREEN_WIDTH = 900;
 	public static final int SCREEN_HEIGTH = 700;
 	private static final double CELL_SIZE=105;	
-	private Group gridGroup;
-	private VBox vBox;	
+	private Group gridGroup=new Group();
+	private VBox vBox=new VBox();	
 	
 	private Map<Pair<Integer,Integer>, Tile> tiles = new HashMap<>();	
 	
@@ -165,7 +165,7 @@ public class GameBoard extends Pane{
 
         tile.setLayoutX(layoutX);
         tile.setLayoutY(layoutY);
-        gridGroup.getChildren().add(tile);
+        gridGroup.getChildren().add(tile); // il problema potrebbe essere qui crea: tile duplicate perchè non vengono istanziate 
     }
 	
 	public void startGame(Map<Pair<Integer, Integer>, Tile> grid){		
@@ -181,8 +181,9 @@ public class GameBoard extends Pane{
 	public void updateGrid(Map<Pair<Integer,Integer>,Tile> grid) {
 		for(int i=0;i<gridSize;i++) {
 			for(int j=0;j<gridSize;j++) {
-				gridGroup.getChildren().add(tiles.get(new Pair<>(i,j)));
+				gridGroup.getChildren().add(tiles.get(new Pair<>(j,i)));
 			}
 		}
+		
 	}	
 }

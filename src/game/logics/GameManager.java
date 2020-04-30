@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 
@@ -32,9 +33,10 @@ public class GameManager extends Group{
 		this.grid=new HashMap<>();
 		this.selected= new HashSet<>();
 		this.board=new GameBoard(gridSize);
-		this.getChildren().add(board);
-		startGame();
+		this.getChildren().add(board);		
 		initGrid();
+		startGame();
+		System.out.println(this.grid.toString());
 	}
 	
 	private Pair<Integer,Integer> randomPosition() {
@@ -46,6 +48,7 @@ public class GameManager extends Group{
 		}while(selected.contains(new Pair<>(x,y)));		
 		selected.add(new Pair<>(x,y));
 		return new Pair<>(x,y);
+		
 	}
 	
 	private void startGame() {		
@@ -73,19 +76,64 @@ public class GameManager extends Group{
 	public void initGrid() {
 			for(int i=0;i<gridSize;i++) {
 				for(int j=0;j<gridSize;j++) {
-					grid.put(new Pair<>(j,i), Tile.empty()); //si può anche fare un metodo statico in tile tipo Tile.empty al posto di null
+					grid.put(new Pair<>(j,i), null); //non andava bene con tile.empty() perchè forse è meglio con gli optional
 				}
 			}
 	}
 	
 	public void move(Direction direction) {
-		moveGrid(direction);
+		moveTiles(direction);
 		board.updateGrid(this.grid);
+		System.out.println(this.grid.toString());
 	}
 
-	private void moveGrid(Direction direction) {
-		// TODO Auto-generated method stub		
+	//da risolvere: muove solo una tile alla volta non so perchè bisogna rivedere gameLoop forse (?)
+	private void moveTiles(Direction direction) {		
+		for(int i=0;i<gridSize;i++){
+			for(int j=0;j<gridSize;j++) {
+				var thisPos=new Pair<>(j,i);
+				var farthest=findFarthestLocation(thisPos, direction); 
+				var opTile = optionalTile(thisPos);
+				
+	             //se c'è una tile in quella posizione e non è in posizione più lontana in quella direzione allora si muove
+	             if (opTile.isPresent() && !farthest.equals(thisPos)) {
+		            var tile = opTile.get();
+		            //mette in position più lontana la tile in position (j,i) 	
+		            grid.put(farthest, tile);
+		            //mette a null la vecchia position
+		            grid.replace(thisPos, null);
+		            
+		            tile.setPosition(farthest);
+	             }
+			}
+		}
+		redrawTilesInGameGrid();
+		//non so se bisogna ridisegnarle qui o in gameBoard(?)
+	    // caccia eccezioni perchè vengono aggiunti figli tile duplicati e non istanziati al group( nodo di javafx della griglia è duplicato visto che lo ridisegni sopra senza istanziarne un altro)
 	}
+	
+	
+	//ritorna vero se è una posizione valida
+	private boolean isValidPosition(Pair<Integer,Integer> pos) {
+		return pos.getX() >= 0 && pos.getX() < gridSize && pos.getY() >= 0 && pos.getY() < gridSize;
+	}
+	
+	//ritorna un optionalTile passandogli una certa position
+    private Optional<Tile> optionalTile(Pair<Integer,Integer> pos) {
+        return Optional.ofNullable(grid.get(pos));
+    }
+
+    //data una certa position ritorna la più lontana in quella direzione
+    private Pair<Integer,Integer> findFarthestLocation(Pair<Integer,Integer> pos, Direction direction) {
+        Pair<Integer,Integer> farthest;
+
+        do {
+            farthest = pos;
+            pos = farthest.offset(direction);
+        } while (isValidPosition(pos) && !optionalTile(pos).isPresent());
+
+        return farthest;
+    }
 
 	public void quitGame() {
 		System.exit(0);
