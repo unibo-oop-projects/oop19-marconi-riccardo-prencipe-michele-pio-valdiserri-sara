@@ -4,6 +4,7 @@ import game.logics.Tile;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import game.logics.Game2048;
@@ -181,11 +182,8 @@ public class GameBoard extends Pane{
 
 	//questo metodo deve ridisegnare la griglia 
 	public void updateGrid(Map<Pair<Integer,Integer>,Tile> grid) {
-		for(int i=0;i<gridSize;i++) {
-			for(int j=0;j<gridSize;j++) {
-				gridGroup.getChildren().add(tiles.get(new Pair<>(j,i)));
-			}
-		}
-		
-	}	
+		 // ho messo che ridisegna una nuova griglia sopra,non so se è tanto ottimale forse era meglio resettare quella sotto
+		grid.values().stream().filter(Objects::nonNull).forEach(t->this.addTile(t));
+	}
 }
+

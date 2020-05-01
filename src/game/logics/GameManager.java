@@ -89,27 +89,20 @@ public class GameManager extends Group{
 
 	//da risolvere: muove solo una tile alla volta non so perchè bisogna rivedere gameLoop forse (?)
 	private void moveTiles(Direction direction) {		
-		for(int i=0;i<gridSize;i++){
+		for(int i=0;i<gridSize;i++) {
 			for(int j=0;j<gridSize;j++) {
 				var thisPos=new Pair<>(j,i);
-				var farthest=findFarthestLocation(thisPos, direction); 
-				var opTile = optionalTile(thisPos);
+				var opTile=optionalTile(thisPos);
+				var farthest=findFarthestLocation(thisPos, direction);
 				
-	             //se c'è una tile in quella posizione e non è in posizione più lontana in quella direzione allora si muove
-	             if (opTile.isPresent() && !farthest.equals(thisPos)) {
-		            var tile = opTile.get();
-		            //mette in position più lontana la tile in position (j,i) 	
-		            grid.put(farthest, tile);
-		            //mette a null la vecchia position
-		            grid.replace(thisPos, null);
-		            
-		            tile.setPosition(farthest);
-	             }
+				if(opTile.isPresent() && !farthest.equals(thisPos)) {
+					var tile=opTile.get();
+					grid.put(farthest,tile);
+					grid.replace(thisPos,null);
+					tile.setPosition(farthest);
+				}
 			}
 		}
-		redrawTilesInGameGrid();
-		//non so se bisogna ridisegnarle qui o in gameBoard(?)
-	    // caccia eccezioni perchè vengono aggiunti figli tile duplicati e non istanziati al group( nodo di javafx della griglia è duplicato visto che lo ridisegni sopra senza istanziarne un altro)
 	}
 	
 	
