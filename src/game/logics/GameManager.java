@@ -97,10 +97,11 @@ public class GameManager extends Group{
 				var nextPosition = farthest.offset(direction);
 				
 				//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
-				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() /*&& isMergeable()*/) {
+				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {
 					//merge e aggiornamento punteggio
-					var tile=opTile.get();
-					
+					var valueTile1=opTile.get().getValue();
+					var valueTile2=optionalTile(thisPos).get().getValue();
+					Tile tile= new Tile(valueTile1+valueTile2);
 					
 					grid.put(nextPosition, tile);
 	                grid.replace(thisPos, null);
@@ -116,8 +117,13 @@ public class GameManager extends Group{
 				}
 			}
 		}
-	}
+	}	
 	
+	private boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition) {
+		var first= optionalTile(thisPos).get();
+		var second=optionalTile(nextPosition).get();
+		return first.getValue()==second.getValue();
+	}
 	
 	//ritorna vero se è una posizione valida
 	private boolean isValidPosition(Pair<Integer,Integer> pos) {

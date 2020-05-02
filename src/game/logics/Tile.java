@@ -32,7 +32,7 @@ public class Tile extends Label{
         setAlignment(Pos.CENTER);
 
 		this.value=value;
-		setText(""+value);
+		setText(Integer.toString(value));
 		getStyleClass().addAll("game-label", "game-tile-" + value);
 		
 	}
