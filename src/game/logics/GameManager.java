@@ -88,32 +88,83 @@ public class GameManager extends Group{
 	}
 
 	//da risolvere: muove solo una tile alla volta non so perchè bisogna rivedere gameLoop forse (?)
-	private void moveTiles(Direction direction) {		
-		for(int i=0;i<gridSize;i++) {
-			for(int j=0;j<gridSize;j++) {
-				var thisPos=new Pair<>(j,i);
-				var opTile=optionalTile(thisPos);
-				var farthest=findFarthestLocation(thisPos, direction);
-				var nextPosition = farthest.offset(direction);
-				
-				//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
-				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {
-					//merge e aggiornamento punteggio
-					var valueTile1=opTile.get().getValue();
-					var valueTile2=optionalTile(thisPos).get().getValue();
-					Tile tile= new Tile(valueTile1+valueTile2);
+	private void moveTiles(Direction direction) {	
+		if(direction.equals(Direction.DOWN) || direction.equals(Direction.RIGHT)){
+			for(int i=gridSize-1;i>=0;i--) {			
+				for(int j=gridSize-1;j>=0;j--) {
+					var thisPos=new Pair<>(j,i);
+					var opTile=optionalTile(thisPos);
+					var farthest=findFarthestLocation(thisPos, direction);
+					var nextPosition = farthest.offset(direction);
 					
-					grid.put(nextPosition, tile);
-	                grid.replace(thisPos, null);
-	                
-	                tile.setPosition(nextPosition);                
-	                
+					//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
+					if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {
+						//merge e aggiornamento punteggio
+						var valueTile1=opTile.get().getValue();
+						var valueTile2=optionalTile(thisPos).get().getValue();
+						Tile tile= new Tile(valueTile1+valueTile2);
+						
+						grid.put(nextPosition, tile);
+		                grid.replace(thisPos, null);
+		                
+		                tile.setPosition(nextPosition); 
+		                
+		                /*
+		                 * aggiornamento punteggio 
+		                 * board.addPoints(tile.getValue());
+		                 */
+		                
+		                
+		                
+		                /*
+		                 * vinto impostare finestra di fine gioco
+		                 
+		                if(tile.value==2048) {
+		                	won=true;
+		                	board.setGameWon();
+		                }
+		                */
+		                
+					}
+					else if(opTile.isPresent() && !farthest.equals(thisPos)) {
+						var tile=opTile.get();
+						grid.put(farthest,tile);
+						grid.replace(thisPos,null);
+						tile.setPosition(farthest);
+					}
+					
+					/*aggiungere una nuova tile in una nuova posizione valida tra quelle rimanenti e check lose*/
 				}
-				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
-					var tile=opTile.get();
-					grid.put(farthest,tile);
-					grid.replace(thisPos,null);
-					tile.setPosition(farthest);
+			}
+		}
+		else
+		{
+			for(int i=0;i<gridSize;i++) {				
+				for(int j=0;j<gridSize;j++) {
+					var thisPos=new Pair<>(j,i);
+					var opTile=optionalTile(thisPos);
+					var farthest=findFarthestLocation(thisPos, direction);
+					var nextPosition = farthest.offset(direction);
+					
+					//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
+					if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {
+						//merge e aggiornamento punteggio
+						var valueTile1=opTile.get().getValue();
+						var valueTile2=optionalTile(thisPos).get().getValue();
+						Tile tile= new Tile(valueTile1+valueTile2);
+						
+						grid.put(nextPosition, tile);
+		                grid.replace(thisPos, null);
+		                
+		                tile.setPosition(nextPosition);                
+		                
+					}
+					else if(opTile.isPresent() && !farthest.equals(thisPos)) {
+						var tile=opTile.get();
+						grid.put(farthest,tile);
+						grid.replace(thisPos,null);
+						tile.setPosition(farthest);
+					}
 				}
 			}
 		}
