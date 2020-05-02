@@ -94,8 +94,21 @@ public class GameManager extends Group{
 				var thisPos=new Pair<>(j,i);
 				var opTile=optionalTile(thisPos);
 				var farthest=findFarthestLocation(thisPos, direction);
+				var nextPosition = farthest.offset(direction);
 				
-				if(opTile.isPresent() && !farthest.equals(thisPos)) {
+				//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
+				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() /*&& isMergeable()*/) {
+					//merge e aggiornamento punteggio
+					var tile=opTile.get();
+					
+					
+					grid.put(nextPosition, tile);
+	                grid.replace(thisPos, null);
+	                
+	                tile.setPosition(nextPosition);                
+	                
+				}
+				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
 					var tile=opTile.get();
 					grid.put(farthest,tile);
 					grid.replace(thisPos,null);
@@ -138,6 +151,5 @@ public class GameManager extends Group{
 
 	public Map<Pair<Integer,Integer>,Tile> getGrid() {
 		return this.grid;
-	}
-	
+	}	
 }

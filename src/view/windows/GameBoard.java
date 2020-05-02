@@ -182,9 +182,13 @@ public class GameBoard extends Pane{
 
 	//questo metodo deve ridisegnare la griglia 
 	public void updateGrid(Map<Pair<Integer,Integer>,Tile> grid) {
+<<<<<<< HEAD
 		gridGroup.getChildren().clear();
 		createGrid();
 		 // ho messo che ridisegna una nuova griglia sopra,non so se è tanto ottimale forse era meglio resettare quella sotto
+=======
+		createGrid(); // ho messo che ridisegna una nuova griglia sopra,non so se è tanto ottimale forse era meglio resettare quella sotto
+>>>>>>> e2a5479d7a2fcab0083e679d59c0bc0f53370eab
 		grid.values().stream().filter(Objects::nonNull).forEach(t->this.addTile(t));
 	}
 }
