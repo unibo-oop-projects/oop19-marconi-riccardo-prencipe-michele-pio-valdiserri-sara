@@ -5,8 +5,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.stream.Collectors;
-
 import game.logics.Game2048;
 import game.logics.Pair;
 import javafx.event.ActionEvent;
@@ -28,7 +26,6 @@ public class GameBoard extends Pane{
 	
 	private Label points;
 	private final int gridSize;
-	
 	public static final int SCREEN_WIDTH = 900;
 	public static final int SCREEN_HEIGTH = 700;
 	private static final double CELL_SIZE=105;	
@@ -39,6 +36,7 @@ public class GameBoard extends Pane{
 	
 	public GameBoard(int gridSize) {
 		this.gridSize=gridSize;
+		this.points=new Label();
 		setBackgroundColor();
 		setTitle();
 		setScore();
@@ -89,8 +87,7 @@ public class GameBoard extends Pane{
 	}
 
 	private void setPoints() {
-		Label points = new Label();
-		points.setText("0");
+		points.setText(Integer.toString(0));
 		points.getStyleClass().add("game-points");
 		points.setPrefSize(100, 70);
 		points.setLayoutY(120);
@@ -183,8 +180,6 @@ public class GameBoard extends Pane{
 	//questo metodo deve ridisegnare la griglia 
 	public void updateGrid(Map<Pair<Integer,Integer>,Tile> grid) {
 		gridGroup.getChildren().clear();
-		createGrid();
-		 // ho messo che ridisegna una nuova griglia sopra,non so se è tanto ottimale forse era meglio resettare quella sotto
 		createGrid(); // ho messo che ridisegna una nuova griglia sopra,non so se è tanto ottimale forse era meglio resettare quella sotto
 		grid.values().stream().filter(Objects::nonNull).forEach(t->this.addTile(t));
 	}

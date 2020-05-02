@@ -30,6 +30,7 @@ public class GameManager extends Group{
 	
 	public GameManager(int gridSize) {  //costruttore per la grandezza della griglia di default 4x4
 		this.gridSize=gridSize;
+		this.score=0;
 		this.grid=new HashMap<>();
 		this.selected= new HashSet<>();
 		this.board=new GameBoard(gridSize);
@@ -84,6 +85,7 @@ public class GameManager extends Group{
 	public void move(Direction direction) {
 		moveTiles(direction);
 		board.updateGrid(this.grid);
+		board.updateScore(this.score);
 		System.out.println(this.grid.toString());
 	}
 
@@ -100,21 +102,8 @@ public class GameManager extends Group{
 					//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
 					if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {
 						//merge e aggiornamento punteggio
-						var valueTile1=opTile.get().getValue();
-						var valueTile2=optionalTile(thisPos).get().getValue();
-						Tile tile= new Tile(valueTile1+valueTile2);
-						
-						grid.put(nextPosition, tile);
-		                grid.replace(thisPos, null);
-		                
-		                tile.setPosition(nextPosition); 
-		                
-		                /*
-		                 * aggiornamento punteggio 
-		                 * board.addPoints(tile.getValue());
-		                 */
-		                
-		                
+						merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
+		                grid.replace(thisPos, null);               
 		                
 		                /*
 		                 * vinto impostare finestra di fine gioco
@@ -149,15 +138,8 @@ public class GameManager extends Group{
 					//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
 					if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {
 						//merge e aggiornamento punteggio
-						var valueTile1=opTile.get().getValue();
-						var valueTile2=optionalTile(thisPos).get().getValue();
-						Tile tile= new Tile(valueTile1+valueTile2);
-						
-						grid.put(nextPosition, tile);
-		                grid.replace(thisPos, null);
-		                
-		                tile.setPosition(nextPosition);                
-		                
+						merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
+		                grid.replace(thisPos, null);                
 					}
 					else if(opTile.isPresent() && !farthest.equals(thisPos)) {
 						var tile=opTile.get();
@@ -170,6 +152,13 @@ public class GameManager extends Group{
 		}
 	}	
 	
+	private void merge(int value1, int value2, Pair<Integer, Integer> nextPosition) {
+		Tile tile= new Tile(value1+value2);
+		grid.put(nextPosition, tile);
+        tile.setPosition(nextPosition);
+        this.score=score+tile.getValue();
+	}
+
 	private boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition) {
 		var first= optionalTile(thisPos).get();
 		var second=optionalTile(nextPosition).get();
