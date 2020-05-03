@@ -37,7 +37,7 @@ public class GameBoard extends Pane{
 	public static final int SCREEN_HEIGTH = 700;
 	public static final double CELL_SIZE=105;	 //occhio all'incapsulamento
 	private Group gridGroup=new Group();
-	private VBox vBox=new VBox();	
+	private VBox vBox=new VBox();
 	
 	private Map<Pair<Integer,Integer>, Tile> tiles = new HashMap<>();	
 	
@@ -164,8 +164,7 @@ public class GameBoard extends Pane{
         vBox.setLayoutX((SCREEN_WIDTH-CELL_SIZE*gridSize)/2 - 6);
         vBox.setLayoutY(230);
         this.getChildren().add(vBox);
-    }
-	
+    }	
 
 	private void setBackgroundColor() {
 		Rectangle background=new Rectangle();
@@ -236,6 +235,5 @@ public class GameBoard extends Pane{
 	public void removeTiles(Set<Tile> mergedToBeRemoved) {
 		gridGroup.getChildren().removeAll(mergedToBeRemoved);
 	}
-
 }
 
