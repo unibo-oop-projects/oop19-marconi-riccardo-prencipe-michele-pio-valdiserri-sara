@@ -5,8 +5,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+
 import game.logics.Game2048;
 import game.logics.Pair;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
@@ -20,15 +25,17 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 import view.utils.FXMLPath;
 
 public class GameBoard extends Pane{
 	
 	private Label points;
+	private Label movePoints;
 	private final int gridSize;
 	public static final int SCREEN_WIDTH = 900;
 	public static final int SCREEN_HEIGTH = 700;
-	private static final double CELL_SIZE=105;	
+	public static final double CELL_SIZE=105;	 //occhio all'incapsulamento
 	private Group gridGroup=new Group();
 	private VBox vBox=new VBox();	
 	
@@ -37,10 +44,12 @@ public class GameBoard extends Pane{
 	public GameBoard(int gridSize) {
 		this.gridSize=gridSize;
 		this.points=new Label();
+		this.movePoints=new Label();
 		setBackgroundColor();
 		setTitle();
 		setScore();
 		setPoints();
+		setMovePoints();
 		createGrid();
 		setButtons();
 	}
@@ -86,6 +95,15 @@ public class GameBoard extends Pane{
 		}
 	}
 
+	private void setMovePoints() {
+		movePoints.getStyleClass().add("game-points");
+		movePoints.setLayoutY(120);
+		movePoints.setAlignment(Pos.CENTER);
+		movePoints.setPrefSize(100, 70);
+		movePoints.setLayoutX((SCREEN_WIDTH/2)-50);
+		this.getChildren().add(movePoints);
+	}
+	
 	private void setPoints() {
 		points.setText(Integer.toString(0));
 		points.getStyleClass().add("game-points");
@@ -173,9 +191,40 @@ public class GameBoard extends Pane{
 		this.tiles=grid;
 	}
 
-	public void updateScore(int score) {
-		points.setText(Integer.toString(score));
+	public void updateScore(int score) {	
+		animateScore(score);
+		int myScore=Integer.parseInt(points.getText())+score;
+		points.setText(""+myScore);
 	}
+
+	private void animateScore(int score) {
+        if (score == 0) {
+            return;
+        }
+
+        final var timeline = new Timeline();
+        movePoints.setText("+" + score);
+        movePoints.setOpacity(1);
+
+        double posX = movePoints.localToScene(movePoints.getWidth() / 2d, 0).getX();
+        movePoints.setTranslateX(0);
+        movePoints.setTranslateX(movePoints.sceneToLocal(posX, 0).getX() - movePoints.getWidth() / 2d);
+        movePoints.setLayoutY(20);
+
+        final var kvO = new KeyValue(movePoints.opacityProperty(), 0);
+        final var kvY = new KeyValue(movePoints.layoutYProperty(), 100);
+
+        var animationDuration = Duration.millis(600);
+        final KeyFrame kfO = new KeyFrame(animationDuration, kvO);
+        final KeyFrame kfY = new KeyFrame(animationDuration, kvY);
+
+        timeline.getKeyFrames().add(kfO);
+        timeline.getKeyFrames().add(kfY);
+        timeline.play();
+        timeline.setOnFinished(e->{
+        	movePoints.setText(""+ score);
+        });
+    }
 
 	//questo metodo deve ridisegnare la griglia 
 	public void updateGrid(Map<Pair<Integer,Integer>,Tile> grid) {
@@ -183,5 +232,10 @@ public class GameBoard extends Pane{
 		createGrid(); // ho messo che ridisegna una nuova griglia sopra,non so se è tanto ottimale forse era meglio resettare quella sotto
 		grid.values().stream().filter(Objects::nonNull).forEach(t->this.addTile(t));
 	}
+
+	public void removeTiles(Set<Tile> mergedToBeRemoved) {
+		gridGroup.getChildren().removeAll(mergedToBeRemoved);
+	}
+	
 }
 

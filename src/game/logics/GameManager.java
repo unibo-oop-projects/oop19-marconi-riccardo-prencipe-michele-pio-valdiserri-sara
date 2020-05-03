@@ -1,15 +1,24 @@
 package game.logics;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.BinaryOperator;
+import java.util.function.IntBinaryOperator;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
+import javafx.animation.ParallelTransition;
 import javafx.scene.Group;
+import view.windows.Animations;
 import view.windows.GameBoard;
 
 public class GameManager extends Group{
@@ -28,13 +37,26 @@ public class GameManager extends Group{
 	private int x;
 	private int y;
 	
-	public GameManager(int gridSize) {  //costruttore per la grandezza della griglia di default 4x4
+	private List<Integer> traversalX;
+	private List<Integer> traversalY;
+	
+	private Animations animation;
+	private Set<Tile> mergedToBeRemoved=new HashSet<>();
+	private boolean clearMerge;
+	private boolean merged;
+	private int oldScore;
+	private int myScore;
+	
+	public GameManager(int gridSize) {//costruttore per la grandezza della griglia di default 4x4
 		this.gridSize=gridSize;
 		this.score=0;
 		this.grid=new HashMap<>();
+		this.animation=new Animations();
 		this.selected= new HashSet<>();
 		this.board=new GameBoard(gridSize);
-		this.getChildren().add(board);		
+		this.getChildren().add(board);
+		this.traversalX=IntStream.range(0, gridSize).boxed().collect(Collectors.toList());
+		this.traversalY=IntStream.range(0, gridSize).boxed().collect(Collectors.toList());
 		initGrid();
 		startGame();
 		System.out.println(this.grid.toString());
@@ -75,88 +97,85 @@ public class GameManager extends Group{
 	}
 
 	public void initGrid() {
-			for(int i=0;i<gridSize;i++) {
-				for(int j=0;j<gridSize;j++) {
-					grid.put(new Pair<>(j,i), null); //non andava bene con tile.empty() perchè forse è meglio con gli optional
-				}
-			}
+		traversalX.forEach(x->{
+			traversalY.forEach(y->{
+				grid.put(new Pair<>(x,y),null);
+			});
+		});
 	}
+	
+	private void sortGrid(Direction direction) {
+        Collections.sort(traversalX, direction.equals(Direction.RIGHT) ? Collections.reverseOrder() : Integer::compareTo);
+        Collections.sort(traversalY, direction.equals(Direction.DOWN) ? Collections.reverseOrder() : Integer::compareTo);
+    }
 	
 	public void move(Direction direction) {
 		moveTiles(direction);
 		board.updateGrid(this.grid);
-		board.updateScore(this.score);
+		board.updateScore(myScore);
 		System.out.println(this.grid.toString());
 	}
 
 	//da risolvere: muove solo una tile alla volta non so perchè bisogna rivedere gameLoop forse (?)
 	private void moveTiles(Direction direction) {	
-		if(direction.equals(Direction.DOWN) || direction.equals(Direction.RIGHT)){
-			for(int i=gridSize-1;i>=0;i--) {			
-				for(int j=gridSize-1;j>=0;j--) {
-					var thisPos=new Pair<>(j,i);
-					var opTile=optionalTile(thisPos);
-					var farthest=findFarthestLocation(thisPos, direction);
-					var nextPosition = farthest.offset(direction);
+		myScore=0;
+		sortGrid(direction);
+		var parallelTransition=new ParallelTransition();
+		mergedToBeRemoved.clear();
+		traversalX.forEach(x->{
+			traversalY.forEach(y->{
+				var thisPos=new Pair<>(x,y);
+				var opTile=optionalTile(thisPos);
+				var farthest=findFarthestLocation(thisPos, direction);
+				var nextPosition = farthest.offset(direction);
+				
+				//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
+				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {					
+					Tile tile=merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
 					
-					//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
-					if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {
-						//merge e aggiornamento punteggio
-						merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
-		                grid.replace(thisPos, null);               
-		                
-		                /*
-		                 * vinto impostare finestra di fine gioco
-		                 
-		                if(tile.value==2048) {
-		                	won=true;
-		                	board.setGameWon();
-		                }
-		                */
-		                
-					}
-					else if(opTile.isPresent() && !farthest.equals(thisPos)) {
-						var tile=opTile.get();
-						grid.put(farthest,tile);
-						grid.replace(thisPos,null);
-						tile.setPosition(farthest);
-					}
-					
-					/*aggiungere una nuova tile in una nuova posizione valida tra quelle rimanenti e check lose*/
+		            grid.replace(thisPos, null);               
+		            
+					//parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
+		            //non funziona non so perchè parte dalla posizione dove deve arrivare forse perchè optile è impostata a quella dopo
+		            myScore=tile.getValue();
+		            
+		            /*
+		             * vinto impostare finestra di fine gioco
+		             
+		            if(tile.value==2048) {
+		            	won=true;
+		            	board.setGameWon();
+		            }
+		            */
+		            mergedToBeRemoved.add(opTile.get());
+		            
 				}
-			}
-		}
-		else
-		{
-			for(int i=0;i<gridSize;i++) {				
-				for(int j=0;j<gridSize;j++) {
-					var thisPos=new Pair<>(j,i);
-					var opTile=optionalTile(thisPos);
-					var farthest=findFarthestLocation(thisPos, direction);
-					var nextPosition = farthest.offset(direction);
+				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
+					var tile=opTile.get();
+					parallelTransition.getChildren().add(animation.slidingAnimation(tile,farthest));
+
+		            parallelTransition.play();
+					grid.put(farthest,tile);
+					grid.replace(thisPos,null);
 					
-					//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
-					if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {
-						//merge e aggiornamento punteggio
-						merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
-		                grid.replace(thisPos, null);                
-					}
-					else if(opTile.isPresent() && !farthest.equals(thisPos)) {
-						var tile=opTile.get();
-						grid.put(farthest,tile);
-						grid.replace(thisPos,null);
-						tile.setPosition(farthest);
-					}
+					tile.setPosition(farthest);
+					
 				}
-			}
-		}
-	}	
+				/*aggiungere una nuova tile in una nuova posizione valida tra quelle rimanenti e check lose*/
+			});
+		});
+		
+	}
 	
-	private void merge(int value1, int value2, Pair<Integer, Integer> nextPosition) {
+	private Tile merge(int value1, int value2, Pair<Integer, Integer> nextPosition) {
+		var parallelTransition=new ParallelTransition();
 		Tile tile= new Tile(value1+value2);
 		grid.put(nextPosition, tile);
         tile.setPosition(nextPosition);
-        this.score=score+tile.getValue();
+        this.score+=tile.getValue();
+        parallelTransition.getChildren().add(animation.mergingAnimation(tile));
+        parallelTransition.play();
+        return tile;
 	}
 
 	private boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition) {
