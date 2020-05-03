@@ -32,8 +32,10 @@ public class GameManager extends Group{
 	private Random randY;
 	private Pair<Integer,Integer> position0;
 	private Pair<Integer,Integer> position1;
+	private Pair<Integer,Integer> position;
 	private Tile tile0;
 	private Tile tile1;
+	private Tile tile;
 	private int x;
 	private int y;
 	
@@ -71,11 +73,13 @@ public class GameManager extends Group{
 		}while(selected.contains(new Pair<>(x,y)));		
 		selected.add(new Pair<>(x,y));
 		return new Pair<>(x,y);
-		
+	
 	}
 	
 	private void startGame() {		
-		position0=randomPosition();
+		createnewTile();
+		createnewTile();
+		/*position0=randomPosition();
 		position1=randomPosition();
 		
 		tile0 =Tile.newRandomTile();
@@ -87,9 +91,17 @@ public class GameManager extends Group{
         Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
         
         grid.put(position0, tile0);
-        grid.put(position1, tile1);
+        grid.put(position1, tile1);*/
         redrawTilesInGameGrid();
         board.startGame(grid);
+	}
+	
+	public void createnewTile(){
+	   position=randomPosition();
+	   tile=Tile.newRandomTile();
+	   tile.setPosition(position);
+	  Arrays.asList(tile).stream().filter(Objects::nonNull).forEach(t->grid.put(t.getPosition(), t));
+	   grid.put(position,tile);
 	}
 
 	private void redrawTilesInGameGrid() {
@@ -112,7 +124,12 @@ public class GameManager extends Group{
 	public void move(Direction direction) {
 		moveTiles(direction);
 		board.updateGrid(this.grid);
+<<<<<<< HEAD
 		board.updateScore(myScore);
+=======
+		createnewTile();
+		board.updateScore(this.score);
+>>>>>>> 8e1ae105abd16160c776776bc664387272249a1a
 		System.out.println(this.grid.toString());
 	}
 
@@ -217,4 +234,5 @@ public class GameManager extends Group{
 	public Map<Pair<Integer,Integer>,Tile> getGrid() {
 		return this.grid;
 	}	
+
 }

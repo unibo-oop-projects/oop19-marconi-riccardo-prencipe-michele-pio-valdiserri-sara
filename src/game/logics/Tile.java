@@ -1,9 +1,5 @@
 package game.logics;
 
-/*import static game.logics.Value._0;
-import static game.logics.Value._2;
-import static game.logics.Value._4;
-*/
 import java.lang.Math;
 
 import javafx.geometry.Pos;
@@ -19,7 +15,6 @@ import javafx.scene.control.Label;
 
 public class Tile extends Label{
 	
-	//private final Value value; // c'è bisogno di un campo per la position con i metodi getter and setter
 	private final int value;
 	private Pair<Integer,Integer> position;
 	private final int squareSize = 90;
