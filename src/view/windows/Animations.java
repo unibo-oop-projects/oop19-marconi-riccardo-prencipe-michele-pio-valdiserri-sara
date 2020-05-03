@@ -15,9 +15,9 @@ import javafx.scene.control.Label;
 import javafx.util.Duration;
 
 public class Animations {
-	private static final Duration MOVE_TILE = Duration.millis(1000);
+	private static final Duration MOVE_TILE = Duration.millis(100);
 	private static final Duration SPAWN_TILE = Duration.millis(125);
-	private static final Duration MERGING_TILE = Duration.millis(100);
+	private static final Duration MERGING_TILE = Duration.millis(105);
 	
 
     public ScaleTransition spawnTileAnimation(Tile tile) {

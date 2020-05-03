@@ -77,9 +77,9 @@ public class GameManager extends Group{
 	}
 	
 	private void startGame() {		
-		createnewTile();
-		createnewTile();
-		/*position0=randomPosition();
+		/*createnewTile();
+		createnewTile();*/
+		position0=randomPosition();
 		position1=randomPosition();
 		
 		tile0 =Tile.newRandomTile();
@@ -91,7 +91,7 @@ public class GameManager extends Group{
         Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
         
         grid.put(position0, tile0);
-        grid.put(position1, tile1);*/
+        grid.put(position1, tile1);
         redrawTilesInGameGrid();
         board.startGame(grid);
 	}
@@ -100,7 +100,7 @@ public class GameManager extends Group{
 	   position=randomPosition();
 	   tile=Tile.newRandomTile();
 	   tile.setPosition(position);
-	  Arrays.asList(tile).stream().filter(Objects::nonNull).forEach(t->grid.put(t.getPosition(), t));
+	   Arrays.asList(tile).stream().filter(Objects::nonNull).forEach(t->grid.put(t.getPosition(), t));
 	   grid.put(position,tile);
 	}
 
@@ -124,12 +124,8 @@ public class GameManager extends Group{
 	public void move(Direction direction) {
 		moveTiles(direction);
 		board.updateGrid(this.grid);
-<<<<<<< HEAD
 		board.updateScore(myScore);
-=======
-		createnewTile();
-		board.updateScore(this.score);
->>>>>>> 8e1ae105abd16160c776776bc664387272249a1a
+		//createnewTile();
 		System.out.println(this.grid.toString());
 	}
 
