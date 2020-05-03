@@ -205,7 +205,8 @@ public class GameManager extends Group{
         parallelTransition.play();
         return tile;
 	}
-
+	
+	//aggiungo il push
 	private boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition) {
 		var first= optionalTile(thisPos).get();
 		var second=optionalTile(nextPosition).get();
