@@ -183,7 +183,7 @@ public class GameBoard extends Pane{
 
         tile.setLayoutX(layoutX);
         tile.setLayoutY(layoutY);
-        gridGroup.getChildren().add(tile); // il problema potrebbe essere qui crea: tile duplicate perchè non vengono istanziate 
+        gridGroup.getChildren().add(tile);
     }
 	
 	public void startGame(Map<Pair<Integer, Integer>, Tile> grid){		
@@ -236,6 +236,6 @@ public class GameBoard extends Pane{
 	public void removeTiles(Set<Tile> mergedToBeRemoved) {
 		gridGroup.getChildren().removeAll(mergedToBeRemoved);
 	}
-	
+
 }
 
