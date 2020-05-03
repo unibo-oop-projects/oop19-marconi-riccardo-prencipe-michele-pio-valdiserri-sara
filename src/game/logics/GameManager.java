@@ -26,16 +26,12 @@ public class GameManager extends Group{
 	private GameBoard board;
 	private int score;
 	private Map<Pair<Integer,Integer>,Tile> grid;
-	private Set<Pair<Integer,Integer>> selected;
+	private Set<Pair<Integer,Integer>> freePositions;
 	private int gridSize;
 	private Random randX;
 	private Random randY;
-	private Pair<Integer,Integer> position0;
-	private Pair<Integer,Integer> position1;
 	private Pair<Integer,Integer> position;
-	private Tile tile0;
-	private Tile tile1;
-	private Tile tile;
+	private Tile newTile;
 	private int x;
 	private int y;
 	
@@ -54,7 +50,7 @@ public class GameManager extends Group{
 		this.score=0;
 		this.grid=new HashMap<>();
 		this.animation=new Animations();
-		this.selected= new HashSet<>();
+		this.freePositions= new HashSet<>();
 		this.board=new GameBoard(gridSize);
 		this.getChildren().add(board);
 		this.traversalX=IntStream.range(0, gridSize).boxed().collect(Collectors.toList());
@@ -70,38 +66,25 @@ public class GameManager extends Group{
 			randY= new Random();
 			x= randX.nextInt(gridSize);
 			y= randY.nextInt(gridSize);	
-		}while(selected.contains(new Pair<>(x,y)));		
-		selected.add(new Pair<>(x,y));
+		}while(freePositions.contains(new Pair<>(x,y)));		
+		freePositions.add(new Pair<>(x,y));
 		return new Pair<>(x,y);
 	
 	}
 	
 	private void startGame() {		
-		/*createnewTile();
-		createnewTile();*/
-		position0=randomPosition();
-		position1=randomPosition();
-		
-		tile0 =Tile.newRandomTile();
-		tile1 =Tile.newRandomTile();
-		
-        tile0.setPosition(position0);
-        tile1.setPosition(position1);
-        
-        Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
-        
-        grid.put(position0, tile0);
-        grid.put(position1, tile1);
+		createnewTile();
+		createnewTile();
         redrawTilesInGameGrid();
         board.startGame(grid);
 	}
 	
 	public void createnewTile(){
 	   position=randomPosition();
-	   tile=Tile.newRandomTile();
-	   tile.setPosition(position);
-	   Arrays.asList(tile).stream().filter(Objects::nonNull).forEach(t->grid.put(t.getPosition(), t));
-	   grid.put(position,tile);
+	   newTile=Tile.newRandomTile();
+	   newTile.setPosition(position);
+	   Arrays.asList(newTile).stream().filter(Objects::nonNull).forEach(t->grid.put(t.getPosition(), t));
+	   grid.put(position,newTile);
 	}
 
 	private void redrawTilesInGameGrid() {
@@ -123,9 +106,9 @@ public class GameManager extends Group{
 	
 	public void move(Direction direction) {
 		moveTiles(direction);
+		createnewTile();
 		board.updateGrid(this.grid);
 		board.updateScore(myScore);
-		//createnewTile();
 		System.out.println(this.grid.toString());
 	}
 
@@ -182,13 +165,13 @@ public class GameManager extends Group{
 	
 	private Tile merge(int value1, int value2, Pair<Integer, Integer> nextPosition) {
 		var parallelTransition=new ParallelTransition();
-		Tile tile= new Tile(value1+value2);
-		grid.put(nextPosition, tile);
-        tile.setPosition(nextPosition);
-        this.score+=tile.getValue();
-        parallelTransition.getChildren().add(animation.mergingAnimation(tile));
+		Tile mergedTile= new Tile(value1+value2);
+		grid.put(nextPosition, mergedTile);
+        mergedTile.setPosition(nextPosition);
+        this.score=this.score+mergedTile.getValue();
+        parallelTransition.getChildren().add(animation.mergingAnimation(mergedTile));
         parallelTransition.play();
-        return tile;
+        return mergedTile;
 	}
 
 	private boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition) {
