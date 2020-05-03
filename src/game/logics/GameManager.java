@@ -1,6 +1,7 @@
 package game.logics;
 
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -16,6 +17,7 @@ import java.util.function.IntBinaryOperator;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import javafx.animation.Animation;
 import javafx.animation.ParallelTransition;
 import javafx.scene.Group;
 import view.windows.Animations;
@@ -44,6 +46,7 @@ public class GameManager extends Group{
 	private boolean merged;
 	private int oldScore;
 	private int myScore;
+	private Set<Pair<Integer, Integer>> positions=new HashSet<>();
 	
 	public GameManager(int gridSize) {//costruttore per la grandezza della griglia di default 4x4
 		this.gridSize=gridSize;
@@ -79,12 +82,25 @@ public class GameManager extends Group{
         board.startGame(grid);
 	}
 	
+<<<<<<< HEAD
 	public void createnewTile(){
 	   position=randomPosition();
 	   newTile=Tile.newRandomTile();
 	   newTile.setPosition(position);
 	   Arrays.asList(newTile).stream().filter(Objects::nonNull).forEach(t->grid.put(t.getPosition(), t));
 	   grid.put(position,newTile);
+=======
+	public void addNewTile(Pair<Integer,Integer> randomPosition){	   
+	   var tile=Tile.newRandomTile();
+	   var parallelTransition=new ParallelTransition();
+	   tile.setPosition(randomPosition);
+	   tile.setScaleX(0);
+	   tile.setScaleY(0);
+	   board.addTile(tile);
+	   grid.put(randomPosition,tile);
+	   parallelTransition.getChildren().add(animation.spawnTileAnimation(tile));
+	   parallelTransition.play();
+>>>>>>> b6cff0e1644f4f4edc226c3c9437bb3f76582fba
 	}
 
 	private void redrawTilesInGameGrid() {
@@ -92,8 +108,11 @@ public class GameManager extends Group{
 	}
 
 	public void initGrid() {
+		grid.clear();
+		positions.clear();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
+				positions.add(new Pair<>(x,y));
 				grid.put(new Pair<>(x,y),null);
 			});
 		});
@@ -148,18 +167,23 @@ public class GameManager extends Group{
 				}
 				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
 					var tile=opTile.get();
-					parallelTransition.getChildren().add(animation.slidingAnimation(tile,farthest));
+					//parallelTransition.getChildren().add(animation.slidingAnimation(tile,farthest));
 
-		            parallelTransition.play();
 					grid.put(farthest,tile);
 					grid.replace(thisPos,null);
 					
 					tile.setPosition(farthest);
 					
 				}
-				/*aggiungere una nuova tile in una nuova posizione valida tra quelle rimanenti e check lose*/
+
+	           // parallelTransition.play();
 			});
 		});
+		
+		//cerco una nuova position libera
+		var findPosition=findRandomFreePosition();
+		//aggiunge la tile con la opportuna animazione
+		addNewTile(findPosition);
 		
 	}
 	
@@ -188,8 +212,25 @@ public class GameManager extends Group{
 	//ritorna un optionalTile passandogli una certa position
     private Optional<Tile> optionalTile(Pair<Integer,Integer> pos) {
         return Optional.ofNullable(grid.get(pos));
+    } 
+    
+    
+    
+    private Pair<Integer,Integer> findRandomFreePosition() {
+        //mi cerco nella griglia tutte le posizioni in cui non c'è una tile
+    	var freePositions = positions.stream().filter(l -> grid.get(l) == null).collect(Collectors.toList());
+        
+        //caso in cui la griglia è piena di celle nella move tiles fare il check dead
+        if (freePositions.isEmpty()) {
+            return null;
+        }
+        
+        //ritorna una qualsiasi delle posizioni libere
+        return freePositions.get(new Random().nextInt(freePositions.size()));
     }
-
+    
+    
+    
     //data una certa position ritorna la più lontana in quella direzione
     private Pair<Integer,Integer> findFarthestLocation(Pair<Integer,Integer> pos, Direction direction) {
         Pair<Integer,Integer> farthest;
