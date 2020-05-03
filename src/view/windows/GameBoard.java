@@ -97,10 +97,10 @@ public class GameBoard extends Pane{
 
 	private void setMovePoints() {
 		movePoints.getStyleClass().add("game-points");
-		movePoints.setLayoutY(120);
+		movePoints.setLayoutY(94);
 		movePoints.setAlignment(Pos.CENTER);
 		movePoints.setPrefSize(100, 70);
-		movePoints.setLayoutX((SCREEN_WIDTH/2)-50);
+		movePoints.setLayoutX(SCREEN_WIDTH/2);
 		this.getChildren().add(movePoints);
 	}
 	
@@ -108,9 +108,9 @@ public class GameBoard extends Pane{
 		points.setText(Integer.toString(0));
 		points.getStyleClass().add("game-points");
 		points.setPrefSize(100, 70);
-		points.setLayoutY(120);
+		points.setLayoutY(94);
 		points.setAlignment(Pos.CENTER);
-		points.setLayoutX((SCREEN_WIDTH/2)-50);
+		points.setLayoutX((SCREEN_WIDTH/2));
 		this.getChildren().add(points);
 	}
 
@@ -120,8 +120,8 @@ public class GameBoard extends Pane{
 		score.setAlignment(Pos.CENTER);
 		score.getStyleClass().add("game-score");
 		score.setPrefSize(200, 100);
-		score.setLayoutY(55);
-		score.setLayoutX((SCREEN_WIDTH/2)-100);
+		score.setLayoutY(79);
+		score.setLayoutX((SCREEN_WIDTH/2)-150);
 		this.getChildren().add(score);
 	}
 
@@ -194,7 +194,7 @@ public class GameBoard extends Pane{
 	public void updateScore(int score) {	
 		animateScore(score);
 		int myScore=Integer.parseInt(points.getText())+score;
-		points.setText(""+myScore);
+		points.setText(Integer.toString(myScore));
 	}
 
 	private void animateScore(int score) {

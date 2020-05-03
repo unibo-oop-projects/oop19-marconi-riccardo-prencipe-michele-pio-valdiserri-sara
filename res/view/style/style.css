@@ -30,7 +30,8 @@
 .game-points {
     -fx-font-size: 32px;
 	-fx-text-fill: #793101;
-	-fx-font-family: Ebrima;
+	-fx-font-family: Ebrima;	
+	-fx-font-weight: bold;
 }
 
 .game-grid-cell {
