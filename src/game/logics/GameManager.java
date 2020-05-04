@@ -182,6 +182,14 @@ public class GameManager extends Group{
 		
 	}
 	
+	/*private boolean isGameOver(){
+		return false;
+	}*/
+	
+	private boolean isWin(int value){
+		return value==2048 ?  true : false ;
+	}
+	
 	private Tile merge(int value1, int value2, Pair<Integer, Integer> nextPosition) {
 		var parallelTransition=new ParallelTransition();
 		Tile tile= new Tile(value1+value2);
