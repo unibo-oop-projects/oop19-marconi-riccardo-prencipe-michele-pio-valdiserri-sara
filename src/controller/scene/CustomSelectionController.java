@@ -7,7 +7,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.AnchorPane;
 import view.utils.FXMLPath;
 
 public class CustomSelectionController {
@@ -17,9 +17,9 @@ public class CustomSelectionController {
 
     @FXML // URL location of the FXML file that was given to the FXMLLoader
     private URL location;
-    
-    @FXML
-    private BorderPane rootPane;
+
+    @FXML // fx:id="rootPane"
+    private AnchorPane rootPane; // Value injected by FXMLLoader
 
     @FXML
     void press3X3(ActionEvent event) {
@@ -40,7 +40,7 @@ public class CustomSelectionController {
     void press7X7(ActionEvent event) {
 
     }
-
+    
     @FXML
     void pressTBCustom(ActionEvent event) throws IOException {
     	this.rootPane.getChildren().clear();
