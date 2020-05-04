@@ -129,7 +129,7 @@ public class GameBoard extends Pane{
 		this.score.getStyleClass().add("game-score");
 		this.score.setPrefSize(200, 100);
 		this.score.setLayoutY(79);
-		this.score.setLayoutX((SCREEN_WIDTH/2)-150);
+		this.score.setLayoutX((SCREEN_WIDTH/2)-140);
 		this.getChildren().add(score);
 	}
 
