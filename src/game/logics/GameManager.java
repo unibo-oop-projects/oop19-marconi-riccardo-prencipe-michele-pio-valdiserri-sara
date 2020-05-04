@@ -156,7 +156,7 @@ public class GameManager extends Group{
 		            
 					//parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
 		            //non funziona non so perchè parte dalla posizione dove deve arrivare forse perchè optile è impostata a quella dopo
-		            myScore=tile.getValue();
+		            myScore+=tile.getValue();
 		            
 		            /*
 		             * vinto impostare finestra di fine gioco
