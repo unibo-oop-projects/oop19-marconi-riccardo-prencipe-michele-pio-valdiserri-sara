@@ -18,7 +18,9 @@ public enum FXMLPath {
     
     MODE("ModeSelection"),
 	
-	CLASSIC("ClassicGame");
+	CLASSIC("ClassicGame"),
+	
+	CUSTOM("CustomModeSelection");
 
 	/** 
 	 * This fields save the generic path of the scene.

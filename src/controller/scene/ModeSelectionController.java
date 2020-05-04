@@ -2,7 +2,6 @@ package controller.scene;
 
 import java.io.IOException;
 
-
 import game.logics.Game2048;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -53,8 +52,10 @@ public class ModeSelectionController {
 	    }
 
 	    @FXML
-	    void pressCustom(ActionEvent event) {
-	    	//TODO
+	    void pressCustom(ActionEvent event) throws IOException {
+	    	this.rootPane.getChildren().clear();
+	        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
+	        this.rootPane.getChildren().add(root);
 	    }
 	    
 	    /**

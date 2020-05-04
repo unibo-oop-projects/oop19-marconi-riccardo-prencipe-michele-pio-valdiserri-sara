@@ -1,0 +1,55 @@
+package controller.scene;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.layout.BorderPane;
+import view.utils.FXMLPath;
+
+public class CustomSelectionController {
+
+    @FXML // ResourceBundle that was given to the FXMLLoader
+    private ResourceBundle resources;
+
+    @FXML // URL location of the FXML file that was given to the FXMLLoader
+    private URL location;
+    
+    @FXML
+    private BorderPane rootPane;
+
+    @FXML
+    void press3X3(ActionEvent event) {
+
+    }
+
+    @FXML
+    void press5X5(ActionEvent event) {
+
+    }
+
+    @FXML
+    void press6X6(ActionEvent event) {
+
+    }
+
+    @FXML
+    void press7X7(ActionEvent event) {
+
+    }
+
+    @FXML
+    void pressTBCustom(ActionEvent event) throws IOException {
+    	this.rootPane.getChildren().clear();
+        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
+        this.rootPane.getChildren().add(root);
+    }
+
+    @FXML // This method is called by the FXMLLoader when initialization is complete
+    void initialize() {
+        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'HowToPlay.fxml'.";
+    }
+}

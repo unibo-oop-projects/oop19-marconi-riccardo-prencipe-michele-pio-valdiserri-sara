@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="900.0" style="-fx-background-color: ORANGE; -fx-border-color: brown;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scene.CustomSelectionController">
+   <top>
+      <Label text="CHOOSE A SIZE" textFill="#793101" BorderPane.alignment="CENTER">
+         <font>
+            <Font name="Ebrima Bold" size="64.0" />
+         </font>
+      </Label>
+   </top>
+   <center>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button mnemonicParsing="false" onAction="#press3X3" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: red;" text="3X3">
+               <font>
+                  <Font name="Ebrima Bold" size="30.0" />
+               </font>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#press5X5" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: yellow;" text="5X5">
+               <font>
+                  <Font name="Ebrima Bold" size="30.0" />
+               </font>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#press6X6" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: #ffd5a0;" text="6X6">
+               <font>
+                  <Font name="Ebrima Bold" size="30.0" />
+               </font>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#press7X7" prefHeight="100.0" prefWidth="100.0" style="-fx-background-color: beige;" text="7X7">
+               <font>
+                  <Font name="Ebrima Bold" size="30.0" />
+               </font>
+            </Button>
+         </children>
+         <padding>
+            <Insets bottom="75.0" />
+         </padding>
+      </HBox>
+   </center>
+   <bottom>
+      <Button mnemonicParsing="false" onAction="#pressTBCustom" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: red;" text="TURN BACK" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="30.0" left="610.0" />
+         </BorderPane.margin>
+         <font>
+            <Font name="Ebrima Bold" size="14.0" />
+         </font>
+      </Button>
+   </bottom>
+</BorderPane>
