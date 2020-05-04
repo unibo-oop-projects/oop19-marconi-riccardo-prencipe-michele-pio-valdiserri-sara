@@ -31,7 +31,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <Button mnemonicParsing="false" onAction="#pressCustom" prefHeight="75.0" prefWidth="200.0" style="-fx-background-color: #fff485;" text="CUSTOM GRID" textAlignment="CENTER" wrapText="true">
+            <Button mnemonicParsing="false" onAction="#pressCustom" prefHeight="75.0" prefWidth="200.0" style="-fx-background-color: yellow;" text="CUSTOM GRID" textAlignment="CENTER" wrapText="true">
                <font>
                   <Font name="Ebrima Bold" size="20.0" />
                </font>
