@@ -1,7 +1,6 @@
 package game.logics;
 
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -11,13 +10,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.BinaryOperator;
-import java.util.function.IntBinaryOperator;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-
-import javafx.animation.Animation;
 import javafx.animation.ParallelTransition;
 import javafx.scene.Group;
 import view.windows.Animations;
@@ -34,7 +28,6 @@ public class GameManager extends Group{
 	private Random randY;
 	private Pair<Integer,Integer> position0;
 	private Pair<Integer,Integer> position1;
-	private Pair<Integer,Integer> position;
 	private Tile tile0;
 	private Tile tile1;
 	private int x;
@@ -92,7 +85,6 @@ public class GameManager extends Group{
         grid.put(position0, tile0);
         grid.put(position1, tile1);
         redrawTilesInGameGrid();
-        board.startGame(grid);
 	}
 	
 	public void addNewTile(Pair<Integer,Integer> randomPosition){	   
@@ -139,7 +131,6 @@ public class GameManager extends Group{
 	private void moveTiles(Direction direction) {	
 		myScore=0;
 		sortGrid(direction);
-		var parallelTransition=new ParallelTransition();
 		mergedToBeRemoved.clear();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
