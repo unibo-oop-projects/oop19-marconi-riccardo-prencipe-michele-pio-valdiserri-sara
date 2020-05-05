@@ -68,6 +68,11 @@
     -fx-border-radius: 6;
 }
 
+.game-finish{
+	-fx-opacity:0.4;
+	-fx-background-color:#f9f6f2;
+	} 
+
 .game-overlay-pause, .game-overlay-quit {
     -fx-opacity: 0.9;
     -fx-background-color: #f9f6f2;
