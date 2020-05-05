@@ -87,7 +87,7 @@ public class GameBoard extends Pane{
 	private void pressRT(ActionEvent e) {
     	Button btn = (Button)e.getSource();
         btn.getScene().getWindow().hide();
-        new Game2048().startGame();
+        new Game2048().startGame(gridSize);
 	}
 
 	//this method open a FXML file when you press "Turn Back" button

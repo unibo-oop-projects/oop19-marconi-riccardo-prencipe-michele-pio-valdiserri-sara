@@ -17,19 +17,12 @@ public class Game2048 extends Stage {
 		this.getIcons().add(ImageViewObject.LOGO.getImage());
 	}
 	
-	public void startGame() {
-		this.gameController=new GameController();
-		Scene scene=new Scene(gameController);		
-		scene.getStylesheets().add("view/style/style.css");
-		this.setScene(scene);
-		this.show();
-	}
-
-	public void startGameAnotherGrid(int size) {
+	public void startGame(int size) {
 		this.gameController=new GameController(size);
 		Scene scene=new Scene(gameController);		
 		scene.getStylesheets().add("view/style/style.css");
 		this.setScene(scene);
 		this.show();
 	}
+	
 }
