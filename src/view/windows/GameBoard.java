@@ -26,7 +26,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 import view.utils.FXMLPath;
 
-public class GameBoard extends Pane{
+public class GameBoard extends Pane {
 
 	private Label score;
 	private Label points;
@@ -40,13 +40,15 @@ public class GameBoard extends Pane{
 	private Button turnBack;
 	private Button reset;
 	private final int gridSize;
-	public static final int SCREEN_WIDTH = 900;
-	public static final int SCREEN_HEIGTH = 700;
-	public static final double CELL_SIZE=105;
+	private static final int SCREEN_WIDTH = 900;
+	private static final int SCREEN_HEIGTH = 700;
+	private static int cellSize;
+	private static int squareSize;
+	private static int width;
 	
 	//Constructor
 	public GameBoard(int gridSize) {
-		this.gridSize=gridSize;
+		this.gridSize=gridSize;		
 		this.background=new Rectangle();
 		this.score=new Label();
 		this.points=new Label();
@@ -55,6 +57,37 @@ public class GameBoard extends Pane{
 		this.textfinal=new Label();
 		this.turnBack= new Button();
 		this.reset= new Button();
+
+		if(gridSize==3) {
+			cellSize=120;//ok
+			squareSize=105;//ok
+			width=8;//ok
+		}
+		
+		if(gridSize==4) {
+			cellSize=105;//ok
+			squareSize=90;//ok
+			width=8;//ok
+			
+		}
+		
+		if(gridSize==5) {
+			cellSize=95;//ok
+			squareSize=85;//ok
+			width=5;//ok
+		}
+		
+		if(gridSize==6) {
+			cellSize=80;//ok
+			squareSize=73;//ok
+			width=4;//ok
+		}
+		if(gridSize==7) {
+			cellSize=70;//ok
+			squareSize=65;//ok
+			width=3;//ok
+		}
+		
 		setBackgroundColor();
 		setTitle();
 		setScore();
@@ -95,13 +128,25 @@ public class GameBoard extends Pane{
 		System.out.println("Clicco turnback");
     	this.getChildren().clear();
         Parent root;
-		try {
-			root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
-	        this.getChildren().add(root);
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+        
+        if(gridSize==4) {
+			try {
+				root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
+		        this.getChildren().add(root);
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+        }
+        else {
+        	try {
+				root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
+		        this.getChildren().add(root);
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+        }
 	}
 	
 	//this method set the animation of the points
@@ -148,8 +193,23 @@ public class GameBoard extends Pane{
 	
 	//this method generates a cell of the grid
 	private Rectangle createCell(int i, int j) {
-        var cell = new Rectangle(i *CELL_SIZE,j * CELL_SIZE, CELL_SIZE,CELL_SIZE);
-        cell.getStyleClass().add("game-grid-cell");
+        var cell = new Rectangle(i *cellSize, j * cellSize, cellSize, cellSize);
+        
+        if(gridSize==3) {
+        	cell.getStyleClass().add("game-grid-cell3");
+        }        
+        if(gridSize==4) {
+        	cell.getStyleClass().add("game-grid-cell");
+        }
+        if(gridSize==5) {
+        	cell.getStyleClass().add("game-grid-cell5");
+        }
+        if(gridSize==6) {
+        	cell.getStyleClass().add("game-grid-cell6");
+        }
+        if(gridSize==7) {
+        	cell.getStyleClass().add("game-grid-cell7");
+        }
         return cell;
 	}
 
@@ -173,8 +233,23 @@ public class GameBoard extends Pane{
         hBottom.getChildren().add(gridGroup);
 
         vBox.getChildren().add(hBottom);
-        vBox.setLayoutX((SCREEN_WIDTH-CELL_SIZE*gridSize)/2 - 6);
-        vBox.setLayoutY(230);
+        vBox.setLayoutX((SCREEN_WIDTH - cellSize * gridSize)/2 - 6);
+        
+        if(gridSize==3) {
+            vBox.setLayoutY(290);
+		}
+        if(gridSize==4) {
+            vBox.setLayoutY(230);
+		}
+        if(gridSize==5) {
+            vBox.setLayoutY(180);
+		}
+        if(gridSize==6) {
+            vBox.setLayoutY(173);
+		}
+        if(gridSize==7) {
+            vBox.setLayoutY(163);
+		}
         this.getChildren().add(vBox);
     }	
 
@@ -188,9 +263,10 @@ public class GameBoard extends Pane{
 		this.getChildren().add(background);
 	}	
 	
+	//this method add a tile in the grid
 	public void addTile(Tile tile){
-        double layoutX = tile.getPosition().getX()*CELL_SIZE + 8;
-        double layoutY = tile.getPosition().getY()*CELL_SIZE + 8;
+        double layoutX = tile.getPosition().getX()* cellSize + width;
+        double layoutY = tile.getPosition().getY()* cellSize + width;
 
         tile.setLayoutX(layoutX);
         tile.setLayoutY(layoutY);
@@ -246,7 +322,6 @@ public class GameBoard extends Pane{
 		this.gridGroup.getChildren().removeAll(mergedToBeRemoved);
 	}
 	
-	
 	public void setGameFinish(int k,int score){
 	   gamefinish= new Rectangle();
 		this.gamefinish.setWidth(SCREEN_WIDTH);
@@ -273,6 +348,9 @@ public class GameBoard extends Pane{
 		this.textfinal.getStyleClass().add("game-title");
 		this.getChildren().add(textfinal);
 	}
-	
-   }
+
+	public static int getCellSize() {
+		return squareSize;
+	}	
+}
 

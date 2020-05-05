@@ -46,7 +46,8 @@ public class GameManager extends Group{
 	
 	public GameManager(int gridSize) { //costruttore per la grandezza della griglia di default 4x4	
 		this();
-		this.score=0;		
+		this.score=0;	
+		this.maxvalue=4;	
 		this.animation=new Animations();		
 		this.gridSize=gridSize;	
 		this.board=new GameBoard(gridSize);

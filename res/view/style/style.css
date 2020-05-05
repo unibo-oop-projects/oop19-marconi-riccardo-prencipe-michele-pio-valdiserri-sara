@@ -43,6 +43,43 @@
     -fx-border: 5;
 }
 
+.game-grid-cell3 {
+    -fx-fill: #fff2d8;
+    -fx-stroke: #cfb178;
+    -fx-stroke-width: 20px;
+    -fx-stroke-type: centered;
+    -fx-border-color: grey;
+    -fx-border: 5;    
+}
+
+.game-grid-cell5 {
+    -fx-fill: #fff2d8;
+    -fx-stroke: #cfb178;
+    -fx-stroke-width: 14px;
+    -fx-stroke-type: centered;
+    -fx-border-color: grey;
+    -fx-border: 5;    
+}
+
+.game-grid-cell6 {
+    -fx-fill: #fff2d8;
+    -fx-stroke: #cfb178;
+    -fx-stroke-width: 10px;
+    -fx-stroke-type: centered;
+    -fx-border-color: grey;
+    -fx-border: 5;
+    
+}
+
+.game-grid-cell7 {
+    -fx-fill: #fff2d8;
+    -fx-stroke: #cfb178;
+    -fx-stroke-width: 8px;
+    -fx-stroke-type: centered;
+    -fx-border-color: grey;
+    -fx-border: 5;
+}
+
 .turnback-button{		
     -fx-background-color: red;
     -fx-font-size: 14px;
@@ -69,7 +106,7 @@
 }
 
 .game-finish{
-	-fx-opacity:0.4;
+	-fx-opacity:0.2;
 	-fx-background-color:#f9f6f2;
 	} 
 
