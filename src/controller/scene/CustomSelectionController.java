@@ -28,28 +28,28 @@ public class CustomSelectionController {
     void press3X3(ActionEvent event) {
     	Button btn = (Button)event.getSource();
         btn.getScene().getWindow().hide();
-        new Game2048().startGameAnotherGrid(3);
+        new Game2048().startGame(3);
     }
 
     @FXML
     void press5X5(ActionEvent event) {
     	Button btn = (Button)event.getSource();
         btn.getScene().getWindow().hide();
-        new Game2048().startGameAnotherGrid(5);
+        new Game2048().startGame(5);
     }
 
     @FXML
     void press6X6(ActionEvent event) {
     	Button btn = (Button)event.getSource();
         btn.getScene().getWindow().hide();
-        new Game2048().startGameAnotherGrid(6);
+        new Game2048().startGame(6);
     }
 
     @FXML
     void press7X7(ActionEvent event) {
     	Button btn = (Button)event.getSource();
         btn.getScene().getWindow().hide();
-        new Game2048().startGameAnotherGrid(7);
+        new Game2048().startGame(7);
     }
     
     @FXML

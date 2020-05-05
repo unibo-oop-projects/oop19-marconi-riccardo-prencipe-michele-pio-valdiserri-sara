@@ -31,8 +31,7 @@ public class GameManager extends Group{
 	private Tile tile0;
 	private Tile tile1;
 	private int x;
-	private int y;
-	
+	private int y;	
 	private List<Integer> traversalX;
 	private List<Integer> traversalY;
 	
@@ -239,9 +238,7 @@ public class GameManager extends Group{
         
         //ritorna una qualsiasi delle posizioni libere
         return freePositions.get(new Random().nextInt(freePositions.size()));
-    }
-    
-    
+    }    
     
     //data una certa position ritorna la più lontana in quella direzione
     private Pair<Integer,Integer> findFarthestLocation(Pair<Integer,Integer> pos, Direction direction) {
@@ -262,9 +259,13 @@ public class GameManager extends Group{
 	public int getScore() {
 		return this.score;
 	}
+	
+	public void setGrid(Map<Pair<Integer,Integer>,Tile> testGrid) {
+		this.grid=testGrid;
+	}
 
 	public Map<Pair<Integer,Integer>,Tile> getGrid() {
 		return this.grid;
-	}	
+	}
 
 }

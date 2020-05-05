@@ -48,7 +48,7 @@ public class ModeSelectionController {
 	    void pressClassic(ActionEvent event) throws IOException {
 	    	Button btn = (Button)event.getSource();
 	        btn.getScene().getWindow().hide();
-	        new Game2048().startGame();
+	        new Game2048().startGame(4);
 	    }
 
 	    @FXML
