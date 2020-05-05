@@ -30,8 +30,7 @@ public class Tile extends Label{
 
 		this.value=value;
 		setText(Integer.toString(value));
-		getStyleClass().addAll("game-label", "game-tile-" + value);
-		
+		getStyleClass().addAll("game-label", "game-tile-" + value);		
 	}
 	
 	static Tile empty() {
@@ -54,6 +53,5 @@ public class Tile extends Label{
 		this.position=p;
 	}
 	
-    
 }
 

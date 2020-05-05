@@ -35,7 +35,7 @@ public enum Value {
 
     
 /**
- * This metod set the color of Tile used the code of RGB 
+ * This method set the color of Tile used the code of RGB 
  * @param r
  * @param g
  * @param b
