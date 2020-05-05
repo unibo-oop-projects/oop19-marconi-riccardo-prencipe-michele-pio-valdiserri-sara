@@ -24,6 +24,7 @@ public class GameManager extends Group{
 	private Map<Pair<Integer,Integer>,Tile> grid;
 	private Set<Pair<Integer,Integer>> selected;
 	private int gridSize;
+	private int maxvalue;
 	private Random randX;
 	private Random randY;
 	private Pair<Integer,Integer> position0;
@@ -44,6 +45,7 @@ public class GameManager extends Group{
 	public GameManager(int gridSize) {//costruttore per la grandezza della griglia di default 4x4
 		this.gridSize=gridSize;
 		this.score=0;
+		this.maxvalue=4;
 		this.grid=new HashMap<>();
 		this.animation=new Animations();
 		this.selected= new HashSet<>();
@@ -76,7 +78,7 @@ public class GameManager extends Group{
 		
 		tile0 =Tile.newRandomTile();
 		tile1 =Tile.newRandomTile();
-		
+	
         tile0.setPosition(position0);
         tile1.setPosition(position1);
         
@@ -121,6 +123,9 @@ public class GameManager extends Group{
 	
 	public void move(Direction direction) {
 		moveTiles(direction);
+			if(isWin(maxvalue)==true)	{
+			board.setGameFinish(1,score);
+			}
 		board.updateGrid(this.grid);
 		board.updateScore(myScore);
 		//createnewTile();
@@ -142,9 +147,10 @@ public class GameManager extends Group{
 				//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
 				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {					
 					Tile tile=merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
-					
 		            grid.replace(thisPos, null);               
-		            
+		            if(tile.getValue()> maxvalue) {
+		            	maxvalue=tile.getValue();
+		            }
 					//parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
 		            //non funziona non so perchè parte dalla posizione dove deve arrivare forse perchè optile è impostata a quella dopo
 		            myScore+=tile.getValue();
@@ -158,7 +164,6 @@ public class GameManager extends Group{
 		            }
 		            */
 		            mergedToBeRemoved.add(opTile.get());
-		            
 				}
 				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
 					var tile=opTile.get();
@@ -186,8 +191,8 @@ public class GameManager extends Group{
 		return false;
 	}*/
 	
-	private boolean isWin(int value){
-		return value==2048 ?  true : false ;
+	public boolean isWin(int value){
+		return value==2048 ? true : false;
 	}
 	
 	private Tile merge(int value1, int value2, Pair<Integer, Integer> nextPosition) {
