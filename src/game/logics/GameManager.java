@@ -43,7 +43,7 @@ public class GameManager extends Group{
 	
 	public GameManager() {}
 	
-	public GameManager(int gridSize) {//costruttore per la grandezza della griglia di default 4x4	
+	public GameManager(int gridSize) { //costruttore per la grandezza della griglia di default 4x4	
 		this();
 		this.score=0;		
 		this.animation=new Animations();		
@@ -82,8 +82,6 @@ public class GameManager extends Group{
         
         Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
         
-        grid.put(position0, tile0);
-        grid.put(position1, tile1);
         redrawTilesInGameGrid();
 	}
 	
@@ -181,7 +179,14 @@ public class GameManager extends Group{
 		//cerco una nuova position libera
 		var findPosition=findRandomFreePosition();
 		//aggiunge la tile con la opportuna animazione
-		addNewTile(findPosition);
+		
+		if(findPosition!=null) {
+
+			addNewTile(findPosition);
+			
+		}
+		
+		System.out.println("Hai perso");
 		
 	}
 	
