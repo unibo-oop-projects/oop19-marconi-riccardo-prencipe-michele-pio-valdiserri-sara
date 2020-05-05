@@ -61,20 +61,20 @@ public class GameBoard extends Pane {
 		if(gridSize==3) {
 			cellSize=120;//ok
 			squareSize=105;//ok
-			width=8;
+			width=8;//ok
 		}
 		
 		if(gridSize==4) {
 			cellSize=105;//ok
 			squareSize=90;//ok
-			width=8;
+			width=8;//ok
 			
 		}
 		
 		if(gridSize==5) {
 			cellSize=95;//ok
 			squareSize=85;//ok
-			width=5;
+			width=5;//ok
 		}
 		
 		if(gridSize==6) {
@@ -83,9 +83,9 @@ public class GameBoard extends Pane {
 			width=4;//ok
 		}
 		if(gridSize==7) {
-			cellSize=70;
-			squareSize=65;
-			width=3;
+			cellSize=70;//ok
+			squareSize=65;//ok
+			width=3;//ok
 		}
 		
 		setBackgroundColor();
@@ -351,7 +351,6 @@ public class GameBoard extends Pane {
 
 	public static int getCellSize() {
 		return squareSize;
-	}
-	
+	}	
 }
 
