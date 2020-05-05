@@ -4,6 +4,7 @@ import java.lang.Math;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import view.windows.GameBoard;
 
 
 /**
@@ -17,10 +18,11 @@ public class Tile extends Label{
 	
 	private final int value;
 	private Pair<Integer,Integer> position;
-	private final int squareSize = 90;
+	
 	
 	public Tile(int value){
 		this.position = null;
+		final int squareSize = GameBoard.getCellSize();
         setMinSize(squareSize, squareSize);
         setMaxSize(squareSize, squareSize);
         setPrefSize(squareSize, squareSize);

@@ -42,7 +42,9 @@ public class GameBoard extends Pane {
 	private final int gridSize;
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
-	private int cellSize=105;
+	private static int cellSize;
+	private static int squareSize;
+	private static int width;
 	
 	//Constructor
 	public GameBoard(int gridSize) {
@@ -57,18 +59,33 @@ public class GameBoard extends Pane {
 		this.reset= new Button();
 
 		if(gridSize==3) {
-			this.cellSize=120;
+			cellSize=120;//ok
+			squareSize=105;//ok
+			width=8;
+		}
+		
+		if(gridSize==4) {
+			cellSize=105;//ok
+			squareSize=90;//ok
+			width=8;
+			
 		}
 		
 		if(gridSize==5) {
-			this.cellSize=95;
+			cellSize=95;//ok
+			squareSize=85;//ok
+			width=5;
 		}
 		
 		if(gridSize==6) {
-			this.cellSize=80;
+			cellSize=80;//ok
+			squareSize=73;//ok
+			width=4;//ok
 		}
 		if(gridSize==7) {
-			this.cellSize=70;
+			cellSize=70;
+			squareSize=65;
+			width=3;
 		}
 		
 		setBackgroundColor();
@@ -248,8 +265,8 @@ public class GameBoard extends Pane {
 	
 	//this method add a tile in the grid
 	public void addTile(Tile tile){
-        double layoutX = tile.getPosition().getX()* cellSize + 8;
-        double layoutY = tile.getPosition().getY()* cellSize + 8;
+        double layoutX = tile.getPosition().getX()* cellSize + width;
+        double layoutY = tile.getPosition().getY()* cellSize + width;
 
         tile.setLayoutX(layoutX);
         tile.setLayoutY(layoutY);
@@ -330,6 +347,10 @@ public class GameBoard extends Pane {
 		this.textfinal.setLayoutY(150);
 		this.textfinal.getStyleClass().add("game-title");
 		this.getChildren().add(textfinal);
+	}
+
+	public static int getCellSize() {
+		return squareSize;
 	}
 	
 }
