@@ -18,6 +18,7 @@ public class Tile extends Label{
 	private final int value;
 	private Pair<Integer,Integer> position;
 	private final int squareSize = 90;
+	private boolean merged;
 	
 	public Tile(int value){
 		this.position = null;
@@ -51,7 +52,14 @@ public class Tile extends Label{
 	public void setPosition(Pair<Integer,Integer> p) {
 		this.position=p;
 	}
+
+	public void setMerged(boolean b) {
+		merged=b;
+	}
 	
+	public boolean isMerged() {
+		return merged;
+	}
     
 }
 

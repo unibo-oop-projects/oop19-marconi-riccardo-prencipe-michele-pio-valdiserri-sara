@@ -24,7 +24,6 @@ public class GameManager extends Group{
 	private Map<Pair<Integer,Integer>,Tile> grid;
 	private Set<Pair<Integer,Integer>> selected;
 	private int gridSize;
-	private int maxvalue;
 	private Random randX;
 	private Random randY;
 	private Pair<Integer,Integer> position0;
@@ -32,7 +31,8 @@ public class GameManager extends Group{
 	private Tile tile0;
 	private Tile tile1;
 	private int x;
-	private int y;	
+	private int y;
+	
 	private List<Integer> traversalX;
 	private List<Integer> traversalY;
 	
@@ -40,16 +40,8 @@ public class GameManager extends Group{
 	private Set<Tile> mergedToBeRemoved=new HashSet<>();
 	private int myScore;
 	private Set<Pair<Integer, Integer>> positions=new HashSet<>();
+	private boolean isMerged=false;
 	
-<<<<<<< HEAD
-	public GameManager(int gridSize) {//costruttore per la grandezza della griglia di default 4x4
-		this.gridSize=gridSize;
-		this.score=0;
-		this.maxvalue=4;
-		this.grid=new HashMap<>();
-		this.animation=new Animations();
-		this.selected= new HashSet<>();
-=======
 	public GameManager() {}
 	
 	public GameManager(int gridSize) { //costruttore per la grandezza della griglia di default 4x4	
@@ -57,7 +49,6 @@ public class GameManager extends Group{
 		this.score=0;		
 		this.animation=new Animations();		
 		this.gridSize=gridSize;	
->>>>>>> 40f88b2d7ea0e426b1d48b5d1f71e6ac42ca94f2
 		this.board=new GameBoard(gridSize);
 		this.selected= new HashSet<>();		
 		this.getChildren().add(board);		
@@ -86,7 +77,7 @@ public class GameManager extends Group{
 		
 		tile0 =Tile.newRandomTile();
 		tile1 =Tile.newRandomTile();
-	
+		
         tile0.setPosition(position0);
         tile1.setPosition(position1);
         
@@ -132,17 +123,13 @@ public class GameManager extends Group{
 	
 	public void move(Direction direction) {
 		moveTiles(direction);
-			if(isWin(maxvalue)==true)	{
-			board.setGameFinish(1,score);
-			}
 		board.updateGrid(this.grid);
 		board.updateScore(myScore);
 		//createnewTile();
 		System.out.println(this.grid.toString());
 	}
 
-	//da risolvere: muove solo una tile alla volta non so perchè bisogna rivedere gameLoop forse (?)
-	private void moveTiles(Direction direction) {	
+	public void moveTiles(Direction direction) {	
 		myScore=0;
 		sortGrid(direction);
 		mergedToBeRemoved.clear();
@@ -154,12 +141,10 @@ public class GameManager extends Group{
 				var nextPosition = farthest.offset(direction);
 				
 				//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
-				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {					
+				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition) && !(optionalTile(nextPosition).get().isMerged())) {					
 					Tile tile=merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
-		            grid.replace(thisPos, null);               
-		            if(tile.getValue()> maxvalue) {
-		            	maxvalue=tile.getValue();
-		            }
+
+		            grid.replace(thisPos, null);   
 					//parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
 		            //non funziona non so perchè parte dalla posizione dove deve arrivare forse perchè optile è impostata a quella dopo
 		            myScore+=tile.getValue();
@@ -173,6 +158,7 @@ public class GameManager extends Group{
 		            }
 		            */
 		            mergedToBeRemoved.add(opTile.get());
+		            
 				}
 				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
 					var tile=opTile.get();
@@ -188,7 +174,7 @@ public class GameManager extends Group{
 	           // parallelTransition.play();
 			});
 		});
-		
+		grid.values().stream().filter(Objects::nonNull).forEach(t->t.setMerged(false));
 		//cerco una nuova position libera
 		var findPosition=findRandomFreePosition();
 		//aggiunge la tile con la opportuna animazione
@@ -207,13 +193,14 @@ public class GameManager extends Group{
 		return false;
 	}*/
 	
-	public boolean isWin(int value){
-		return value==2048 ? true : false;
+	private boolean isWin(int value){
+		return value==2048 ?  true : false ;
 	}
 	
 	private Tile merge(int value1, int value2, Pair<Integer, Integer> nextPosition) {
 		var parallelTransition=new ParallelTransition();
 		Tile tile= new Tile(value1+value2);
+		tile.setMerged(true);
 		grid.put(nextPosition, tile);
         tile.setPosition(nextPosition);
         this.score+=tile.getValue();
@@ -252,12 +239,13 @@ public class GameManager extends Group{
         
         //ritorna una qualsiasi delle posizioni libere
         return freePositions.get(new Random().nextInt(freePositions.size()));
-    }    
+    }
+        
     
     //data una certa position ritorna la più lontana in quella direzione
     private Pair<Integer,Integer> findFarthestLocation(Pair<Integer,Integer> pos, Direction direction) {
         Pair<Integer,Integer> farthest;
-
+        
         do {
             farthest = pos;
             pos = farthest.offset(direction);
@@ -272,10 +260,6 @@ public class GameManager extends Group{
 
 	public int getScore() {
 		return this.score;
-	}
-	
-	public void setGrid(Map<Pair<Integer,Integer>,Tile> testGrid) {
-		this.grid=testGrid;
 	}
 
 	public Map<Pair<Integer,Integer>,Tile> getGrid() {
