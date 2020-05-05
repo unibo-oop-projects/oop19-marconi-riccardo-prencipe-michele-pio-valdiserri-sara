@@ -3,10 +3,13 @@ package controller.scene;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import game.logics.Game2048;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import view.utils.FXMLPath;
 
@@ -23,22 +26,30 @@ public class CustomSelectionController {
 
     @FXML
     void press3X3(ActionEvent event) {
-
+    	Button btn = (Button)event.getSource();
+        btn.getScene().getWindow().hide();
+        new Game2048().startGameAnotherGrid(3);
     }
 
     @FXML
     void press5X5(ActionEvent event) {
-
+    	Button btn = (Button)event.getSource();
+        btn.getScene().getWindow().hide();
+        new Game2048().startGameAnotherGrid(5);
     }
 
     @FXML
     void press6X6(ActionEvent event) {
-
+    	Button btn = (Button)event.getSource();
+        btn.getScene().getWindow().hide();
+        new Game2048().startGameAnotherGrid(6);
     }
 
     @FXML
     void press7X7(ActionEvent event) {
-
+    	Button btn = (Button)event.getSource();
+        btn.getScene().getWindow().hide();
+        new Game2048().startGameAnotherGrid(7);
     }
     
     @FXML

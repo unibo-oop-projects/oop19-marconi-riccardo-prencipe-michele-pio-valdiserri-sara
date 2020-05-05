@@ -18,16 +18,22 @@ import game.logics.Game2048;
 
 public class GameController extends Pane {
 	
-	private final static int GRID_SIZE=4;
+	private final static int DEFAULT_GRID_SIZE=4;
 	private boolean isKeyPressed=false;
 	private GameManager gameManager;	
 	
 	public GameController() {
-        gameManager = new GameManager(GRID_SIZE);
+        gameManager = new GameManager(DEFAULT_GRID_SIZE);
         getChildren().add(gameManager);
         this.addKeyListener();
         new GameLoop(); //aggiunto un gameLoop non so se va bene non ho provato a stampare gli fps,forse bisgona aggiungere in questa classe un metodo start(?) e stop(?)
     }
+	
+	public GameController(int gridSize) {
+		gameManager = new GameManager(gridSize);
+        getChildren().add(gameManager);
+        this.addKeyListener();
+	}
 
     private void addKeyListener() {
     	

@@ -14,7 +14,8 @@ public class Pair<X,Y> {
 		this.x = x;
 		this.y = y;
 	}
-
+	
+	//metodo per calcolare la distanza in una data direzione
 	public Pair<Integer,Integer> offset(Direction direction){
 		return new Pair<>((int)x +direction.getX(),(int)y+direction.getY()); 
 	}

@@ -42,6 +42,7 @@ public class GameManager extends Group{
 	private int myScore;
 	private Set<Pair<Integer, Integer>> positions=new HashSet<>();
 	
+<<<<<<< HEAD
 	public GameManager(int gridSize) {//costruttore per la grandezza della griglia di default 4x4
 		this.gridSize=gridSize;
 		this.score=0;
@@ -49,12 +50,20 @@ public class GameManager extends Group{
 		this.grid=new HashMap<>();
 		this.animation=new Animations();
 		this.selected= new HashSet<>();
+=======
+	public GameManager() {}
+	
+	public GameManager(int gridSize) { //costruttore per la grandezza della griglia di default 4x4	
+		this();
+		this.score=0;		
+		this.animation=new Animations();		
+		this.gridSize=gridSize;	
+>>>>>>> 40f88b2d7ea0e426b1d48b5d1f71e6ac42ca94f2
 		this.board=new GameBoard(gridSize);
-		this.getChildren().add(board);
-		this.traversalX=IntStream.range(0, gridSize).boxed().collect(Collectors.toList());
-		this.traversalY=IntStream.range(0, gridSize).boxed().collect(Collectors.toList());
+		this.selected= new HashSet<>();		
+		this.getChildren().add(board);		
 		initGrid();
-		startGame();
+		startGame(); 
 		System.out.println(this.grid.toString());
 	}
 	
@@ -84,8 +93,6 @@ public class GameManager extends Group{
         
         Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
         
-        grid.put(position0, tile0);
-        grid.put(position1, tile1);
         redrawTilesInGameGrid();
 	}
 	
@@ -105,7 +112,10 @@ public class GameManager extends Group{
 		grid.values().stream().filter(Objects::nonNull).forEach(t -> board.addTile(t));
 	}
 
-	public void initGrid() {
+	public void initGrid() {	
+		this.grid=new HashMap<>();	
+		this.traversalX=IntStream.range(0, gridSize).boxed().collect(Collectors.toList());
+		this.traversalY=IntStream.range(0, gridSize).boxed().collect(Collectors.toList());
 		grid.clear();
 		positions.clear();
 		traversalX.forEach(x->{
@@ -183,7 +193,14 @@ public class GameManager extends Group{
 		//cerco una nuova position libera
 		var findPosition=findRandomFreePosition();
 		//aggiunge la tile con la opportuna animazione
-		addNewTile(findPosition);
+		
+		if(findPosition!=null) {
+
+			addNewTile(findPosition);
+			
+		}
+		
+		System.out.println("Hai perso");
 		
 	}
 	
