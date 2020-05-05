@@ -14,7 +14,7 @@ import game.logics.Tile;
 public class GameManagerTest {	
 
 	private Map<Pair<Integer,Integer>,Tile> grid;
-	//private Tile tile1;
+	private Tile tile1;
 	
 	private boolean createGrid(final GameManager gameM) {
 		this.grid=gameM.getGrid();
@@ -28,9 +28,8 @@ public class GameManagerTest {
 		assertTrue(createGrid(gameManager));
 	}
 	
-	/*
 	private boolean moveGrid(GameManager gameManager) {
-		return gameManager.getGrid().get(new Pair<>(0,1)).equals(tile1);
+		return gameManager.getGrid().get(tile1.getPosition()).equals(tile1);
 	}
 	
 	@Test
@@ -39,11 +38,10 @@ public class GameManagerTest {
 		gameManager.initGrid();
 		this.grid=gameManager.getGrid();
 		this.tile1 = new Tile(2);
-		this.grid.put(new Pair<>(1,1), tile1);
+		tile1.setPosition(new Pair<>(1,1));
+		this.grid.put(tile1.getPosition(), tile1);
 		gameManager.setGrid(this.grid);
-		gameManager.move(Direction.UP);	
-		this.grid=gameManager.getGrid();
 		assertTrue(moveGrid(gameManager));
-	}*/
+	}
 	
 }
