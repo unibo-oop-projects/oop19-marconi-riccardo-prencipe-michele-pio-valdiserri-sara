@@ -32,7 +32,9 @@ public class GameBoard extends Pane{
 	private Label points;
 	private Label title;
 	private Label movePoints;
+	private Label textfinal;
 	private Rectangle background;
+	private Rectangle gamefinish;
 	private Group gridGroup;
 	private VBox vBox;
 	private Button turnBack;
@@ -50,6 +52,7 @@ public class GameBoard extends Pane{
 		this.points=new Label();
 		this.title = new Label();
 		this.movePoints=new Label();
+		this.textfinal=new Label();
 		this.turnBack= new Button();
 		this.reset= new Button();
 		setBackgroundColor();
@@ -129,7 +132,7 @@ public class GameBoard extends Pane{
 		this.score.getStyleClass().add("game-score");
 		this.score.setPrefSize(200, 100);
 		this.score.setLayoutY(79);
-		this.score.setLayoutX((SCREEN_WIDTH/2)-140);
+		this.score.setLayoutX((SCREEN_WIDTH/2)-150);
 		this.getChildren().add(score);
 	}
 
@@ -242,5 +245,34 @@ public class GameBoard extends Pane{
 	public void removeTiles(Set<Tile> mergedToBeRemoved) {
 		this.gridGroup.getChildren().removeAll(mergedToBeRemoved);
 	}
-}
+	
+	
+	public void setGameFinish(int k,int score){
+	   gamefinish= new Rectangle();
+		this.gamefinish.setWidth(SCREEN_WIDTH);
+		this.gamefinish.setHeight(SCREEN_HEIGTH);
+		this.gamefinish.setFill(Color.WHITESMOKE);
+		this.gamefinish.getStyleClass().add("game-finish");
+		this.gridGroup.getStyleClass().add("gridfinish");
+		this.getChildren().add(gamefinish);
+		setTextFinal(k,score);
+	}
+	
+	public void setTextFinal(int k,int score){
+		if (k==1){
+			this.textfinal.setText("YOU WIN as SCORE: " + score);
+			this.textfinal.setLayoutX(100);
+		}
+		else {
+			this.textfinal.setText("GAME OVER");
+			this.textfinal.setLayoutX(260);
+		    
+		}
+		
+		this.textfinal.setLayoutY(150);
+		this.textfinal.getStyleClass().add("game-title");
+		this.getChildren().add(textfinal);
+	}
+	
+   }
 
