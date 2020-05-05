@@ -23,6 +23,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
 import javafx.util.Duration;
 import view.utils.FXMLPath;
 
@@ -269,27 +270,27 @@ public class GameBoard extends Pane {
         double layoutY = tile.getPosition().getY()* cellSize + width;        
         tile.setLayoutX(layoutX);
         tile.setLayoutY(layoutY);
-        /*
+        
         if(gridSize==3) {
             vBox.setLayoutY(290);
-            tile.getStyleClass().add("font-tile3");
+            tile.setFont(Font.font(60));;
 		}
         if(gridSize==4) {
             vBox.setLayoutY(230);
-            tile.getStyleClass().add("font-tile4");
+            tile.setFont(Font.font(55));;
 		}
         if(gridSize==5) {
             vBox.setLayoutY(180);
-            tile.getStyleClass().add("font-tile5");
+            tile.setFont(Font.font(50));;
 		}
         if(gridSize==6) {
             vBox.setLayoutY(173);
-            tile.getStyleClass().add("font-tile6");
+            tile.setFont(Font.font(40));;
 		}
         if(gridSize==7) {
             vBox.setLayoutY(163);
-            tile.getStyleClass().add("font-tile7");
-        }    */
+            tile.setFont(Font.font(35));
+        }
         gridGroup.getChildren().add(tile);
     }
 	
