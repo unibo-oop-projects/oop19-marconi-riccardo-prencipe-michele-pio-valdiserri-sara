@@ -23,7 +23,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Font;
 import javafx.util.Duration;
 import view.utils.FXMLPath;
 
@@ -40,7 +39,7 @@ public class GameBoard extends Pane {
 	private VBox vBox;
 	private Button turnBack;
 	private Button reset;
-	private final int gridSize;
+	private static int gridSize;
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
 	private static int cellSize;
@@ -48,8 +47,8 @@ public class GameBoard extends Pane {
 	private static int width;
 	
 	//Constructor
-	public GameBoard(int gridSize) {
-		this.gridSize=gridSize;		
+	public GameBoard(int size) {
+		gridSize=size;		
 		this.background=new Rectangle();
 		this.score=new Label();
 		this.points=new Label();
@@ -271,26 +270,6 @@ public class GameBoard extends Pane {
         tile.setLayoutX(layoutX);
         tile.setLayoutY(layoutY);
         
-        if(gridSize==3) {
-            vBox.setLayoutY(290);
-            tile.setFont(Font.font(60));;
-		}
-        if(gridSize==4) {
-            vBox.setLayoutY(230);
-            tile.setFont(Font.font(55));;
-		}
-        if(gridSize==5) {
-            vBox.setLayoutY(180);
-            tile.setFont(Font.font(50));;
-		}
-        if(gridSize==6) {
-            vBox.setLayoutY(173);
-            tile.setFont(Font.font(40));;
-		}
-        if(gridSize==7) {
-            vBox.setLayoutY(163);
-            tile.setFont(Font.font(35));
-        }
         gridGroup.getChildren().add(tile);
     }
 	
@@ -372,6 +351,11 @@ public class GameBoard extends Pane {
 
 	public static int getCellSize() {
 		return squareSize;
+	}
+
+	public static int getGridDim() {
+		// TODO Auto-generated method stub
+		return gridSize;
 	}	
 }
 

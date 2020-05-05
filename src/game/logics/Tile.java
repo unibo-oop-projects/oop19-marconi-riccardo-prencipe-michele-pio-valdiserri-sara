@@ -23,13 +23,14 @@ public class Tile extends Label{
 	public Tile(int value){
 		this.position = null;
 		final int squareSize = GameBoard.getCellSize();
+		int gridSize=GameBoard.getGridDim();
         setMinSize(squareSize, squareSize);
         setMaxSize(squareSize, squareSize);
         setPrefSize(squareSize, squareSize);
         setAlignment(Pos.CENTER);
 		this.value=value;
 		setText(Integer.toString(value));
-		getStyleClass().addAll("game-label", "game-tile-" + value);		
+		getStyleClass().addAll("game-label", "game-tile-" + value + "-" + gridSize);		
 	}
 	
 	static Tile empty() {
