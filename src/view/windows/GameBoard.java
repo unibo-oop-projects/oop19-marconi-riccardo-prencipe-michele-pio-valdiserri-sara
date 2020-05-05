@@ -111,13 +111,25 @@ public class GameBoard extends Pane {
 		System.out.println("Clicco turnback");
     	this.getChildren().clear();
         Parent root;
-		try {
-			root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
-	        this.getChildren().add(root);
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+        
+        if(gridSize==4) {
+			try {
+				root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
+		        this.getChildren().add(root);
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+        }
+        else {
+        	try {
+				root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
+		        this.getChildren().add(root);
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+        }
 	}
 	
 	//this method set the animation of the points
