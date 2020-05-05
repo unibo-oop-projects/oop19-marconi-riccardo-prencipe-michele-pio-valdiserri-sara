@@ -266,10 +266,30 @@ public class GameBoard extends Pane {
 	//this method add a tile in the grid
 	public void addTile(Tile tile){
         double layoutX = tile.getPosition().getX()* cellSize + width;
-        double layoutY = tile.getPosition().getY()* cellSize + width;
-
+        double layoutY = tile.getPosition().getY()* cellSize + width;        
         tile.setLayoutX(layoutX);
         tile.setLayoutY(layoutY);
+        /*
+        if(gridSize==3) {
+            vBox.setLayoutY(290);
+            tile.getStyleClass().add("font-tile3");
+		}
+        if(gridSize==4) {
+            vBox.setLayoutY(230);
+            tile.getStyleClass().add("font-tile4");
+		}
+        if(gridSize==5) {
+            vBox.setLayoutY(180);
+            tile.getStyleClass().add("font-tile5");
+		}
+        if(gridSize==6) {
+            vBox.setLayoutY(173);
+            tile.getStyleClass().add("font-tile6");
+		}
+        if(gridSize==7) {
+            vBox.setLayoutY(163);
+            tile.getStyleClass().add("font-tile7");
+        }    */
         gridGroup.getChildren().add(tile);
     }
 	
@@ -323,7 +343,7 @@ public class GameBoard extends Pane {
 	}
 	
 	public void setGameFinish(int k,int score){
-	   gamefinish= new Rectangle();
+		gamefinish= new Rectangle();
 		this.gamefinish.setWidth(SCREEN_WIDTH);
 		this.gamefinish.setHeight(SCREEN_HEIGTH);
 		this.gamefinish.setFill(Color.WHITESMOKE);

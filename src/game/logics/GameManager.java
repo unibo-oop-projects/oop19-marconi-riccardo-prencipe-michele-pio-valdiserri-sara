@@ -41,6 +41,7 @@ public class GameManager extends Group{
 	private int myScore;
 	private Set<Pair<Integer, Integer>> positions=new HashSet<>();
 	private boolean isMerged=false;
+	private int maxvalue;
 	
 	public GameManager() {}
 	

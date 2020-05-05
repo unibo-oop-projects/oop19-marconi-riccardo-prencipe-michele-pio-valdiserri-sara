@@ -18,12 +18,8 @@ public class Tile extends Label{
 	
 	private final int value;
 	private Pair<Integer,Integer> position;
-<<<<<<< HEAD
 	private final int squareSize = 90;
 	private boolean merged;
-=======
-	
->>>>>>> 10515b66dfa0136142398652b2bda41813787cb9
 	
 	public Tile(int value){
 		this.position = null;
@@ -35,8 +31,7 @@ public class Tile extends Label{
 
 		this.value=value;
 		setText(Integer.toString(value));
-		getStyleClass().addAll("game-label", "game-tile-" + value);
-		
+		getStyleClass().addAll("game-label", "game-tile-" + value);		
 	}
 	
 	static Tile empty() {
@@ -62,10 +57,8 @@ public class Tile extends Label{
 	public void setMerged(boolean b) {
 		merged=b;
 	}
-	
 	public boolean isMerged() {
 		return merged;
 	}
-    
 }
 
