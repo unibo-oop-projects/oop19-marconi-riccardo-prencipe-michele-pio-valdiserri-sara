@@ -41,18 +41,18 @@ public class GameManager extends Group{
 	private int myScore;
 	private Set<Pair<Integer, Integer>> positions=new HashSet<>();
 	
-	public GameManager(int gridSize) {//costruttore per la grandezza della griglia di default 4x4
-		this.gridSize=gridSize;
-		this.score=0;
-		this.grid=new HashMap<>();
-		this.animation=new Animations();
-		this.selected= new HashSet<>();
+	public GameManager() {}
+	
+	public GameManager(int gridSize) {//costruttore per la grandezza della griglia di default 4x4	
+		this();
+		this.score=0;		
+		this.animation=new Animations();		
+		this.gridSize=gridSize;	
 		this.board=new GameBoard(gridSize);
-		this.getChildren().add(board);
-		this.traversalX=IntStream.range(0, gridSize).boxed().collect(Collectors.toList());
-		this.traversalY=IntStream.range(0, gridSize).boxed().collect(Collectors.toList());
+		this.selected= new HashSet<>();		
+		this.getChildren().add(board);		
 		initGrid();
-		startGame();
+		startGame(); 
 		System.out.println(this.grid.toString());
 	}
 	
@@ -103,7 +103,10 @@ public class GameManager extends Group{
 		grid.values().stream().filter(Objects::nonNull).forEach(t -> board.addTile(t));
 	}
 
-	public void initGrid() {
+	public void initGrid() {	
+		this.grid=new HashMap<>();	
+		this.traversalX=IntStream.range(0, gridSize).boxed().collect(Collectors.toList());
+		this.traversalY=IntStream.range(0, gridSize).boxed().collect(Collectors.toList());
 		grid.clear();
 		positions.clear();
 		traversalX.forEach(x->{

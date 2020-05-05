@@ -46,7 +46,7 @@ public class GameBoard extends Pane{
 	public GameBoard(int gridSize) {
 		this.gridSize=gridSize;
 		this.background=new Rectangle();
-		this.score = new Label();
+		this.score=new Label();
 		this.points=new Label();
 		this.title = new Label();
 		this.movePoints=new Label();
