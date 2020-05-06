@@ -185,11 +185,9 @@ public class GameManager extends Group{
 
 			addNewTile(findPosition);
 			
-		}
-		
-		System.out.println("Hai perso");
-		
-	}
+		}		
+		System.out.println("Hai perso");		
+	}	
 	
 	/*private boolean isGameOver(){
 		return false;
@@ -226,9 +224,7 @@ public class GameManager extends Group{
 	//ritorna un optionalTile passandogli una certa position
     private Optional<Tile> optionalTile(Pair<Integer,Integer> pos) {
         return Optional.ofNullable(grid.get(pos));
-    } 
-    
-    
+    }   
     
     private Pair<Integer,Integer> findRandomFreePosition() {
         //mi cerco nella griglia tutte le posizioni in cui non c'è una tile

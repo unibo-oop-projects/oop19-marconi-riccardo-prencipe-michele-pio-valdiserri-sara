@@ -245,7 +245,6 @@ public class GameBoard extends Pane {
         if (score == 0) {
             return;
         }
-
         final var timeline = new Timeline();
         this.movePoints.setText("+" + score);
         this.movePoints.setOpacity(1);

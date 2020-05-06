@@ -6,7 +6,6 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import view.windows.GameBoard;
 
-
 /**
  * this class describe how the tile is made 
  * 
