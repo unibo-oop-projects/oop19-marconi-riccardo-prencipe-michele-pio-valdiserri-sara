@@ -58,34 +58,12 @@ public class GameBoard extends Pane {
 		this.turnBack= new Button();
 		this.reset= new Button();
 
-		if(gridSize==3) {
-			cellSize=120;//ok
-			squareSize=105;//ok
-			width=8;//ok
-		}
-		
-		if(gridSize==4) {
-			cellSize=105;//ok
-			squareSize=90;//ok
-			width=8;//ok
-			
-		}
-		
-		if(gridSize==5) {
-			cellSize=95;//ok
-			squareSize=85;//ok
-			width=5;//ok
-		}
-		
-		if(gridSize==6) {
-			cellSize=80;//ok
-			squareSize=73;//ok
-			width=4;//ok
-		}
-		if(gridSize==7) {
-			cellSize=70;//ok
-			squareSize=65;//ok
-			width=3;//ok
+		switch(gridSize) {
+			case 3: cellSize=120; squareSize=105; width=8;break;			
+			case 4:	cellSize=105; squareSize=90; width=8; break;
+			case 5: cellSize=95; squareSize=85; width=5; break;
+			case 6: cellSize=80; squareSize=73; width=4; break;
+			case 7:	cellSize=70; squareSize=65; width=3; break;
 		}
 		
 		setBackgroundColor();
@@ -193,22 +171,13 @@ public class GameBoard extends Pane {
 	
 	//this method generates a cell of the grid
 	private Rectangle createCell(int i, int j) {
-        var cell = new Rectangle(i *cellSize, j * cellSize, cellSize, cellSize);
-        
-        if(gridSize==3) {
-        	cell.getStyleClass().add("game-grid-cell3");
-        }        
-        if(gridSize==4) {
-        	cell.getStyleClass().add("game-grid-cell");
-        }
-        if(gridSize==5) {
-        	cell.getStyleClass().add("game-grid-cell5");
-        }
-        if(gridSize==6) {
-        	cell.getStyleClass().add("game-grid-cell6");
-        }
-        if(gridSize==7) {
-        	cell.getStyleClass().add("game-grid-cell7");
+        var cell = new Rectangle(i *cellSize, j * cellSize, cellSize, cellSize);        
+        switch(gridSize) {
+			case 3: cell.getStyleClass().add("game-grid-cell3");break;			
+			case 4:	cell.getStyleClass().add("game-grid-cell4"); break;
+			case 5: cell.getStyleClass().add("game-grid-cell5"); break;
+			case 6: cell.getStyleClass().add("game-grid-cell6"); break;
+			case 7:	cell.getStyleClass().add("game-grid-cell7"); break;
         }
         return cell;
 	}
@@ -235,21 +204,13 @@ public class GameBoard extends Pane {
         vBox.getChildren().add(hBottom);
         vBox.setLayoutX((SCREEN_WIDTH - cellSize * gridSize)/2 - 6);
         
-        if(gridSize==3) {
-            vBox.setLayoutY(290);
-		}
-        if(gridSize==4) {
-            vBox.setLayoutY(230);
-		}
-        if(gridSize==5) {
-            vBox.setLayoutY(180);
-		}
-        if(gridSize==6) {
-            vBox.setLayoutY(173);
-		}
-        if(gridSize==7) {
-            vBox.setLayoutY(163);
-		}
+        switch(gridSize) {
+			case 3: vBox.setLayoutY(290);break;			
+			case 4:	vBox.setLayoutY(230); break;
+			case 5: vBox.setLayoutY(180); break;
+			case 6: vBox.setLayoutY(173); break;
+			case 7: vBox.setLayoutY(163); break;
+        }
         this.getChildren().add(vBox);
     }	
 
@@ -268,8 +229,7 @@ public class GameBoard extends Pane {
         double layoutX = tile.getPosition().getX()* cellSize + width;
         double layoutY = tile.getPosition().getY()* cellSize + width;        
         tile.setLayoutX(layoutX);
-        tile.setLayoutY(layoutY);
-        
+        tile.setLayoutY(layoutY);        
         gridGroup.getChildren().add(tile);
     }
 	

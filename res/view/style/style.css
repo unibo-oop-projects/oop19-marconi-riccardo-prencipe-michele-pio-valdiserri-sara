@@ -34,7 +34,7 @@
 	-fx-font-weight: bold;
 }
 
-.game-grid-cell {
+.game-grid-cell4 {
     -fx-fill: #fff2d8;
     -fx-stroke: #cfb178;
     -fx-stroke-width: 18px;
