@@ -40,7 +40,7 @@ public class GameManagerTest {
 		this.tile1 = new Tile(2);
 		tile1.setPosition(new Pair<>(1,1));
 		this.grid.put(tile1.getPosition(), tile1);
-		gameManager.setGrid(this.grid);
+		//gameManager.setGrid(this.grid);
 		assertTrue(moveGrid(gameManager));
 	}
 	
