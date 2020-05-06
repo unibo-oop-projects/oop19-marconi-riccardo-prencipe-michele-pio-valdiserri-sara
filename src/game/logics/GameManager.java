@@ -135,6 +135,7 @@ public class GameManager extends Group{
 		myScore=0;
 		sortGrid(direction);
 		mergedToBeRemoved.clear();
+		var parallelTransition=new ParallelTransition();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
 				var thisPos=new Pair<>(x,y);
@@ -147,7 +148,7 @@ public class GameManager extends Group{
 					Tile tile=merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
 
 		            grid.replace(thisPos, null);   
-					//parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
+					parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
 		            //non funziona non so perchè parte dalla posizione dove deve arrivare forse perchè optile è impostata a quella dopo
 		            myScore+=tile.getValue();
 		            
@@ -164,7 +165,7 @@ public class GameManager extends Group{
 				}
 				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
 					var tile=opTile.get();
-					//parallelTransition.getChildren().add(animation.slidingAnimation(tile,farthest));
+					parallelTransition.getChildren().add(animation.slidingAnimation(tile,farthest));
 
 					grid.put(farthest,tile);
 					grid.replace(thisPos,null);
@@ -172,21 +173,19 @@ public class GameManager extends Group{
 					tile.setPosition(farthest);
 					
 				}
-
-	           // parallelTransition.play();
 			});
 		});
-		grid.values().stream().filter(Objects::nonNull).forEach(t->t.setMerged(false));
-		//cerco una nuova position libera
+		if(parallelTransition.getChildren().size()>0) {
+			parallelTransition.setOnFinished(e->{
+				grid.values().stream().filter(Objects::nonNull).forEach(t->t.setMerged(false));						
+			});
+			 parallelTransition.play();
+		}
 		var findPosition=findRandomFreePosition();
-		//aggiunge la tile con la opportuna animazione
 		
 		if(findPosition!=null) {
-
-			addNewTile(findPosition);
-			
-		}		
-		System.out.println("Hai perso");		
+			addNewTile(findPosition);					
+		}	
 	}	
 	
 	/*private boolean isGameOver(){

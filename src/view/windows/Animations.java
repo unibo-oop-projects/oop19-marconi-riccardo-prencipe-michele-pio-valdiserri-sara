@@ -33,9 +33,17 @@ public class Animations {
     public TranslateTransition slidingAnimation(Tile tile, Pair<Integer,Integer> newPosition) {
     	TranslateTransition t = new TranslateTransition(MOVE_TILE, tile);
     	
-    	t.setFromX(0);  // da cambiare 
-    	t.setFromY(0);  // da cambiare 
-    	t.setInterpolator(Interpolator.EASE_IN);
+    	int tileLayoutX=(int) (tile.getLayoutX()-GameBoard.getWidthDim());
+		int newPosLayoutX=newPosition.getX()*GameBoard.getCellDim();
+		
+		int tileLayoutY=(int) (tile.getLayoutY()-GameBoard.getWidthDim());
+		int newPosLayoutY=newPosition.getY()*GameBoard.getCellDim();
+		
+		t.setInterpolator(Interpolator.EASE_IN);
+		t.setFromX(tileLayoutX-newPosLayoutX);  // da cambiare 
+    	
+		t.setFromY(tileLayoutY-newPosLayoutY);  // da cambiare 
+    	
     	
     	t.setToX(0);
     	t.setToY(0);
