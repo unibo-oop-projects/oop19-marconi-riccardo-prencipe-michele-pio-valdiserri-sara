@@ -31,7 +31,7 @@ public class GameManagerTest {
 	private boolean moveGrid(GameManager gameManager) {
 		return gameManager.getGrid().get(tile1.getPosition()).equals(tile1);
 	}
-	
+	/*
 	@Test
 	public void testGameMove() {
 		GameManager gameManager=new GameManager();
@@ -43,5 +43,5 @@ public class GameManagerTest {
 		gameManager.setGrid(this.grid);
 		assertTrue(moveGrid(gameManager));
 	}
-	
+	*/
 }
