@@ -177,15 +177,17 @@ public class GameManager extends Group{
 		});
 		if(parallelTransition.getChildren().size()>0) {
 			parallelTransition.setOnFinished(e->{
-				grid.values().stream().filter(Objects::nonNull).forEach(t->t.setMerged(false));						
+				grid.values().stream().filter(Objects::nonNull).forEach(t->t.setMerged(false));	
+
+				var findPosition=findRandomFreePosition();
+				
+				if(findPosition!=null) {
+					addNewTile(findPosition);					
+				}	
 			});
-			 parallelTransition.play();
+			parallelTransition.play();
+			 
 		}
-		var findPosition=findRandomFreePosition();
-		
-		if(findPosition!=null) {
-			addNewTile(findPosition);					
-		}	
 	}	
 	
 	/*private boolean isGameOver(){
