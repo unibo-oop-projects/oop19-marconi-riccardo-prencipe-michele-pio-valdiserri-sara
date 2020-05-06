@@ -18,12 +18,11 @@ public class Tile extends Label{
 	
 	private final int value;
 	private Pair<Integer,Integer> position;
-	private final int squareSize = 90;
 	private boolean merged;
 	
 	public Tile(int value){
 		this.position = null;
-		final int squareSize = GameBoard.getCellSize();
+		final int squareSize = GameBoard.getSquareSize();
 		int gridSize=GameBoard.getGridDim();
         setMinSize(squareSize, squareSize);
         setMaxSize(squareSize, squareSize);

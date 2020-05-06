@@ -309,13 +309,21 @@ public class GameBoard extends Pane {
 		this.getChildren().add(textfinal);
 	}
 
-	public static int getCellSize() {
+	public static int getSquareSize() {
 		return squareSize;
 	}
 
 	public static int getGridDim() {
 		// TODO Auto-generated method stub
 		return gridSize;
+	}	
+	
+	public static int getCellDim() {		
+		return cellSize;
+	}	
+	
+	public static int getWidthDim() {		
+		return width;
 	}	
 }
 
