@@ -44,12 +44,11 @@ public class Animations {
     	System.out.println("OLDPOSITION "+ tileLayoutX + "," + tileLayoutY) ;
     	System.out.println("NEWPOSITION "+ newPosLayoutX + "," + newPosLayoutY) ;
 
+    	t.setFromX(tileLayoutX-newPosLayoutX); 
+    	t.setFromY(tileLayoutY-newPosLayoutY);   
     	
-    	t.setFromX(tileLayoutX); 
-    	t.setFromY(tileLayoutY);   
-    	
-    	t.setToX(newPosLayoutX);
-    	t.setToY(newPosLayoutY);
+    	t.setToX(0);
+    	t.setToY(0);
     	
     	return t;
     }
