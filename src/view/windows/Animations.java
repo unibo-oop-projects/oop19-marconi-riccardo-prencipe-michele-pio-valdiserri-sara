@@ -15,7 +15,7 @@ import javafx.scene.control.Label;
 import javafx.util.Duration;
 
 public class Animations {
-	private static final Duration MOVE_TILE = Duration.millis(500);
+	private static final Duration MOVE_TILE = Duration.millis(100);
 	private static final Duration SPAWN_TILE = Duration.millis(125);
 	private static final Duration MERGING_TILE = Duration.millis(105);
 	
@@ -32,20 +32,10 @@ public class Animations {
     
     public TranslateTransition slidingAnimation(Tile tile, Pair<Integer,Integer> newPosition) {
     	TranslateTransition t = new TranslateTransition(MOVE_TILE, tile);
-
+    	
+    	t.setFromX(0);  // da cambiare 
+    	t.setFromY(0);  // da cambiare 
     	t.setInterpolator(Interpolator.EASE_IN);
-    	
-    	int tileLayoutX=(int)tile.getLayoutX()-GameBoard.getWidthDim();
-    	int tileLayoutY=(int)tile.getLayoutY()-GameBoard.getWidthDim();
-    	
-    	int newPosLayoutX=newPosition.getX()*GameBoard.getCellDim();
-    	int newPosLayoutY=newPosition.getY()*GameBoard.getCellDim();
-
-    	System.out.println("OLDPOSITION "+ tileLayoutX + "," + tileLayoutY) ;
-    	System.out.println("NEWPOSITION "+ newPosLayoutX + "," + newPosLayoutY) ;
-
-    	t.setFromX(tileLayoutX-newPosLayoutX); 
-    	t.setFromY(tileLayoutY-newPosLayoutY);   
     	
     	t.setToX(0);
     	t.setToY(0);

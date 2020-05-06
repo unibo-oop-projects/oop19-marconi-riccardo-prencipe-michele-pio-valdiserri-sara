@@ -83,7 +83,7 @@ public class GameManager extends Group{
         tile0.setPosition(position0);
         tile1.setPosition(position1);
         
-        Arrays.asList(tile0).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
+        Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
         
         redrawTilesInGameGrid();
 	}
@@ -135,7 +135,6 @@ public class GameManager extends Group{
 		myScore=0;
 		sortGrid(direction);
 		mergedToBeRemoved.clear();
-		var parallelTransition=new ParallelTransition();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
 				var thisPos=new Pair<>(x,y);
@@ -148,7 +147,7 @@ public class GameManager extends Group{
 					Tile tile=merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
 
 		            grid.replace(thisPos, null);   
-					parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(),optionalTile(nextPosition).get().getPosition()));
+					//parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
 		            //non funziona non so perchè parte dalla posizione dove deve arrivare forse perchè optile è impostata a quella dopo
 		            myScore+=tile.getValue();
 		            
@@ -163,21 +162,21 @@ public class GameManager extends Group{
 		            mergedToBeRemoved.add(opTile.get());
 		            
 				}
-				if(opTile.isPresent() && !farthest.equals(thisPos)) {
+				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
 					var tile=opTile.get();
-					parallelTransition.getChildren().add(animation.slidingAnimation(tile,farthest));
+					//parallelTransition.getChildren().add(animation.slidingAnimation(tile,farthest));
 
 					grid.put(farthest,tile);
 					grid.replace(thisPos,null);
 					
 					tile.setPosition(farthest);
 					
-				} 
+				}
+
+	           // parallelTransition.play();
 			});
 		});
 		grid.values().stream().filter(Objects::nonNull).forEach(t->t.setMerged(false));
-		parallelTransition.play();
-		/*
 		//cerco una nuova position libera
 		var findPosition=findRandomFreePosition();
 		//aggiunge la tile con la opportuna animazione
@@ -187,9 +186,8 @@ public class GameManager extends Group{
 			addNewTile(findPosition);
 			
 		}
-		//parallelTransition.play();
+		
 		System.out.println("Hai perso");
-		*/
 		
 	}
 	
