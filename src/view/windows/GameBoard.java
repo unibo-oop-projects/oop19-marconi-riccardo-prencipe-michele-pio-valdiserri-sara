@@ -79,7 +79,7 @@ public class GameBoard extends Pane {
 	private void setButtons() {
 		this.turnBack.setPrefSize(80, 80);
 		this.turnBack.setLayoutX(800);
-		this.turnBack.setLayoutY(580);		
+		this.turnBack.setLayoutY(590);		
 		this.turnBack.setText("TURN\nBACK");
 		this.turnBack.getStyleClass().add("turnback-button");
 		this.turnBack.setOnAction(e -> pressTB());		
@@ -87,7 +87,7 @@ public class GameBoard extends Pane {
 		
 		this.reset.setPrefSize(80, 80);
 		this.reset.setLayoutX(800);
-		this.reset.setLayoutY(480);		
+		this.reset.setLayoutY(490);		
 		this.reset.setText("RESET");
 		this.reset.getStyleClass().add("reset-button");
 		this.reset.setOnAction(e -> pressRT(e));		
@@ -205,11 +205,11 @@ public class GameBoard extends Pane {
         vBox.setLayoutX((SCREEN_WIDTH - cellSize * gridSize)/2 - 6);
         
         switch(gridSize) {
-			case 3: vBox.setLayoutY(290);break;			
-			case 4:	vBox.setLayoutY(230); break;
-			case 5: vBox.setLayoutY(180); break;
-			case 6: vBox.setLayoutY(173); break;
-			case 7: vBox.setLayoutY(163); break;
+			case 3: vBox.setLayoutY(295);break;			
+			case 4:	vBox.setLayoutY(236); break;
+			case 5: vBox.setLayoutY(185); break;
+			case 6: vBox.setLayoutY(180); break;
+			case 7: vBox.setLayoutY(172); break;
         }
         this.getChildren().add(vBox);
     }	
