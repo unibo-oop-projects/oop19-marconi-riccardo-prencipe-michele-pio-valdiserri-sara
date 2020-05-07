@@ -281,11 +281,13 @@ public class GameBoard extends Pane {
 		this.gridGroup.getChildren().removeAll(mergedToBeRemoved);
 	}
 	
-	public void setGameFinish(int k,int score){
+	
+	/*public void setGameFinish(int k,int score){
 		gamefinish= new Rectangle();
 		this.gamefinish.setWidth(SCREEN_WIDTH);
 		this.gamefinish.setHeight(SCREEN_HEIGTH);
 		this.gamefinish.setFill(Color.WHITESMOKE);
+		this.background.getStyleClass().add("game-finish");
 		this.gamefinish.getStyleClass().add("game-finish");
 		this.gridGroup.getStyleClass().add("gridfinish");
 		this.getChildren().add(gamefinish);
@@ -307,7 +309,33 @@ public class GameBoard extends Pane {
 		this.textfinal.getStyleClass().add("game-title");
 		this.getChildren().add(textfinal);
 	}
-
+*/
+     public void setGameFinish(int k, int score){
+    	  gamefinish= new Rectangle();
+	      this.gamefinish.setWidth(SCREEN_WIDTH);
+		  this.gamefinish.setHeight(SCREEN_HEIGTH);
+		if(k==1) {
+			this.gamefinish.setFill(Color.WHITESMOKE);
+			this.background.getStyleClass().add("game-finish");
+			this.gamefinish.getStyleClass().add("game-finish");
+			this.gridGroup.getStyleClass().add("gridfinish");
+			this.textfinal.setText("YOU WIN as SCORE:\n           " + score);
+			this.textfinal.setLayoutX(170);
+			this.textfinal.setLayoutY(280);
+			this.textfinal.getStyleClass().add("game-title");
+		}
+		else {
+		  this.textfinal.setText("GAME \n OVER");
+		  this.textfinal.setLayoutX(320);
+		  this.textfinal.setLayoutY(200);
+		  this.textfinal.getStyleClass().add("game-finish-gameover");
+		}
+		this.getChildren().add(gamefinish);
+		this.getChildren().add(textfinal);
+		
+		
+	}
+	
 	public static int getSquareSize() {
 		return squareSize;
 	}

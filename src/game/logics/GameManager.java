@@ -41,14 +41,14 @@ public class GameManager extends Group{
 	private int myScore;
 	private Set<Pair<Integer, Integer>> positions=new HashSet<>();
 	private boolean isMerged=false;
-	private int maxvalue;
+	private int maxValue;
 	
 	public GameManager() {}
 	
 	public GameManager(int gridSize) { //costruttore per la grandezza della griglia di default 4x4	
 		this();
 		this.score=0;	
-		this.maxvalue=4;	
+		this.maxValue=4;	
 		this.animation=new Animations();		
 		this.gridSize=gridSize;	
 		this.board=new GameBoard(gridSize);
@@ -127,11 +127,17 @@ public class GameManager extends Group{
 		moveTiles(direction);
 		board.updateGrid(this.grid);
 		board.updateScore(myScore);
+		if(isWin(maxValue)==true) {
+			board.setGameFinish(1, score);
+		}
+		if(isGameOver()==true && this.isMerged==false){
+			board.setGameFinish(0,score);
+		   }
 		//createnewTile();
 		System.out.println(this.grid.toString());
 	}
 
-	public void moveTiles(Direction direction) {	
+	public void moveTiles(Direction direction) {
 		myScore=0;
 		sortGrid(direction);
 		mergedToBeRemoved.clear();
@@ -142,7 +148,6 @@ public class GameManager extends Group{
 				var opTile=optionalTile(thisPos);
 				var farthest=findFarthestLocation(thisPos, direction);
 				var nextPosition = farthest.offset(direction);
-				
 				//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
 				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition) && !(optionalTile(nextPosition).get().isMerged())) {					
 					Tile tile=merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
@@ -151,7 +156,7 @@ public class GameManager extends Group{
 					parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
 		            //non funziona non so perchè parte dalla posizione dove deve arrivare forse perchè optile è impostata a quella dopo
 		            myScore+=tile.getValue();
-		            
+		            maxValue=tile.getValue();
 		            /*
 		             * vinto impostare finestra di fine gioco
 		             
@@ -190,9 +195,9 @@ public class GameManager extends Group{
 		}
 	}	
 	
-	/*private boolean isGameOver(){
-		return false;
-	}*/
+	private boolean isGameOver(){
+		return findRandomFreePosition()==null ? true : false;
+	}
 	
 	private boolean isWin(int value){
 		return value==2048 ?  true : false ;

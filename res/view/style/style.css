@@ -106,9 +106,15 @@
 }
 
 .game-finish{
-	-fx-opacity:0.2;
+	-fx-opacity:0.4;
 	-fx-background-color:#f9f6f2;
 	} 
+.game-finish-gameover{
+	-fx-font-size: 85px;
+	-fx-text-fill: #793101;
+	-fx-font-weight: bold;
+	-fx-font-family: Ebrima;
+}
 
 .game-overlay-pause, .game-overlay-quit {
     -fx-opacity: 0.9;
