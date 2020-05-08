@@ -130,7 +130,7 @@ public class GameManager extends Group{
 		if(isWin(maxValue)==true) {
 			board.setGameFinish(1, score);
 		}
-		if(isGameOver()==true && this.isMerged==false){
+		if(isGameOver()==true){
 			board.setGameFinish(0,score);
 		   }
 		//createnewTile();
@@ -196,7 +196,28 @@ public class GameManager extends Group{
 	}	
 	
 	private boolean isGameOver(){
-		return findRandomFreePosition()==null ? true : false;
+		//return findRandomFreePosition()==null ? true : false;
+		if(findRandomFreePosition()==null) {
+			if(isDirectionMergePossible(Direction.LEFT)==false && isDirectionMergePossible(Direction.RIGHT)==false && isDirectionMergePossible(Direction.UP)==false && isDirectionMergePossible(Direction.DOWN)==false) {
+		    return true;
+			}
+		}
+		return false;
+	}
+	
+	private boolean isDirectionMergePossible(Direction direction){
+		for(int x=0; x<gridSize-1; x++){
+			for(int y=0; y<gridSize-1; y++){
+		             var thisPos=new Pair<>(x,y);
+		             var opTile=optionalTile(thisPos);
+		             var farthest=findFarthestLocation(thisPos, direction);
+		             var nextPosition = farthest.offset(direction);
+		             if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition) && !(optionalTile(nextPosition).get().isMerged())) {	
+			           return true;
+		             }
+			}
+		}
+		return false;
 	}
 	
 	private boolean isWin(int value){
