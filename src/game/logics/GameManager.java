@@ -133,6 +133,7 @@ public class GameManager extends Group{
 		if(isGameOver()==true){
 			board.setGameFinish(0,score);
 		   }
+		isMerged=false;
 		//createnewTile();
 		System.out.println(this.grid.toString());
 	}
@@ -213,9 +214,12 @@ public class GameManager extends Group{
 		             var farthest=findFarthestLocation(thisPos, direction);
 		             var nextPosition = farthest.offset(direction);
 		             if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition) && !(optionalTile(nextPosition).get().isMerged())) {	
-			           return true;
+			           isMerged=true;
 		             }
 			}
+		}
+		if(isMerged==true) {
+			return true;
 		}
 		return false;
 	}
