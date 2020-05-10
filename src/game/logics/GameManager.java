@@ -16,10 +16,12 @@ import javafx.animation.ParallelTransition;
 import javafx.scene.Group;
 import view.windows.Animations;
 import view.windows.GameBoard;
+import view.windows.EndGameView;
 
 public class GameManager extends Group{
 	
 	private GameBoard board;
+	private EndGameView gameView;
 	private int score;
 	private Map<Pair<Integer,Integer>,Tile> grid;
 	private Set<Pair<Integer,Integer>> selected;
@@ -52,10 +54,12 @@ public class GameManager extends Group{
 		this.animation=new Animations();		
 		this.gridSize=gridSize;	
 		this.board=new GameBoard(gridSize);
+		this.gameView= new EndGameView();
+		
 		this.selected= new HashSet<>();		
 		this.getChildren().add(board);		
 		initGrid();
-		startGame(); 
+		startGame();
 		System.out.println(this.grid.toString());
 	}
 	
@@ -128,10 +132,12 @@ public class GameManager extends Group{
 		board.updateGrid(this.grid);
 		board.updateScore(myScore);
 		if(isWin(maxValue)==true) {
-			board.setGameFinish(1, score);
+			gameView.setWin(score);
+			this.getChildren().add(gameView);
 		}
 		if(isGameOver()==true){
-			board.setGameFinish(0,score);
+			gameView.setGameOver(score);
+			this.getChildren().add(gameView);
 		   }
 		isMerged=false;
 		//createnewTile();

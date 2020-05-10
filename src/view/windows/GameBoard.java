@@ -32,9 +32,7 @@ public class GameBoard extends Pane {
 	private Label points;
 	private Label title;
 	private Label movePoints;
-	private Label textfinal;
 	private Rectangle background;
-	private Rectangle gamefinish;
 	private Group gridGroup;
 	private VBox vBox;
 	private Button turnBack;
@@ -54,7 +52,6 @@ public class GameBoard extends Pane {
 		this.points=new Label();
 		this.title = new Label();
 		this.movePoints=new Label();
-		this.textfinal=new Label();
 		this.turnBack= new Button();
 		this.reset= new Button();
 
@@ -95,14 +92,14 @@ public class GameBoard extends Pane {
 	}
 	
 	//this method generates a new game when you press "Reset" button
-	private void pressRT(ActionEvent e) {
+	void pressRT(ActionEvent e) {
     	Button btn = (Button)e.getSource();
         btn.getScene().getWindow().hide();
         new Game2048().startGame(gridSize);
 	}
 
 	//this method open a FXML file when you press "Turn Back" button
-	private void pressTB(){
+	void pressTB(){
 		System.out.println("Clicco turnback");
     	this.getChildren().clear();
         Parent root;
@@ -281,60 +278,6 @@ public class GameBoard extends Pane {
 		this.gridGroup.getChildren().removeAll(mergedToBeRemoved);
 	}
 	
-	
-	/*public void setGameFinish(int k,int score){
-		gamefinish= new Rectangle();
-		this.gamefinish.setWidth(SCREEN_WIDTH);
-		this.gamefinish.setHeight(SCREEN_HEIGTH);
-		this.gamefinish.setFill(Color.WHITESMOKE);
-		this.background.getStyleClass().add("game-finish");
-		this.gamefinish.getStyleClass().add("game-finish");
-		this.gridGroup.getStyleClass().add("gridfinish");
-		this.getChildren().add(gamefinish);
-		setTextFinal(k,score);
-	}
-	
-	public void setTextFinal(int k,int score){
-		if (k==1){
-			this.textfinal.setText("YOU WIN as SCORE: " + score);
-			this.textfinal.setLayoutX(100);
-		}
-		else {
-			this.textfinal.setText("GAME OVER");
-			this.textfinal.setLayoutX(260);
-		    
-		}
-		
-		this.textfinal.setLayoutY(150);
-		this.textfinal.getStyleClass().add("game-title");
-		this.getChildren().add(textfinal);
-	}
-*/
-     public void setGameFinish(int k, int score){
-    	  gamefinish= new Rectangle();
-	      this.gamefinish.setWidth(SCREEN_WIDTH);
-		  this.gamefinish.setHeight(SCREEN_HEIGTH);
-		if(k==1) {
-			this.gamefinish.setFill(Color.WHITESMOKE);
-			this.background.getStyleClass().add("game-finish");
-			this.gamefinish.getStyleClass().add("game-finish");
-			this.gridGroup.getStyleClass().add("gridfinish");
-			this.textfinal.setText("YOU WIN as SCORE:\n           " + score);
-			this.textfinal.setLayoutX(170);
-			this.textfinal.setLayoutY(280);
-			this.textfinal.getStyleClass().add("game-title");
-		}
-		else {
-		  this.textfinal.setText("GAME \n OVER");
-		  this.textfinal.setLayoutX(320);
-		  this.textfinal.setLayoutY(200);
-		  this.textfinal.getStyleClass().add("game-finish-gameover");
-		}
-		this.getChildren().add(gamefinish);
-		this.getChildren().add(textfinal);
-		
-		
-	}
 	
 	public static int getSquareSize() {
 		return squareSize;
