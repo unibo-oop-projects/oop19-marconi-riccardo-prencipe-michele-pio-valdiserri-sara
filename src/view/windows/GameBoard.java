@@ -158,7 +158,14 @@ public class GameBoard extends Pane {
 
 	//this method set the label of the title
 	private void setTitle() {
-		this.title.setText("CLASSIC MODE");
+		switch(gridSize) {
+		case 3: this.title.setText("3x3 MODE");break;		
+		case 4:	this.title.setText("CLASSIC MODE");break;
+		case 5: this.title.setText("5x5 MODE");break;
+		case 6: this.title.setText("6x6 MODE");break;
+		case 7: this.title.setText("7x7 MODE");break;
+    }
+		//this.title.setText("CLASSIC MODE");
 		this.title.setAlignment(Pos.CENTER);
 		this.title.setPrefSize(500, 75);
 		this.title.getStyleClass().add("game-title");
