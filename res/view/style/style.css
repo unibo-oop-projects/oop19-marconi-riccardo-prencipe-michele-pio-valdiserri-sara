@@ -109,11 +109,18 @@
 	-fx-opacity:0.4;
 	-fx-background-color:#f9f6f2;
 	} 
-.game-finish-gameover{
+.gameover-title{
 	-fx-font-size: 85px;
 	-fx-text-fill: #793101;
 	-fx-font-weight: bold;
 	-fx-font-family: Ebrima;
+}
+
+.gameover-box{
+	-fx-background-color: #ffffff;
+    -fx-padding: 5 15 5 15;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
 }
 
 .game-overlay-pause, .game-overlay-quit {
