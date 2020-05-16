@@ -2,6 +2,7 @@ package controller.game;
 
 import game.logics.GameManager;
 import game.logics.GameManagerI;
+import game.logics.GameManagerI.GameStatus;
 import game.logics.Pair;
 import game.logics.Tile;
 import javafx.scene.layout.Pane;
@@ -17,7 +18,7 @@ public class GameController extends Pane {
 	private boolean isKeyPressed=false;
 	private GameManager gameManager;	
 	private GameBoard gameBoard;
-	private EndGameView gameView;
+	private EndGameView endGameView;
 	private GameManagerI.GameStatus status;
 	private static int width;
 	
@@ -37,24 +38,11 @@ public class GameController extends Pane {
         this.getChildren().add(gameBoard);
         this.addKeyListener();
     }
-	
-	/*
-	private void endGame(GameManagerI.GameStatus status ) {
-		this.gameView= new EndGameView();
-    	if(status == GameManagerI.GameStatus.LOST) {    	
-			gameView.setGameOver(gameManager.getScore());
-			this.getChildren().add(gameView);
-    	}
-    	else {
-			gameView.setWin(gameManager.getScore());
-			this.getChildren().add(gameView);
-    	}
-	}*/
 
 	private void addKeyListener() {
     	
 		this.setOnKeyPressed(e->{
-			if(!isKeyPressed && (status != GameManagerI.GameStatus.LOST || status!= GameManagerI.GameStatus.WIN)) {
+			if(!isKeyPressed && (status != GameManagerI.GameStatus.LOST || status!= GameManagerI.GameStatus.WIN || status!= GameManagerI.GameStatus.EXIT)) {
 				isKeyPressed=true;
 				switch(e.getCode()) {				
 				case ESCAPE: gameManager.quitGame();System.out.println("Hai premuto " + e.getCode());break;
@@ -65,8 +53,7 @@ public class GameController extends Pane {
 				default: System.out.println("Tasto errato: " + e.getCode() + " usa 'A' 'W' 'S' 'D' per muovere la griglia");				
 				}
 			}			
-		});
-		
+		});		
 		this.setOnKeyReleased(ke->{
 			isKeyPressed=false;
 		});
@@ -78,13 +65,23 @@ public class GameController extends Pane {
 		if(findPosition!=null) {
 			gameManager.addNewTile(findPosition);	
 		}
+		status=gameManager.getGameStatus();
 		gameBoard.updateGrid(gameManager.getGrid());
-		if(gameManager.getGameStatus().equals(GameManagerI.GameStatus.LOST) || gameManager.getGameStatus().equals(GameManagerI.GameStatus.WIN)) {
-			this.gameView= new EndGameView();
-			this.getChildren().clear();
-			this.getChildren().add(gameView);
+		if(status.equals(GameManagerI.GameStatus.LOST) || status.equals(GameManagerI.GameStatus.WIN)) {
+			endGameControl(status);
 		}
-    }	
+    }
+
+	private void endGameControl(GameStatus gameStatus) {
+		this.endGameView= new EndGameView();
+		this.getChildren().clear();
+		if(status == GameManagerI.GameStatus.LOST) {
+			this.getChildren().add(endGameView);
+		}
+		else {
+			this.getChildren().add(endGameView);
+		}
+	}
 
 	public Map<Pair<Integer, Integer>, Tile> getGameManager() {
 		return this.gameManager.getGrid();
