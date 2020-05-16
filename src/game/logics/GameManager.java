@@ -193,7 +193,7 @@ public class GameManager extends Group implements GameManagerI{
 	//ritorna un optionalTile passandogli una certa position
     private Optional<Tile> optionalTile(Pair<Integer,Integer> pos) {
         return Optional.ofNullable(grid.get(pos));
-    }   
+    }
     
     @Override
     public Pair<Integer,Integer> findRandomFreePosition() {

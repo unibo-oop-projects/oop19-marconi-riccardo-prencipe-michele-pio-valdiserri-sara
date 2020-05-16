@@ -4,6 +4,7 @@ import java.util.Map;
 
 public interface GameManagerI {
 	 enum GameStatus {
+		 	EXIT,
 	        PLAYING,
 	        WIN,
 	        LOST,
