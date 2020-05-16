@@ -1,17 +1,12 @@
 package view.windows;
 
-import java.util.Objects;
-
+import controller.game.GameController;
 import game.logics.Pair;
 import game.logics.Tile;
 import javafx.animation.Interpolator;
-import javafx.animation.KeyFrame;
-import javafx.animation.KeyValue;
 import javafx.animation.ScaleTransition;
 import javafx.animation.SequentialTransition;
-import javafx.animation.Timeline;
 import javafx.animation.TranslateTransition;
-import javafx.scene.control.Label;
 import javafx.util.Duration;
 
 public class Animations {
@@ -24,20 +19,18 @@ public class Animations {
         final var scaleTransition = new ScaleTransition(SPAWN_TILE, tile);
         scaleTransition.setToX(1.0);
         scaleTransition.setToY(1.0);
-        scaleTransition.setInterpolator(Interpolator.EASE_OUT);
-       
+        scaleTransition.setInterpolator(Interpolator.EASE_OUT);       
         return scaleTransition;
     }
-
     
     public TranslateTransition slidingAnimation(Tile tile, Pair<Integer,Integer> newPosition) {
     	TranslateTransition t = new TranslateTransition(MOVE_TILE, tile);
     	
-    	int tileLayoutX=(int) (tile.getLayoutX()-GameBoard.getWidthDim());
-		int newPosLayoutX=newPosition.getX()*GameBoard.getCellDim();
+    	int tileLayoutX=(int) (tile.getLayoutX()-GameController.getWidthDim());
+		int newPosLayoutX=newPosition.getX()*GameController.getGridDim();
 		
-		int tileLayoutY=(int) (tile.getLayoutY()-GameBoard.getWidthDim());
-		int newPosLayoutY=newPosition.getY()*GameBoard.getCellDim();
+		int tileLayoutY=(int) (tile.getLayoutY()-GameController.getWidthDim());
+		int newPosLayoutY=newPosition.getY()*GameController.getGridDim();
 		
 		t.setInterpolator(Interpolator.EASE_IN);
 		t.setFromX(tileLayoutX-newPosLayoutX);  // da cambiare 

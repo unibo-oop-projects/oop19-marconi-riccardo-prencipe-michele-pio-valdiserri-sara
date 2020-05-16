@@ -9,6 +9,7 @@ import java.awt.image.BufferedImage;
 
 import game.logics.Game2048;
 import game.logics.GameManager;
+import game.logics.GameManagerI;
 import javafx.application.Platform;
 import javafx.event.Event;
 import javafx.event.EventDispatchChain;
@@ -28,7 +29,9 @@ public class GameLoop implements Runnable{
 	   * 
 	   * 
 	   */
-	//serve un costruttore(?)
+	public GameLoop(GameController gameController){
+		run();
+	}
 
 
 	  /**
@@ -39,40 +42,70 @@ public class GameLoop implements Runnable{
 	    thread.start();
 	  }
 
+
+	@Override
+	public void run() {
+		// TODO Auto-generated method stub
+		
+	}
+
 	  /**
 	  * Stop the game thread.
-	  */
 	  public void stopGame() {
 	    thread = null;
 	  }
 
-	  @Override
-	  public void run() {
-	    final int fps = 100;
-	    final long msPerFrame = 1000 * 1000000 / fps;
-	    long lastTime = 0;
-	    long elapsed;
-	    int msSleep;
-	    int nanoSleep;
-	    final Thread thisThread = Thread.currentThread();
-	    while (thread == thisThread) {
-	      update();
-	      render();
-	      elapsed = (lastTime + msPerFrame - System.nanoTime());
-	      msSleep = (int) (elapsed / 1000000);
-	      nanoSleep = (int) (elapsed % 1000000);
-	      if (msSleep <= 0) {
-	        lastTime = System.nanoTime();
-	        continue;
-	      }
-	      try {
-	        Thread.sleep(msSleep, nanoSleep);
-	      } catch (final InterruptedException e) {
-	        e.printStackTrace();
-	      }
-	      lastTime = System.nanoTime();
+	    @Override
+	    public final void run() {
+	        switch (mode) {
+	        case CLASSIC:
+	            this.game = new BasicGame();
+	            break;
+	        case STANDARD:
+	            this.game = new ClassicGame();
+	            break;
+	        case SURVIVAL:
+	            this.game = new SurvivalGame();
+	            break;
+	        default:
+	            System.out.println("Errore. Non dovrebbe mai entrare qui.");
+	            break;
+	        }
+
+	        GameManagerI.GameStatus status = null;
+	        while (status != GameManagerI.GameStatus.WIN && status != GameManagerI.GameStatus.LOST) {
+	            status = this.game.getStatus();
+
+	            switch (status) {
+	            case START:
+	                this.game.initOnStart();
+	                obs.updateAllEntities(this.game.getAllEntities());
+	                break;
+	            case RUNNING:
+	                this.game.updateModel();
+	                obs.updateAllEntities(this.game.getAllEntities());
+	                obs.updateScoreLives(this.game.getScore(), this.game.getLives());
+	                break;
+	            case PAUSE:
+	                this.obs.updateAllEntities(this.game.getAllEntities()); //utile per riaggiornare quando i PU finiscono ed il gioco è in pausa.
+	                break;
+	            default: //win or lost
+	                break;
+	            }
+
+	            try {
+	                Thread.sleep(MILLISEC_TO_REFRESH);
+	            } catch (InterruptedException e) {
+	                e.printStackTrace();
+	            }
+	        }
+	        Platform.runLater(new Runnable() {
+	            @Override
+	            public void run() {
+	                doAtEndGame();
+	            }
+	        });
 	    }
-	  }
 
 
 	private void render() {
@@ -84,6 +117,6 @@ public class GameLoop implements Runnable{
 
 	private void update() {
 		//non so cosa devo fare qui
-	}
+	}*/
 
 }

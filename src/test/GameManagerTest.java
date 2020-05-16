@@ -23,7 +23,7 @@ public class GameManagerTest {
 	
 	@Test
 	public void testGameGrid() {
-		GameManager gameManager=new GameManager();
+		GameManager gameManager=new GameManager(4);
 		gameManager.initGrid();
 		assertTrue(createGrid(gameManager));
 	}
@@ -34,7 +34,7 @@ public class GameManagerTest {
 	
 	@Test
 	public void testGameMove() {
-		GameManager gameManager=new GameManager();
+		GameManager gameManager=new GameManager(4);
 		gameManager.initGrid();
 		this.grid=gameManager.getGrid();
 		this.tile1 = new Tile(2);

@@ -2,9 +2,9 @@ package game.logics;
 
 import java.lang.Math;
 
+import controller.game.GameController;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import view.windows.GameBoard;
 
 /**
  * this class describe how the tile is made 
@@ -21,8 +21,8 @@ public class Tile extends Label{
 	
 	public Tile(int value){
 		this.position = null;
-		final int squareSize = GameBoard.getSquareSize();
-		int gridSize=GameBoard.getGridDim();
+		final int squareSize = GameController.getSquareSize();
+		int gridSize=GameController.getGridDim();
         setMinSize(squareSize, squareSize);
         setMaxSize(squareSize, squareSize);
         setPrefSize(squareSize, squareSize);

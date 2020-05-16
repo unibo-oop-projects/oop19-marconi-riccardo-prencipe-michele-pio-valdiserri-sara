@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+
+import controller.game.GameController;
 import game.logics.Game2048;
 import game.logics.Pair;
 import javafx.animation.KeyFrame;
@@ -15,6 +17,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -23,6 +26,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import view.utils.FXMLPath;
 
@@ -32,9 +36,7 @@ public class GameBoard extends Pane {
 	private Label points;
 	private Label title;
 	private Label movePoints;
-	private Label textfinal;
 	private Rectangle background;
-	private Rectangle gamefinish;
 	private Group gridGroup;
 	private VBox vBox;
 	private Button turnBack;
@@ -43,27 +45,26 @@ public class GameBoard extends Pane {
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
 	private static int cellSize;
-	private static int squareSize;
-	private static int width;
+	private int width;
 	
 	//Constructor
 	public GameBoard(int size) {
-		gridSize=size;		
+		gridSize=size;
+		width=GameController.getWidthDim();
 		this.background=new Rectangle();
 		this.score=new Label();
 		this.points=new Label();
 		this.title = new Label();
 		this.movePoints=new Label();
-		this.textfinal=new Label();
 		this.turnBack= new Button();
 		this.reset= new Button();
 
 		switch(gridSize) {
-			case 3: cellSize=120; squareSize=105; width=8;break;			
-			case 4:	cellSize=105; squareSize=90; width=8; break;
-			case 5: cellSize=95; squareSize=85; width=5; break;
-			case 6: cellSize=80; squareSize=73; width=4; break;
-			case 7:	cellSize=70; squareSize=65; width=3; break;
+			case 3: cellSize=120;break;			
+			case 4:	cellSize=105;break;
+			case 5: cellSize=95;break;
+			case 6: cellSize=80;break;
+			case 7:	cellSize=70;break;
 		}
 		
 		setBackgroundColor();
@@ -95,22 +96,28 @@ public class GameBoard extends Pane {
 	}
 	
 	//this method generates a new game when you press "Reset" button
-	private void pressRT(ActionEvent e) {
+	void pressRT(ActionEvent e) {
     	Button btn = (Button)e.getSource();
         btn.getScene().getWindow().hide();
         new Game2048().startGame(gridSize);
 	}
 
 	//this method open a FXML file when you press "Turn Back" button
-	private void pressTB(){
+	void pressTB(){
 		System.out.println("Clicco turnback");
-    	this.getChildren().clear();
+    	this.getChildren().clear();    	
         Parent root;
         
         if(gridSize==4) {
 			try {
 				root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
 		        this.getChildren().add(root);
+		        Scene scene = new Scene(root);
+
+		        Stage stage = new Stage();            
+		        stage.setScene(scene);
+		        stage.show();
+		        
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
@@ -161,7 +168,13 @@ public class GameBoard extends Pane {
 
 	//this method set the label of the title
 	private void setTitle() {
-		this.title.setText("CLASSIC MODE");
+		switch(gridSize) {
+			case 3: this.title.setText("3x3 MODE");break;		
+			case 4:	this.title.setText("CLASSIC MODE");break;
+			case 5: this.title.setText("5x5 MODE");break;
+			case 6: this.title.setText("6x6 MODE");break;
+			case 7: this.title.setText("7x7 MODE");break;
+		}
 		this.title.setAlignment(Pos.CENTER);
 		this.title.setPrefSize(500, 75);
 		this.title.getStyleClass().add("game-title");
@@ -280,77 +293,5 @@ public class GameBoard extends Pane {
 	public void removeTiles(Set<Tile> mergedToBeRemoved) {
 		this.gridGroup.getChildren().removeAll(mergedToBeRemoved);
 	}
-	
-	
-	/*public void setGameFinish(int k,int score){
-		gamefinish= new Rectangle();
-		this.gamefinish.setWidth(SCREEN_WIDTH);
-		this.gamefinish.setHeight(SCREEN_HEIGTH);
-		this.gamefinish.setFill(Color.WHITESMOKE);
-		this.background.getStyleClass().add("game-finish");
-		this.gamefinish.getStyleClass().add("game-finish");
-		this.gridGroup.getStyleClass().add("gridfinish");
-		this.getChildren().add(gamefinish);
-		setTextFinal(k,score);
-	}
-	
-	public void setTextFinal(int k,int score){
-		if (k==1){
-			this.textfinal.setText("YOU WIN as SCORE: " + score);
-			this.textfinal.setLayoutX(100);
-		}
-		else {
-			this.textfinal.setText("GAME OVER");
-			this.textfinal.setLayoutX(260);
-		    
-		}
-		
-		this.textfinal.setLayoutY(150);
-		this.textfinal.getStyleClass().add("game-title");
-		this.getChildren().add(textfinal);
-	}
-*/
-     public void setGameFinish(int k, int score){
-    	  gamefinish= new Rectangle();
-	      this.gamefinish.setWidth(SCREEN_WIDTH);
-		  this.gamefinish.setHeight(SCREEN_HEIGTH);
-		if(k==1) {
-			this.gamefinish.setFill(Color.WHITESMOKE);
-			this.background.getStyleClass().add("game-finish");
-			this.gamefinish.getStyleClass().add("game-finish");
-			this.gridGroup.getStyleClass().add("gridfinish");
-			this.textfinal.setText("YOU WIN as SCORE:\n           " + score);
-			this.textfinal.setLayoutX(170);
-			this.textfinal.setLayoutY(280);
-			this.textfinal.getStyleClass().add("game-title");
-		}
-		else {
-		  this.textfinal.setText("GAME \n OVER");
-		  this.textfinal.setLayoutX(320);
-		  this.textfinal.setLayoutY(200);
-		  this.textfinal.getStyleClass().add("game-finish-gameover");
-		}
-		this.getChildren().add(gamefinish);
-		this.getChildren().add(textfinal);
-		
-		
-	}
-	
-	public static int getSquareSize() {
-		return squareSize;
-	}
-
-	public static int getGridDim() {
-		// TODO Auto-generated method stub
-		return gridSize;
-	}	
-	
-	public static int getCellDim() {		
-		return cellSize;
-	}	
-	
-	public static int getWidthDim() {		
-		return width;
-	}	
 }
 

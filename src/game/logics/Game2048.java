@@ -8,6 +8,7 @@ import view.utils.ImageViewObject;
 public class Game2048 extends Stage {	
 	
 	private GameController gameController;
+	
 	public Game2048() {
 		this.setTitle("2048");
 		this.setResizable(false);
