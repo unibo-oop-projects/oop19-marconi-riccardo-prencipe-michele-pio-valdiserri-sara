@@ -1,44 +1,60 @@
 package controller.game;
 
 import game.logics.GameManager;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.control.Button;
-import javafx.scene.input.KeyCode;
+import game.logics.GameManagerI;
+import game.logics.Pair;
+import game.logics.Tile;
 import javafx.scene.layout.Pane;
-import view.utils.FXMLPath;
-
-import java.io.IOException;
-
+import view.windows.EndGameView;
+import view.windows.GameBoard;
+import java.util.Map;
 import game.logics.Direction;
-import game.logics.Game2048;
 
 public class GameController extends Pane {
 	
-	private final static int DEFAULT_GRID_SIZE=4;
+	private static int squareSize;
+	private static int gridSize;
 	private boolean isKeyPressed=false;
 	private GameManager gameManager;	
+	private GameBoard gameBoard;
+	private EndGameView gameView;
+	private GameManagerI.GameStatus status;
+	private static int width;
 	
-	public GameController() {
-        gameManager = new GameManager(DEFAULT_GRID_SIZE);
-        getChildren().add(gameManager);
+	public GameController(int size) {  
+		gridSize=size;     
+        switch(gridSize) {
+			case 3: squareSize=105;width=8;break;			
+			case 4:	squareSize=90;width=8;break;
+			case 5: squareSize=85;width=5;break;
+			case 6: squareSize=73;width=4;break;
+			case 7:	squareSize=65;width=3;break;
+        }        
+		this.gameManager= new GameManager(gridSize);
+        this.getChildren().add(gameManager);		
+        this.gameBoard = new GameBoard(gridSize);
+        this.gameBoard.updateGrid(gameManager.getGrid());
+        this.getChildren().add(gameBoard);
         this.addKeyListener();
-        new GameLoop(); //aggiunto un gameLoop non so se va bene non ho provato a stampare gli fps,forse bisgona aggiungere in questa classe un metodo start(?) e stop(?)
     }
 	
-	public GameController(int gridSize) {
-		gameManager = new GameManager(gridSize);
-        getChildren().add(gameManager);
-        this.addKeyListener();
-	}
+	/*
+	private void endGame(GameManagerI.GameStatus status ) {
+		this.gameView= new EndGameView();
+    	if(status == GameManagerI.GameStatus.LOST) {    	
+			gameView.setGameOver(gameManager.getScore());
+			this.getChildren().add(gameView);
+    	}
+    	else {
+			gameView.setWin(gameManager.getScore());
+			this.getChildren().add(gameView);
+    	}
+	}*/
 
-    private void addKeyListener() {
+	private void addKeyListener() {
     	
 		this.setOnKeyPressed(e->{
-			if(!isKeyPressed) {
+			if(!isKeyPressed && (status != GameManagerI.GameStatus.LOST || status!= GameManagerI.GameStatus.WIN)) {
 				isKeyPressed=true;
 				switch(e.getCode()) {				
 				case ESCAPE: gameManager.quitGame();System.out.println("Hai premuto " + e.getCode());break;
@@ -54,20 +70,35 @@ public class GameController extends Pane {
 		this.setOnKeyReleased(ke->{
 			isKeyPressed=false;
 		});
-		
-		this.setOnKeyTyped(e ->{
-			if(isKeyPressed) {
-				//TODO
-			}
-		});
 	}
 
 	private void move(Direction direction) {
-        gameManager.move(direction);
-    }
-	
-	public GameManager getGameManager() {
-		return gameManager;
+        gameManager.moveTiles(direction);
+		var findPosition=gameManager.findRandomFreePosition();
+		if(findPosition!=null) {
+			gameManager.addNewTile(findPosition);	
+		}
+		gameBoard.updateGrid(gameManager.getGrid());
+		if(gameManager.getGameStatus().equals(GameManagerI.GameStatus.LOST) || gameManager.getGameStatus().equals(GameManagerI.GameStatus.WIN)) {
+			this.gameView= new EndGameView();
+			this.getChildren().clear();
+			this.getChildren().add(gameView);
+		}
+    }	
+
+	public Map<Pair<Integer, Integer>, Tile> getGameManager() {
+		return this.gameManager.getGrid();
 	}
 
+	public static int getSquareSize() {
+		return squareSize;
+	}
+
+	public static int getGridDim() {
+		return gridSize;
+	}
+
+	public static int getWidthDim() {
+		return width;
+	}
 }
