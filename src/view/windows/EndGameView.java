@@ -6,6 +6,7 @@ import javafx.scene.control.TextArea;
 import java.io.IOException;
 import controller.game.GameController;
 import game.logics.Game2048;
+import game.logics.GameMode;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
@@ -30,16 +31,18 @@ public class EndGameView extends Pane{
 	  private Button reset;
 	  private Button save;
 	  private TextArea textArea;
+	  private GameMode mode;
 	  private static final int SCREEN_WIDTH = 900;
 	  private static final int SCREEN_HEIGTH = 700;
 	  
-	  public EndGameView(){
+	  public EndGameView(GameMode gameMode){
 		  this.textFinal=new Label(); 
 		  this.txtLogin= new Label();
 		  this.gameFinish= new Rectangle();
 		  this.turnBack= new Button();
 		  this.reset= new Button();
 		  this.save= new Button();
+		  this.mode=gameMode;
 		  this.textArea = new TextArea();
 		  this.gameFinish.setWidth(SCREEN_WIDTH);
 		  this.gameFinish.setHeight(SCREEN_HEIGTH);
@@ -110,7 +113,7 @@ public class EndGameView extends Pane{
   	void pressRT(ActionEvent e) {
       	Button btn = (Button)e.getSource();
           btn.getScene().getWindow().hide();
-          new Game2048().startGame(GameController.getGridDim());
+          new Game2048().startGame(GameController.getGridDim(),this.mode);
   	}
 
   	//this method open a FXML file when you press "Turn Back" button

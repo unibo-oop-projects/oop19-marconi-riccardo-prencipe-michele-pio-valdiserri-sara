@@ -5,6 +5,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import game.logics.Game2048;
+import game.logics.GameMode;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -28,28 +29,28 @@ public class CustomSelectionController {
     void press3X3(ActionEvent event) {
     	Button btn = (Button)event.getSource();
         btn.getScene().getWindow().hide();
-        new Game2048().startGame(3);
+        new Game2048().startGame(3, GameMode.CLASSIC);
     }
 
     @FXML
     void press5X5(ActionEvent event) {
     	Button btn = (Button)event.getSource();
         btn.getScene().getWindow().hide();
-        new Game2048().startGame(5);
+        new Game2048().startGame(5, GameMode.CLASSIC);
     }
 
     @FXML
     void press6X6(ActionEvent event) {
     	Button btn = (Button)event.getSource();
         btn.getScene().getWindow().hide();
-        new Game2048().startGame(6);
+        new Game2048().startGame(6, GameMode.CLASSIC);
     }
 
     @FXML
     void press7X7(ActionEvent event) {
     	Button btn = (Button)event.getSource();
         btn.getScene().getWindow().hide();
-        new Game2048().startGame(7);
+        new Game2048().startGame(7, GameMode.CLASSIC);
     }
     
     @FXML

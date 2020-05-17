@@ -26,6 +26,6 @@ public interface GameManagerI {
 
 	Pair<Integer, Integer> findRandomFreePosition();
 
-	
+	void quitGame();
 	 
 }

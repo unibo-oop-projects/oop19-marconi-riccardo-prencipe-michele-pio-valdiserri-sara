@@ -8,6 +8,7 @@ import java.util.Set;
 
 import controller.game.GameController;
 import game.logics.Game2048;
+import game.logics.GameMode;
 import game.logics.Pair;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -44,12 +45,14 @@ public class GameBoard extends Pane {
 	private static int gridSize;
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
+	private GameMode mode;
 	private static int cellSize;
 	private int width;
 	
 	//Constructor
-	public GameBoard(int size) {
+	public GameBoard(int size, GameMode gameMode) {
 		gridSize=size;
+		this.mode=gameMode;
 		width=GameController.getWidthDim();
 		this.background=new Rectangle();
 		this.score=new Label();
@@ -99,7 +102,7 @@ public class GameBoard extends Pane {
 	void pressRT(ActionEvent e) {
     	Button btn = (Button)e.getSource();
         btn.getScene().getWindow().hide();
-        new Game2048().startGame(gridSize);
+        new Game2048().startGame(gridSize,this.mode);
 	}
 
 	//this method open a FXML file when you press "Turn Back" button
@@ -111,13 +114,7 @@ public class GameBoard extends Pane {
         if(gridSize==4) {
 			try {
 				root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
-		        this.getChildren().add(root);
-		        Scene scene = new Scene(root);
-
-		        Stage stage = new Stage();            
-		        stage.setScene(scene);
-		        stage.show();
-		        
+		        this.getChildren().add(root);		        
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();

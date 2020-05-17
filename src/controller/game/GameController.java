@@ -3,12 +3,15 @@ package controller.game;
 import game.logics.GameManager;
 import game.logics.GameManagerI;
 import game.logics.GameManagerI.GameStatus;
+import game.logics.GameMode;
 import game.logics.Pair;
 import game.logics.Tile;
 import javafx.scene.layout.Pane;
 import view.windows.EndGameView;
 import view.windows.GameBoard;
 import java.util.Map;
+
+import game.logics.AlternativeManager;
 import game.logics.Direction;
 
 public class GameController extends Pane {
@@ -16,24 +19,31 @@ public class GameController extends Pane {
 	private static int squareSize;
 	private static int gridSize;
 	private boolean isKeyPressed=false;
-	private GameManager gameManager;	
+	private GameManagerI gameManager;
 	private GameBoard gameBoard;
 	private EndGameView endGameView;
 	private GameManagerI.GameStatus status;
+	private GameMode gameMode;
 	private static int width;
 	
-	public GameController(int size) {  
-		gridSize=size;     
+	public GameController(int size, GameMode mode) {  
+		gridSize=size;		
+        this.gameMode=mode;
+        
         switch(gridSize) {
 			case 3: squareSize=105;width=8;break;			
 			case 4:	squareSize=90;width=8;break;
 			case 5: squareSize=85;width=5;break;
 			case 6: squareSize=73;width=4;break;
 			case 7:	squareSize=65;width=3;break;
-        }        
-		this.gameManager= new GameManager(gridSize);
-        this.getChildren().add(gameManager);		
-        this.gameBoard = new GameBoard(gridSize);
+        }
+        
+        switch (gameMode) {
+        	case CLASSIC : gameManager= new GameManager(gridSize);break;
+        	case ALTERNATIVE: gameManager= new AlternativeManager(gridSize);break;
+        }
+        
+        this.gameBoard = new GameBoard(gridSize,this.gameMode);
         this.gameBoard.updateGrid(gameManager.getGrid());
         this.getChildren().add(gameBoard);
         this.addKeyListener();
@@ -73,7 +83,7 @@ public class GameController extends Pane {
     }
 
 	private void endGameControl(GameStatus gameStatus) {
-		this.endGameView= new EndGameView();
+		this.endGameView= new EndGameView(this.gameMode);
 		this.getChildren().clear();
 		if(status == GameManagerI.GameStatus.LOST) {
 			this.getChildren().add(endGameView);

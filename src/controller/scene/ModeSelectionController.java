@@ -3,6 +3,7 @@ package controller.scene;
 import java.io.IOException;
 
 import game.logics.Game2048;
+import game.logics.GameMode;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -41,14 +42,16 @@ public class ModeSelectionController {
 	    
 	    @FXML
 	    void pressAlternative(ActionEvent event) throws IOException {
-	    	//TODO
+	    	Button btn = (Button)event.getSource();
+	        btn.getScene().getWindow().hide();
+	        new Game2048().startGame(4, GameMode.ALTERNATIVE);
 	    }
 
 	    @FXML
 	    void pressClassic(ActionEvent event) throws IOException {
 	    	Button btn = (Button)event.getSource();
 	        btn.getScene().getWindow().hide();
-	        new Game2048().startGame(4);
+	        new Game2048().startGame(4, GameMode.CLASSIC);
 	    }
 
 	    @FXML

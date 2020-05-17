@@ -1,13 +1,9 @@
 package game.logics;
 
-public class GameMode {
+public enum GameMode {
+
+	CLASSIC,
 	
-	public enum Mode {
-		
-		CLASSIC,
-		
-		ALTERNATIVE;
-		
-	}
+	ALTERNATIVE;
 	
 }
