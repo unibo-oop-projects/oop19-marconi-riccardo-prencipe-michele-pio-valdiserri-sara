@@ -18,6 +18,8 @@ public class GameController extends Pane {
 	
 	private static int squareSize;
 	private static int gridSize;
+	private int turn;
+	private int tileTurn;
 	private boolean isKeyPressed=false;
 	private GameManagerI gameManager;
 	private GameBoard gameBoard;
@@ -37,14 +39,20 @@ public class GameController extends Pane {
 			case 6: squareSize=73;width=4;break;
 			case 7:	squareSize=65;width=3;break;
         }
+
+        this.gameBoard = new GameBoard(gridSize,this.gameMode);
         
         switch (gameMode) {
-        	case CLASSIC : gameManager= new GameManager(gridSize);break;
-        	case ALTERNATIVE: gameManager= new AlternativeManager(gridSize);break;
+        	case CLASSIC : gameManager= new GameManager(gridSize);
+        	this.gameBoard.updateGridClassic(gameManager.getGrid());
+        	break;
+        	case ALTERNATIVE: gameManager= new AlternativeManager(gridSize);
+        	this.gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getBlackGrid(), ((AlternativeManager) gameManager).getGreenGrid());
+        	break;
         }
+               
+        this.gameBoard.updateGridClassic(gameManager.getGrid());
         
-        this.gameBoard = new GameBoard(gridSize,this.gameMode);
-        this.gameBoard.updateGrid(gameManager.getGrid());
         this.getChildren().add(gameBoard);
         this.addKeyListener();
     }
@@ -70,13 +78,35 @@ public class GameController extends Pane {
 	}
 
 	private void move(Direction direction) {
+		this.turn=this.turn+1;
         gameManager.moveTiles(direction);
 		var findPosition=gameManager.findRandomFreePosition();
-		if(findPosition!=null) {
-			gameManager.addNewTile(findPosition);	
+		switch(gameMode) {
+			case CLASSIC: 
+				if(findPosition!=null) {
+					gameManager.addNewTile(findPosition);
+				}
+				gameBoard.updateGridClassic(gameManager.getGrid());
+				break;
+			case ALTERNATIVE: 
+				if((findPosition!=null) && (this.turn % 5 != 0)) { 
+					gameManager.addNewTile(findPosition);
+				}
+				else {
+					if(tileTurn%2==0) {
+						this.tileTurn=this.tileTurn+1;
+						((AlternativeManager) gameManager).addBlackTile(findPosition);						
+					}
+					else {
+						this.tileTurn=this.tileTurn+1;
+						((AlternativeManager) gameManager).addGreenTile(findPosition);						
+					}
+				}
+				gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getBlackGrid(), ((AlternativeManager) gameManager).getGreenGrid());
+				break;
 		}
-		status=gameManager.getGameStatus();
-		gameBoard.updateGrid(gameManager.getGrid());
+		status=gameManager.getGameStatus();		
+		
 		if(status.equals(GameManagerI.GameStatus.LOST) || status.equals(GameManagerI.GameStatus.WIN)) {
 			endGameControl(status);
 		}

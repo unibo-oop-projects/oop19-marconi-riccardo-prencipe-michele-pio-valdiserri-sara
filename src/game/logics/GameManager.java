@@ -19,20 +19,20 @@ import view.windows.Animations;
 public class GameManager extends Group implements GameManagerI{
 	
 	private int score;
-	private Map<Pair<Integer,Integer>,Tile> grid;
+	protected Map<Pair<Integer,Integer>,Tile> grid;
 	private int gridSize;
 	private Pair<Integer,Integer> position0;
 	private Pair<Integer,Integer> position1;
 	private Tile tile0;
 	private Tile tile1;
 	
-	private List<Integer> traversalX;
-	private List<Integer> traversalY;
+	protected List<Integer> traversalX;
+	protected List<Integer> traversalY;
 	
 	private Animations animation;
 	private Set<Tile> mergedToBeRemoved=new HashSet<>();
 	private int myScore;
-	private Set<Pair<Integer, Integer>> positions=new HashSet<>();
+	protected Set<Pair<Integer, Integer>> positions=new HashSet<>();
 	private boolean isMerged=false;
 	private int maxValue;
 	private GameManagerI.GameStatus status;

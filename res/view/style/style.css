@@ -199,6 +199,22 @@
     -fx-font-size: 20px;
 }
 
+.game-blacktile{	
+    -fx-font-size: 55px;
+    -fx-text-fill: #999999;
+    -fx-background-color: #000000; 
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+}
+
+.game-greentile{	
+    -fx-font-size: 55px;
+    -fx-text-fill: #999999;
+    -fx-background-color: green; 
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+}
+
 .game-tile-2-3   {
     -fx-font-size: 55px;
     -fx-text-fill: #776e65;

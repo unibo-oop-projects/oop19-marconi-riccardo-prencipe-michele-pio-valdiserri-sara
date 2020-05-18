@@ -7,8 +7,10 @@ import java.util.Objects;
 import java.util.Set;
 
 import controller.game.GameController;
+import game.logics.BlackTile;
 import game.logics.Game2048;
 import game.logics.GameMode;
+import game.logics.GreenTile;
 import game.logics.Pair;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -280,7 +282,7 @@ public class GameBoard extends Pane {
     }
 
 	//this method updates the grid
-	public void updateGrid(Map<Pair<Integer,Integer>,Tile> grid) {
+	public void updateGridClassic(Map<Pair<Integer,Integer>,Tile> grid) {
 		this.gridGroup.getChildren().clear();
 		createGrid();
 		grid.values().stream().filter(Objects::nonNull).forEach(t->this.addTile(t));
@@ -290,5 +292,30 @@ public class GameBoard extends Pane {
 	public void removeTiles(Set<Tile> mergedToBeRemoved) {
 		this.gridGroup.getChildren().removeAll(mergedToBeRemoved);
 	}
+	
+	public void updateGridAlternative(Map<Pair<Integer,Integer>,Tile> tiles, Map<Pair<Integer,Integer>,BlackTile> greenTiles, Map<Pair<Integer,Integer>,GreenTile> blackTiles) {
+		this.gridGroup.getChildren().clear();
+		createGrid();
+		greenTiles.values().stream().filter(Objects::nonNull).forEach(t->this.addGreenTile(t));
+		blackTiles.values().stream().filter(Objects::nonNull).forEach(t->this.addBlackTile(t));
+		tiles.values().stream().filter(Objects::nonNull).forEach(t->this.addTile(t));
+	}
+
+	private void addBlackTile(GreenTile tile) {
+        double layoutX = tile.getPosition().getX()* cellSize + width;
+        double layoutY = tile.getPosition().getY()* cellSize + width;        
+        tile.setLayoutX(layoutX);
+        tile.setLayoutY(layoutY);        
+        gridGroup.getChildren().add(tile);
+	}
+
+	private void addGreenTile(BlackTile tile) {
+        double layoutX = tile.getPosition().getX()* cellSize + width;
+        double layoutY = tile.getPosition().getY()* cellSize + width;        
+        tile.setLayoutX(layoutX);
+        tile.setLayoutY(layoutY);        
+        gridGroup.getChildren().add(tile);
+	}
+	
 }
 
