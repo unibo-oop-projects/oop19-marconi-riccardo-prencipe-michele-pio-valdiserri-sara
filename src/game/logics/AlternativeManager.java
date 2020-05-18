@@ -61,8 +61,9 @@ public class AlternativeManager extends GameManager implements GameManagerI {
 	public void addGreenTile(Pair<Integer, Integer> randomPosition) {
 		   this.greenTile = new GreenTile();
 		   var parallelTransition=new ParallelTransition();
-		   greenTile.setPosition(new Pair<>(1,2));
-		   greenTilesPos.put(new Pair<>(1,2),greenTile);
+		   greenTile.setPosition(randomPosition);
+		   positions.remove(randomPosition);
+		   greenTilesPos.put(randomPosition,greenTile);
 		   //parallelTransition.getChildren().add(animation.spawnTileAnimation(greenTile));
 		   parallelTransition.play();
 	}
@@ -70,8 +71,9 @@ public class AlternativeManager extends GameManager implements GameManagerI {
 	public void addBlackTile(Pair<Integer, Integer> randomPosition) {
 		   this.blackTile=new BlackTile();
 		   var parallelTransition=new ParallelTransition();
-		   blackTile.setPosition(new Pair<>(1,1));
-		   blackTilesPos.put(new Pair<>(1,1),blackTile);
+		   blackTile.setPosition(randomPosition);
+		   positions.remove(randomPosition);
+		   blackTilesPos.put(randomPosition,blackTile);
 		   //parallelTransition.getChildren().add(animation.spawnTileAnimation(blackTile));
 		   parallelTransition.play();
 	}

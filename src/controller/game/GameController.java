@@ -88,11 +88,11 @@ public class GameController extends Pane {
 				}
 				gameBoard.updateGridClassic(gameManager.getGrid());
 				break;
-			case ALTERNATIVE: 
+			case ALTERNATIVE:
 				if((findPosition!=null) && (this.turn % 5 != 0)) { 
 					gameManager.addNewTile(findPosition);
 				}
-				else {
+				else if (findPosition!=null) {
 					if(tileTurn%2==0) {
 						this.tileTurn=this.tileTurn+1;
 						((AlternativeManager) gameManager).addBlackTile(findPosition);						
@@ -106,7 +106,6 @@ public class GameController extends Pane {
 				break;
 		}
 		status=gameManager.getGameStatus();		
-		
 		if(status.equals(GameManagerI.GameStatus.LOST) || status.equals(GameManagerI.GameStatus.WIN)) {
 			endGameControl(status);
 		}
