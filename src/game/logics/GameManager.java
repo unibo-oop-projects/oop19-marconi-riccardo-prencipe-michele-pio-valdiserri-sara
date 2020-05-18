@@ -99,38 +99,38 @@ public class GameManager extends Group implements GameManagerI{
 		myScore=0;
 		sortGrid(direction);
 		mergedToBeRemoved.clear();
-		//var parallelTransition=new ParallelTransition();
+		var parallelTransition=new ParallelTransition();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
 				var thisPos=new Pair<>(x,y);
 				var opTile=optionalTile(thisPos);
 				var farthest=findFarthestLocation(thisPos, direction);
 				var nextPosition = farthest.offset(direction);//controllo che nella prossima posizione libera non ci siano altre caselle nel caso le si uniscono
-				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition) /*&& !(optionalTile(nextPosition).get().isMerged())*/) {					
+				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition) && !(optionalTile(nextPosition).get().isMerged())) {					
 					Tile tile=merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
 		            grid.replace(thisPos, null);   
-					//parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
+					parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
 		            myScore+=tile.getValue();
 		            maxValue=tile.getValue();
 		            mergedToBeRemoved.add(opTile.get());		            
 				}
 				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
 					var tile=opTile.get();
-					//parallelTransition.getChildren().add(animation.slidingAnimation(tile,farthest));
+					parallelTransition.getChildren().add(animation.slidingAnimation(tile,farthest));
 					grid.put(farthest,tile);
 					grid.replace(thisPos,null);					
 					tile.setPosition(farthest);					
 				}
 			});
 		});
-		/*if(parallelTransition.getChildren().size()>0) {
+		if(parallelTransition.getChildren().size()>0) {
 			parallelTransition.setOnFinished(e->{
 				grid.values().stream().filter(Objects::nonNull).forEach(t->t.setMerged(false));	
 				
 			});
 			parallelTransition.play();
 			 
-		}*/
+		}
 	}	
 	
 	/*
