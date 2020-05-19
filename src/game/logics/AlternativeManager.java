@@ -85,4 +85,33 @@ public class AlternativeManager extends GameManager implements GameManagerI {
 	public Map<Pair<Integer,Integer>,BlackTile> getBlackGrid(){
 		return this.blackTilesPos;		
 	}
+	
+	public void controlGreenPos() {
+		traversalX.forEach(x->{
+			traversalY.forEach(y->{
+				var pos= new Pair<Integer,Integer>(x,y);
+				if((grid.get(pos)!=null) && (greenTilesPos.get(pos)!=null)) {
+					var tile = new Tile(grid.get(pos).getValue()*2);
+					tile.setPosition(pos);
+					grid.replace(pos, tile);
+					greenTilesPos.remove(pos);
+					positions.add(pos);
+				}				
+			});
+		});
+	}
+	
+	public void controlBlackPos() {
+		traversalX.forEach(x->{
+			traversalY.forEach(y->{
+				var pos= new Pair<Integer,Integer>(x,y);
+				if((grid.get(pos)!=null) && (blackTilesPos.get(pos)!=null)) {
+					grid.replace(pos, null);
+					blackTilesPos.remove(pos);
+					positions.add(pos);
+				}			
+			});
+		});		
+	}
+	
 }

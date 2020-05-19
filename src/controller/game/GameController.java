@@ -102,6 +102,8 @@ public class GameController extends Pane {
 						((AlternativeManager) gameManager).addGreenTile(findPosition);						
 					}
 				}
+				((AlternativeManager) gameManager).controlBlackPos();
+				((AlternativeManager) gameManager).controlGreenPos();
 				gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getBlackGrid(), ((AlternativeManager) gameManager).getGreenGrid());
 				break;
 		}
