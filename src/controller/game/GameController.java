@@ -107,6 +107,7 @@ public class GameController extends Pane {
 				gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getBlackGrid(), ((AlternativeManager) gameManager).getGreenGrid());
 				break;
 		}
+		gameBoard.updateScore(gameManager.getScore());
 		status=gameManager.getGameStatus();		
 		if(status.equals(GameManagerI.GameStatus.LOST) || status.equals(GameManagerI.GameStatus.WIN)) {
 			endGameControl(status);

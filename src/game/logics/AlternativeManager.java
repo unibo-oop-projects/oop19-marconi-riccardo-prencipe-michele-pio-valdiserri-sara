@@ -1,11 +1,7 @@
 package game.logics;
 
-import java.util.Collection;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Random;
-import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -43,20 +39,6 @@ public class AlternativeManager extends GameManager implements GameManagerI {
 			});
 		});
 	}
-	
-	@Override
-	public Pair<Integer,Integer> findRandomFreePosition() {
-        //mi cerco nella griglia tutte le posizioni in cui non c'è una tile
-    	var freePositions = positions.stream().filter(l -> grid.get(l) == null).collect(Collectors.toList());
-    	//freePositions.removeAll(greenTilesPos.entrySet().stream().filter(e -> e.getKey() != null).map(e->e.getKey()).collect(Collectors.toSet()));
-    	//freePositions.removeAll(blackTilesPos.entrySet().stream().filter(e -> e.getKey() != null).map(e->e.getKey()).collect(Collectors.toSet()));
-        //caso in cui la griglia è piena di celle nella move tiles fare il check dead
-        if (freePositions.isEmpty()) {
-            return null;
-        }        
-        //ritorna una qualsiasi delle posizioni libere
-        return freePositions.get(new Random().nextInt(freePositions.size()));
-    }
 	
 	public void addGreenTile(Pair<Integer, Integer> randomPosition) {
 		   this.greenTile = new GreenTile();

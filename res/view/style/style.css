@@ -201,7 +201,7 @@
 
 .game-blacktile{	
     -fx-font-size: 55px;
-    -fx-text-fill: #999999;
+    -fx-text-fill: red;
     -fx-background-color: #000000; 
     -fx-background-radius: 3;
     -fx-border-radius: 3;
@@ -209,8 +209,8 @@
 
 .game-greentile{	
     -fx-font-size: 55px;
-    -fx-text-fill: #999999;
-    -fx-background-color: green; 
+    -fx-text-fill: white;
+    -fx-background-color: #a1ff00; 
     -fx-background-radius: 3;
     -fx-border-radius: 3;
 }
