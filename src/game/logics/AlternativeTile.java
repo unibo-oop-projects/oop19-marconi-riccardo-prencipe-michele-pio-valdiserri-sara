@@ -10,7 +10,6 @@ public class AlternativeTile extends Label implements AlternativeTileI{
 	final static private int squareSize=90;
 	
 	public AlternativeTile(int valueI, Pair<Integer,Integer> positionI){
-		super();
 		this.value = valueI;
 		this.position= positionI;
         setMinSize(squareSize, squareSize);

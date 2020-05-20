@@ -64,7 +64,7 @@ public class AlternativeManager extends GameManager implements GameManagerI {
 						grid.replace(pos, null);				
 						break;
 					default: 
-						var tile = new Tile(value);
+						var tile = new Tile(this.value);
 						tile.setPosition(pos);
 						grid.replace(pos, tile);
 						break;
