@@ -1,6 +1,7 @@
 package game.logics;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -11,11 +12,12 @@ import view.windows.Animations;
 public class AlternativeManager extends GameManager implements GameManagerI {
 
 	private Animations animation;
-	private Map<Pair<Integer,Integer>,BlackTile> blackTilesPos;
-	private Map<Pair<Integer,Integer>,GreenTile> greenTilesPos;	
-	private GreenTile greenTile;
-	private BlackTile blackTile;
+	private Map<Pair<Integer,Integer>,AlternativeTile> alternativeTilesPos;
+	private AlternativeTile alternativeTile;	
+	private List<Integer> traversalX;
+	private List<Integer> traversalY;
 	private int size;
+	private int value;
 	
 	public AlternativeManager(int gridSize) {
 		super(gridSize);
@@ -24,76 +26,54 @@ public class AlternativeManager extends GameManager implements GameManagerI {
 	}
 	
 	public void initTilesGrid() {	
-		this.blackTilesPos=new HashMap<>();
-		this.greenTilesPos=new HashMap<>();
+		this.alternativeTilesPos=new HashMap<>();
 		this.traversalX=IntStream.range(0, size).boxed().collect(Collectors.toList());
 		this.traversalY=IntStream.range(0, size).boxed().collect(Collectors.toList());
-		blackTilesPos.clear();
-		greenTilesPos.clear();
+		alternativeTilesPos.clear();
 		positions.clear();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
 				positions.add(new Pair<>(x,y));
-				greenTilesPos.put(new Pair<>(x,y),null);
-				blackTilesPos.put(new Pair<>(x,y),null);
+				alternativeTilesPos.put(new Pair<>(x,y),null);
 			});
 		});
 	}
 	
-	public void addGreenTile(Pair<Integer, Integer> randomPosition) {
-		   this.greenTile = new GreenTile();
+	public void addAlternativeTile(int value, Pair<Integer, Integer> randomPosition) {
+		   this.alternativeTile = new AlternativeTile(value,randomPosition);		   
 		   var parallelTransition=new ParallelTransition();
-		   greenTile.setPosition(randomPosition);
+		   alternativeTile.setPosition(randomPosition);
 		   positions.remove(randomPosition);
-		   greenTilesPos.put(randomPosition,greenTile);
-		   //parallelTransition.getChildren().add(animation.spawnTileAnimation(greenTile));
-		   parallelTransition.play();
-	}
-
-	public void addBlackTile(Pair<Integer, Integer> randomPosition) {
-		   this.blackTile=new BlackTile();
-		   var parallelTransition=new ParallelTransition();
-		   blackTile.setPosition(randomPosition);
-		   positions.remove(randomPosition);
-		   blackTilesPos.put(randomPosition,blackTile);
-		   //parallelTransition.getChildren().add(animation.spawnTileAnimation(blackTile));
+		   alternativeTilesPos.put(randomPosition,alternativeTile);
+		   //parallelTransition.getChildren().add(animation.spawnTileAnimation(alternativeTile));
 		   parallelTransition.play();
 	}
 	
-	public Map<Pair<Integer,Integer>,GreenTile> getGreenGrid(){
-		return this.greenTilesPos;		
+	public Map<Pair<Integer,Integer>,AlternativeTile> getAlternativePos(){
+		return this.alternativeTilesPos;		
 	}
 	
-	public Map<Pair<Integer,Integer>,BlackTile> getBlackGrid(){
-		return this.blackTilesPos;		
-	}
-	
-	public void controlGreenPos() {
+	public void controlAlternativePos() {
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
 				var pos= new Pair<Integer,Integer>(x,y);
-				if((grid.get(pos)!=null) && (greenTilesPos.get(pos)!=null)) {
-					var tile = new Tile(grid.get(pos).getValue()*2);
-					tile.setPosition(pos);
-					grid.replace(pos, tile);
-					greenTilesPos.remove(pos);
+				if((grid.get(pos)!=null) && (alternativeTilesPos.get(pos)!=null)) {
+					this.value=grid.get(pos).getValue()*alternativeTilesPos.get(pos).getValue();
+					switch (this.value) {
+					case 0: 
+						grid.replace(pos, null);				
+						break;
+					default: 
+						var tile = new Tile(value);
+						tile.setPosition(pos);
+						grid.replace(pos, tile);
+						break;
+					}
+					alternativeTilesPos.remove(pos);
 					positions.add(pos);
 				}				
 			});
 		});
-	}
-	
-	public void controlBlackPos() {
-		traversalX.forEach(x->{
-			traversalY.forEach(y->{
-				var pos= new Pair<Integer,Integer>(x,y);
-				if((grid.get(pos)!=null) && (blackTilesPos.get(pos)!=null)) {
-					grid.replace(pos, null);
-					blackTilesPos.remove(pos);
-					positions.add(pos);
-				}			
-			});
-		});		
 	}
 	
 }

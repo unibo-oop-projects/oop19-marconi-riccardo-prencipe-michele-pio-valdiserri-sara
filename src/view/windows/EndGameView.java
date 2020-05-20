@@ -46,8 +46,7 @@ public class EndGameView extends Pane{
 		  this.textArea = new TextArea();
 		  this.gameFinish.setWidth(SCREEN_WIDTH);
 		  this.gameFinish.setHeight(SCREEN_HEIGTH);
-	  }
-	
+	  }	
 	
    public void setWin(int score) { 
 	        this.gameFinish.setFill(Color.ORANGE);
@@ -57,9 +56,9 @@ public class EndGameView extends Pane{
 			 this.textFinal.setLayoutY(180);
 			 this.textFinal.getStyleClass().add("game-title");
 	        endGame();
-	    }   
+	    }
 
-	public void setGameOver(int score) {
+	public void setLost(int score) {
 		this.gameFinish.setFill(Color.BLACK);
 		this.textFinal.setAlignment(Pos.CENTER);
    		this.textFinal.setText("GAME \n OVER");

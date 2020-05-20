@@ -27,5 +27,9 @@ public interface GameManagerI {
 	Pair<Integer, Integer> findRandomFreePosition();
 
 	void quitGame();
+
+	boolean winControl();
+
+	boolean lostControl();
 	 
 }

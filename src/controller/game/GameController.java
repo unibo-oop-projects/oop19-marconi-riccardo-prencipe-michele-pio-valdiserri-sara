@@ -47,7 +47,7 @@ public class GameController extends Pane {
         	this.gameBoard.updateGridClassic(gameManager.getGrid());
         	break;
         	case ALTERNATIVE: gameManager= new AlternativeManager(gridSize);
-        	this.gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getBlackGrid(), ((AlternativeManager) gameManager).getGreenGrid());
+        	this.gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getAlternativePos());
         	break;
         }
                
@@ -81,6 +81,15 @@ public class GameController extends Pane {
 		this.turn=this.turn+1;
         gameManager.moveTiles(direction);
 		var findPosition=gameManager.findRandomFreePosition();
+		doBasedOnGamemode(findPosition);		
+		gameBoard.updateScore(gameManager.getScore());
+		if(gameManager.winControl() || gameManager.lostControl()) {
+			status=gameManager.getGameStatus();
+				endGameControl(status);
+		}		
+    }
+	
+	private void doBasedOnGamemode(Pair<Integer, Integer> findPosition) {
 		switch(gameMode) {
 			case CLASSIC: 
 				if(findPosition!=null) {
@@ -95,32 +104,28 @@ public class GameController extends Pane {
 				else if (findPosition!=null) {
 					if(tileTurn%2==0) {
 						this.tileTurn=this.tileTurn+1;
-						((AlternativeManager) gameManager).addBlackTile(findPosition);						
+						((AlternativeManager) gameManager).addAlternativeTile(0, findPosition);						
 					}
 					else {
 						this.tileTurn=this.tileTurn+1;
-						((AlternativeManager) gameManager).addGreenTile(findPosition);						
+						((AlternativeManager) gameManager).addAlternativeTile(2, findPosition);						
 					}
 				}
-				((AlternativeManager) gameManager).controlBlackPos();
-				((AlternativeManager) gameManager).controlGreenPos();
-				gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getBlackGrid(), ((AlternativeManager) gameManager).getGreenGrid());
+				((AlternativeManager) gameManager).controlAlternativePos();
+				gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getAlternativePos());
 				break;
 		}
-		gameBoard.updateScore(gameManager.getScore());
-		status=gameManager.getGameStatus();		
-		if(status.equals(GameManagerI.GameStatus.LOST) || status.equals(GameManagerI.GameStatus.WIN)) {
-			endGameControl(status);
-		}
-    }
-
+	}
+	
 	private void endGameControl(GameStatus gameStatus) {
 		this.endGameView= new EndGameView(this.gameMode);
 		this.getChildren().clear();
 		if(status == GameManagerI.GameStatus.LOST) {
+			endGameView.setWin(gameManager.getScore());
 			this.getChildren().add(endGameView);
 		}
 		else {
+			endGameView.setLost(gameManager.getScore());
 			this.getChildren().add(endGameView);
 		}
 	}

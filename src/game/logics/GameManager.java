@@ -24,10 +24,9 @@ public class GameManager extends Group implements GameManagerI{
 	private Pair<Integer,Integer> position0;
 	private Pair<Integer,Integer> position1;
 	private Tile tile0;
-	private Tile tile1;
-	
-	protected List<Integer> traversalX;
-	protected List<Integer> traversalY;
+	private Tile tile1;	
+	private List<Integer> traversalX;
+	private List<Integer> traversalY;
 	
 	private Animations animation;
 	private Set<Tile> mergedToBeRemoved=new HashSet<>();
@@ -111,7 +110,7 @@ public class GameManager extends Group implements GameManagerI{
 		            grid.replace(thisPos, null);   
 					parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
 		            myScore+=tile.getValue();
-		            maxValue=tile.getValue();
+		            this.maxValue=tile.getValue();
 		            mergedToBeRemoved.add(opTile.get());		            
 				}
 				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
@@ -133,12 +132,12 @@ public class GameManager extends Group implements GameManagerI{
 		}
 	}	
 	
-	/*
-	private boolean isGameOver(){
-		//return findRandomFreePosition()==null ? true : false;
+	@Override
+	public boolean lostControl(){
 		if(findRandomFreePosition()==null) {
 			if(isDirectionMergePossible(Direction.LEFT)==false && isDirectionMergePossible(Direction.RIGHT)==false && isDirectionMergePossible(Direction.UP)==false && isDirectionMergePossible(Direction.DOWN)==false) {
-		    return true;
+				this.status=GameManagerI.GameStatus.LOST;
+				return true;
 			}
 		}
 		return false;
@@ -162,9 +161,11 @@ public class GameManager extends Group implements GameManagerI{
 		return false;
 	}
 	
-	private boolean isWin(int value){
-		return value==2048 ?  true : false ;
-	}*/
+	@Override
+	public boolean winControl() {
+		this.status=GameManagerI.GameStatus.WIN;
+		return this.maxValue == 2048 ?  true : false ;
+	}
 	
 	private Tile merge(int value1, int value2, Pair<Integer, Integer> nextPosition) {
 		var parallelTransition=new ParallelTransition();
