@@ -25,7 +25,7 @@ public class AlternativeManager extends GameManager implements GameManagerI {
 		initTilesGrid();
 	}
 	
-	public void initTilesGrid() {	
+	private void initTilesGrid() {	
 		this.alternativeTilesPos=new HashMap<>();
 		this.traversalX=IntStream.range(0, size).boxed().collect(Collectors.toList());
 		this.traversalY=IntStream.range(0, size).boxed().collect(Collectors.toList());
