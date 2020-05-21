@@ -18,6 +18,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -49,11 +50,13 @@ public class GameBoard extends Pane {
 	private GameMode mode;
 	private static int cellSize;
 	private int width;
+	private GameController gameController;
 	
 	//Constructor
-	public GameBoard(int size, GameMode gameMode) {
+	public GameBoard(int size, GameMode gameMode, GameController gameController) {
 		gridSize=size;
 		this.mode=gameMode;
+		this.gameController=gameController;
 		width=GameController.getWidthDim();
 		this.background=new Rectangle();
 		this.score=new Label();
@@ -111,7 +114,7 @@ public class GameBoard extends Pane {
 		System.out.println("Clicco turnback");
     	this.getChildren().clear();    	
         Parent root;
-        
+        this.gameController.setGameStatus();
         if(gridSize==4) {
 			try {
 				root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));

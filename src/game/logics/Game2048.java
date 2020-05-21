@@ -8,6 +8,7 @@ import view.utils.ImageViewObject;
 public class Game2048 extends Stage {	
 	
 	private GameController gameController;
+	private Scene scene;
 	
 	public Game2048() {
 		this.setTitle("2048");
@@ -20,10 +21,9 @@ public class Game2048 extends Stage {
 	
 	public void startGame(int size, GameMode mode) {
 		this.gameController=new GameController(size, mode);
-		Scene scene=new Scene(gameController);		
-		scene.getStylesheets().add("view/style/style.css");
+		this.scene=new Scene(gameController);		
+		this.scene.getStylesheets().add("view/style/style.css");
 		this.setScene(scene);
 		this.show();
-	}
-	
+	}	
 }

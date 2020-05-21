@@ -40,7 +40,7 @@ public class GameController extends Pane {
 			case 7:	squareSize=65;width=3;break;
         }
 
-        this.gameBoard = new GameBoard(gridSize,this.gameMode);
+        this.gameBoard = new GameBoard(gridSize,this.gameMode, this);
         
         switch (gameMode) {
         	case CLASSIC : gameManager= new GameManager(gridSize);
@@ -58,9 +58,8 @@ public class GameController extends Pane {
     }
 
 	private void addKeyListener() {
-    	
 		this.setOnKeyPressed(e->{
-			if(!isKeyPressed && (status != GameManagerI.GameStatus.LOST || status!= GameManagerI.GameStatus.WIN || status!= GameManagerI.GameStatus.EXIT)) {
+			if(!isKeyPressed && (status!=GameManagerI.GameStatus.EXIT) &&(status!=GameManagerI.GameStatus.LOST) && (status!=GameManagerI.GameStatus.WIN)) {
 				isKeyPressed=true;
 				switch(e.getCode()) {				
 				case ESCAPE: gameManager.quitGame();System.out.println("Hai premuto " + e.getCode());break;
@@ -85,7 +84,7 @@ public class GameController extends Pane {
 		gameBoard.updateScore(gameManager.getScore());
 		if(gameManager.winControl() || gameManager.lostControl()) {
 			status=gameManager.getGameStatus();
-				endGameControl(status);
+			endGameControl(status);
 		}		
     }
 	
@@ -145,4 +144,9 @@ public class GameController extends Pane {
 	public static int getWidthDim() {
 		return width;
 	}
+
+	public void setGameStatus() {
+		this.status=GameManagerI.GameStatus.EXIT;
+	}
+	
 }
