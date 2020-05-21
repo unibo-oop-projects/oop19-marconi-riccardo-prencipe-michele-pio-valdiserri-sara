@@ -114,7 +114,7 @@ public class GameBoard extends Pane {
 		System.out.println("Clicco turnback");
     	this.getChildren().clear();    	
         Parent root;
-        this.gameController.setGameStatus();
+        this.gameController.setGameStatusExit();
         if(gridSize==4) {
 			try {
 				root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
