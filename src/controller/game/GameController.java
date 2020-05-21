@@ -145,7 +145,7 @@ public class GameController extends Pane {
 		return width;
 	}
 
-	public void setGameStatus() {
+	public void setGameStatusExit() {
 		this.status=GameManagerI.GameStatus.EXIT;
 	}
 	
