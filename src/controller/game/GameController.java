@@ -47,7 +47,7 @@ public class GameController extends Pane {
         	this.gameBoard.updateGridClassic(gameManager.getGrid());
         	break;
         	case ALTERNATIVE: gameManager= new AlternativeManager(gridSize);
-        	this.gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getAlternativePos());
+        	this.gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getAlternativeGrid());
         	break;
         }
                
@@ -89,30 +89,30 @@ public class GameController extends Pane {
 		}		
     }
 	
-	private void doBasedOnGamemode(Pair<Integer, Integer> findPosition) {
+	private void doBasedOnGamemode(Pair<Integer, Integer> position) {
 		switch(gameMode) {
 			case CLASSIC: 
-				if(findPosition!=null) {
-					gameManager.addNewTile(findPosition);
+				if(position!=null) {
+					gameManager.addNewTile(position);
 				}
 				gameBoard.updateGridClassic(gameManager.getGrid());
 				break;
 			case ALTERNATIVE:
-				if((findPosition!=null) && (this.turn % 5 != 0)) { 
-					gameManager.addNewTile(findPosition);
+				if((position!=null) && (this.turn % 5 != 0)) { 
+					gameManager.addNewTile(position);
 				}
-				else if (findPosition!=null) {
+				else if (position!=null) {
 					if(tileTurn%2==0) {
 						this.tileTurn=this.tileTurn+1;
-						((AlternativeManager) gameManager).addAlternativeTile(0, findPosition);						
+						((AlternativeManager) gameManager).addAlternativeTile(0, position);						
 					}
 					else {
 						this.tileTurn=this.tileTurn+1;
-						((AlternativeManager) gameManager).addAlternativeTile(2, findPosition);						
+						((AlternativeManager) gameManager).addAlternativeTile(2, position);						
 					}
 				}
 				((AlternativeManager) gameManager).controlAlternativePos();
-				gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getAlternativePos());
+				gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getAlternativeGrid());
 				break;
 		}
 	}

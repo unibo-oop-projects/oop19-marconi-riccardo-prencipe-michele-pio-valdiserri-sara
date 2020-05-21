@@ -5,14 +5,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-
 import javafx.animation.ParallelTransition;
-import view.windows.Animations;
 
-public class AlternativeManager extends GameManager implements GameManagerI {
+public class AlternativeManager extends GameManager{
 
-	private Animations animation;
-	private Map<Pair<Integer,Integer>,AlternativeTile> alternativeTilesPos;
+	private Map<Pair<Integer,Integer>,AlternativeTile> alternativeTilesGrid;
 	private AlternativeTile alternativeTile;	
 	private List<Integer> traversalX;
 	private List<Integer> traversalY;
@@ -26,15 +23,15 @@ public class AlternativeManager extends GameManager implements GameManagerI {
 	}
 	
 	private void initTilesGrid() {	
-		this.alternativeTilesPos=new HashMap<>();
+		this.alternativeTilesGrid=new HashMap<>();
 		this.traversalX=IntStream.range(0, size).boxed().collect(Collectors.toList());
 		this.traversalY=IntStream.range(0, size).boxed().collect(Collectors.toList());
-		alternativeTilesPos.clear();
+		alternativeTilesGrid.clear();
 		positions.clear();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
 				positions.add(new Pair<>(x,y));
-				alternativeTilesPos.put(new Pair<>(x,y),null);
+				alternativeTilesGrid.put(new Pair<>(x,y),null);
 			});
 		});
 	}
@@ -44,21 +41,17 @@ public class AlternativeManager extends GameManager implements GameManagerI {
 		   var parallelTransition=new ParallelTransition();
 		   alternativeTile.setPosition(randomPosition);
 		   positions.remove(randomPosition);
-		   alternativeTilesPos.put(randomPosition,alternativeTile);
+		   alternativeTilesGrid.put(randomPosition,alternativeTile);
 		   //parallelTransition.getChildren().add(animation.spawnTileAnimation(alternativeTile));
 		   parallelTransition.play();
-	}
-	
-	public Map<Pair<Integer,Integer>,AlternativeTile> getAlternativePos(){
-		return this.alternativeTilesPos;		
 	}
 	
 	public void controlAlternativePos() {
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
 				var pos= new Pair<Integer,Integer>(x,y);
-				if((grid.get(pos)!=null) && (alternativeTilesPos.get(pos)!=null)) {
-					this.value=grid.get(pos).getValue()*alternativeTilesPos.get(pos).getValue();
+				if((grid.get(pos)!=null) && (alternativeTilesGrid.get(pos)!=null)) {
+					this.value=grid.get(pos).getValue()*alternativeTilesGrid.get(pos).getValue();
 					switch (this.value) {
 					case 0: 
 						grid.replace(pos, null);				
@@ -69,11 +62,15 @@ public class AlternativeManager extends GameManager implements GameManagerI {
 						grid.replace(pos, tile);
 						break;
 					}
-					alternativeTilesPos.remove(pos);
+					alternativeTilesGrid.remove(pos);
 					positions.add(pos);
 				}				
 			});
 		});
+	}
+	
+	public Map<Pair<Integer,Integer>,AlternativeTile> getAlternativeGrid(){
+		return this.alternativeTilesGrid;		
 	}
 	
 }
