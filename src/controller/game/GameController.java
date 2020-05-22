@@ -6,6 +6,7 @@ import game.logics.GameManagerI.GameStatus;
 import game.logics.GameMode;
 import game.logics.Pair;
 import game.logics.Tile;
+import game.score.Highscore;
 import javafx.scene.layout.Pane;
 import view.windows.EndGameView;
 import view.windows.GameBoard;
@@ -26,6 +27,7 @@ public class GameController extends Pane {
 	private EndGameView endGameView;
 	private GameManagerI.GameStatus status;
 	private GameMode gameMode;
+	private Highscore highscore;
 	private static int width;
 	
 	public GameController(int size, GameMode mode) {  
@@ -50,7 +52,6 @@ public class GameController extends Pane {
         	this.gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getAlternativeGrid());
         	break;
         }
-               
         this.gameBoard.updateGridClassic(gameManager.getGrid());
         
         this.getChildren().add(gameBoard);
@@ -149,4 +150,7 @@ public class GameController extends Pane {
 		this.status=GameManagerI.GameStatus.EXIT;
 	}
 	
+	public void addScore(String name, int score) {
+    	this.highscore = new Highscore( name, score);
+	}
 }
