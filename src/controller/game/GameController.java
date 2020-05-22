@@ -83,9 +83,9 @@ public class GameController extends Pane {
 		this.turn=this.turn+1;
         gameManager.moveTiles(direction);
 		var findPosition=gameManager.findRandomFreePosition();
-		doBasedOnGamemode(findPosition);		
-		gameBoard.updateScore(gameManager.getScore());
+		doBasedOnGamemode(findPosition);	
 		this.score+=gameManager.getScore();
+		gameBoard.updateScore(gameManager.getScore());
 		if(gameManager.winControl() || gameManager.lostControl()) {
 			status=gameManager.getGameStatus();
 			endGameControl();
@@ -129,7 +129,7 @@ public class GameController extends Pane {
 			this.getChildren().add(endGameView);
 		}
 		else {
-			endGameView.setWin(gameManager.getScore());
+			endGameView.setWin(this.score);
 			this.getChildren().add(endGameView);
 		}
 	}
@@ -154,8 +154,9 @@ public class GameController extends Pane {
 		this.status=GameManagerI.GameStatus.EXIT;
 	}
 	
-	public void addScore(String name) {
+	public void addRankingScore(String name) {
 		System.out.println(""+name + " " +score);
-		
+		ranking = new RankingManager();
+		ranking.addScore(name, this.score);
 	}
 }

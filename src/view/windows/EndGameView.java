@@ -145,7 +145,7 @@ public class EndGameView extends Pane{
   	}
   	
   	void pressSave() {
-  		this.controller.addScore(textArea.getText());
+  		this.controller.addRankingScore(textArea.getText().toString());
   		System.out.println("Salvato");
   	}
   	
