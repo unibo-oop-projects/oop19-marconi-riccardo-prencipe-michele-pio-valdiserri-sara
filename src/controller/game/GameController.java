@@ -84,7 +84,7 @@ public class GameController extends Pane {
 		gameBoard.updateScore(gameManager.getScore());
 		if(gameManager.winControl() || gameManager.lostControl()) {
 			status=gameManager.getGameStatus();
-			endGameControl(status);
+			endGameControl();
 		}		
     }
 	
@@ -116,15 +116,15 @@ public class GameController extends Pane {
 		}
 	}
 	
-	private void endGameControl(GameStatus gameStatus) {
+	private void endGameControl() {
 		this.endGameView= new EndGameView(this.gameMode);
 		this.getChildren().clear();
 		if(status == GameManagerI.GameStatus.LOST) {
-			endGameView.setWin(gameManager.getScore());
+			endGameView.setLost(gameManager.getScore());
 			this.getChildren().add(endGameView);
 		}
 		else {
-			endGameView.setLost(gameManager.getScore());
+			endGameView.setWin(gameManager.getScore());
 			this.getChildren().add(endGameView);
 		}
 	}
