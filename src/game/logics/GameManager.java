@@ -222,7 +222,7 @@ public class GameManager extends Group implements GameManagerI{
 
 	@Override
 	public int getScore() {
-		return this.score;
+		return this.myScore;
 	}
 
 	@Override
