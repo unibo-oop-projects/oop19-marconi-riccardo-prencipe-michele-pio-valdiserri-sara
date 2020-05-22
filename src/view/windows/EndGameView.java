@@ -32,10 +32,11 @@ public class EndGameView extends Pane{
 	  private Button save;
 	  private TextArea textArea;
 	  private GameMode mode;
+	  private GameController controller;
 	  private static final int SCREEN_WIDTH = 900;
 	  private static final int SCREEN_HEIGTH = 700;
 	  
-	  public EndGameView(GameMode gameMode){
+	  public EndGameView(GameMode gameMode,GameController gameController){
 		  this.textFinal=new Label(); 
 		  this.txtLogin= new Label();
 		  this.gameFinish= new Rectangle();
@@ -46,6 +47,7 @@ public class EndGameView extends Pane{
 		  this.textArea = new TextArea();
 		  this.gameFinish.setWidth(SCREEN_WIDTH);
 		  this.gameFinish.setHeight(SCREEN_HEIGTH);
+		  this.controller=gameController;
 	  }	
 	
    public void setWin(int score) { 
@@ -105,7 +107,7 @@ public class EndGameView extends Pane{
 		 this.save.setLayoutY(550);		
 		 this.save.setText("SAVE");
 		 this.save.getStyleClass().add("reset-button");
-		 this.save.setOnAction(e -> pressSave());	
+		 this.save.setOnAction(e -> pressSave());
 		 this.getChildren().add(save);
     }
 
@@ -143,6 +145,8 @@ public class EndGameView extends Pane{
   	}
   	
   	void pressSave() {
+  		this.controller.addScore(textArea.getText());
+  		System.out.println("Salvato");
   	}
   	
   	public void insertUsername(){

@@ -7,6 +7,7 @@ import game.logics.GameMode;
 import game.logics.Pair;
 import game.logics.Tile;
 import game.score.Highscore;
+import game.score.RankingManager;
 import javafx.scene.layout.Pane;
 import view.windows.EndGameView;
 import view.windows.GameBoard;
@@ -27,13 +28,14 @@ public class GameController extends Pane {
 	private EndGameView endGameView;
 	private GameManagerI.GameStatus status;
 	private GameMode gameMode;
-	private Highscore highscore;
+	private RankingManager ranking;
+	private int score;
 	private static int width;
 	
 	public GameController(int size, GameMode mode) {  
 		gridSize=size;		
         this.gameMode=mode;
-        
+        this.score=0;
         switch(gridSize) {
 			case 3: squareSize=105;width=8;break;			
 			case 4:	squareSize=90;width=8;break;
@@ -83,10 +85,12 @@ public class GameController extends Pane {
 		var findPosition=gameManager.findRandomFreePosition();
 		doBasedOnGamemode(findPosition);		
 		gameBoard.updateScore(gameManager.getScore());
+		this.score+=gameManager.getScore();
 		if(gameManager.winControl() || gameManager.lostControl()) {
 			status=gameManager.getGameStatus();
 			endGameControl();
-		}		
+		}
+		System.out.println(""+gameManager.getScore());
     }
 	
 	private void doBasedOnGamemode(Pair<Integer, Integer> position) {
@@ -118,10 +122,10 @@ public class GameController extends Pane {
 	}
 	
 	private void endGameControl() {
-		this.endGameView= new EndGameView(this.gameMode);
+		this.endGameView= new EndGameView(this.gameMode,this);
 		this.getChildren().clear();
 		if(status == GameManagerI.GameStatus.LOST) {
-			endGameView.setLost(gameManager.getScore());
+			endGameView.setLost(this.score);
 			this.getChildren().add(endGameView);
 		}
 		else {
@@ -150,7 +154,8 @@ public class GameController extends Pane {
 		this.status=GameManagerI.GameStatus.EXIT;
 	}
 	
-	public void addScore(String name, int score) {
-    	this.highscore = new Highscore( name, score);
+	public void addScore(String name) {
+		System.out.println(""+name + " " +score);
+		
 	}
 }

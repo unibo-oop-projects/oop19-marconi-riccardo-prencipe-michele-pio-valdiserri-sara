@@ -32,7 +32,7 @@ public class RankingManager implements Ranking {
    */
   public RankingManager() {
     scores = new ArrayList<Highscore>();
-    loadScoreFile();
+    //loadScoreFile();
   }
   
   @Override
@@ -44,7 +44,8 @@ public class RankingManager implements Ranking {
     
   @Override
   public void addScore(final String name, final int score) {
-    scores.add(new Highscore(name, score));
+    System.out.println("ciao");
+	scores.add(new Highscore(name, score));
     sort();
     if (scores.size() == NUM_PLAYER_RANKING + 1) {
       scores.remove(NUM_PLAYER_RANKING);

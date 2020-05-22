@@ -125,7 +125,6 @@ public class GameManager extends Group implements GameManagerI{
 		if(parallelTransition.getChildren().size()>0) {
 			parallelTransition.setOnFinished(e->{
 				grid.values().stream().filter(Objects::nonNull).forEach(t->t.setMerged(false));	
-				
 			});
 			parallelTransition.play();
 			 
