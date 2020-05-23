@@ -170,8 +170,7 @@ public class EndGameView extends Pane{
         ranking.setLayoutY(0);
         ranking.setAccessibleText(getAccessibleText());
         this.getChildren().add(ranking);
-    } 	
-  	
+    } 
 }
     
     

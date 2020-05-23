@@ -27,10 +27,10 @@ public class Animations {
     	TranslateTransition t = new TranslateTransition(MOVE_TILE, tile);
     	
     	int tileLayoutX=(int) (tile.getLayoutX()-GameController.getWidthDim());
-		int newPosLayoutX=newPosition.getX()*(GameController.getSquareSize()+15);
+		int newPosLayoutX=newPosition.getX()*(GameController.getSquareSize()+GameController.getWidthDim()*2);
 		
 		int tileLayoutY=(int) (tile.getLayoutY()-GameController.getWidthDim());
-		int newPosLayoutY=newPosition.getY()*(GameController.getSquareSize()+15);
+		int newPosLayoutY=newPosition.getY()*(GameController.getSquareSize()+GameController.getWidthDim()*2);
 		
 		t.setInterpolator(Interpolator.EASE_IN);
 		t.setFromX(tileLayoutX-newPosLayoutX);  // da cambiare 
