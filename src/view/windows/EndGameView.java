@@ -163,7 +163,7 @@ public class EndGameView extends Pane{
         textArea.setAccessibleText(getAccessibleText());
         this.getChildren().add(textArea);
     } 	
-  	
+  	//ranking
   	public void ranking(){
   		ranking.setPrefSize(350,40);
         ranking.setLayoutX(0);
