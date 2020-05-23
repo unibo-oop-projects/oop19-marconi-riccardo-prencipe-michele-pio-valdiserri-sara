@@ -16,13 +16,13 @@ import java.util.Comparator;
 /**
  * This class manipulate the file for the ranking.
  * 
- * @author ROMANELLI AURORA
+ * @author PRENCIPE MICHELE
  *
  */
 public class RankingManager implements Ranking {
     
   private static final int NUM_PLAYER_RANKING = 10;
-  private static final String HIGHSCORE_FILE = "scores.txt";
+  private static final String HIGHSCORE_FILE = "scores.dat";
   private static final String SP = File.separator;
   
   private ArrayList<Highscore> scores;
@@ -32,19 +32,17 @@ public class RankingManager implements Ranking {
    */
   public RankingManager() {
     scores = new ArrayList<Highscore>();
-    //loadScoreFile();
+    loadScoreFile();
   }
   
   @Override
   public ArrayList<Highscore> getScores() {
     loadScoreFile();
-        
     return scores;
   }
     
   @Override
   public void addScore(final String name, final int score) {
-    System.out.println("ciao");
 	scores.add(new Highscore(name, score));
     sort();
     if (scores.size() == NUM_PLAYER_RANKING + 1) {
@@ -143,7 +141,7 @@ public class RankingManager implements Ranking {
     try {
       if (f.exists() || f.createNewFile()) {
         final ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(f));
-        out.writeObject(scores);
+        out.writeObject(scores);        
         out.close();
       }
                          
