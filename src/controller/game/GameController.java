@@ -159,4 +159,8 @@ public class GameController extends Pane {
 		ranking = new RankingManager();
 		ranking.addScore(name, this.score);
 	}
+
+	public RankingManager getRankingManager() {
+		return this.ranking;
+	}
 }
