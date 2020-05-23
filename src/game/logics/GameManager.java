@@ -120,6 +120,9 @@ public class GameManager extends Group implements GameManagerI{
 					grid.replace(thisPos,null);					
 					tile.setPosition(farthest);					
 				}
+				else {
+					System.out.println("ciao");
+				}
 			});
 		});
 		if(parallelTransition.getChildren().size()>0) {
