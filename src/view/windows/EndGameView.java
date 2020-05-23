@@ -56,9 +56,11 @@ public class EndGameView extends Pane{
 	
    public void setWin(int score) { 
 	        this.gameFinish.setFill(Color.ORANGE);
-			 this.textFinal.setText("YOU WIN as SCORE:\n           " + score);
+	        this.textFinal.setPrefSize(500, 200);
+			 this.textFinal.setText("  YOU WIN!\nSCORE: " + score);
 			 this.textFinal.setBackground(getBackground());
-			 this.textFinal.setLayoutX(170);
+			 this.textFinal.setAlignment(Pos.CENTER);
+			 this.textFinal.setLayoutX((SCREEN_WIDTH/2)-250);
 			 this.textFinal.setLayoutY(180);
 			 this.textFinal.getStyleClass().add("game-title");
 	        endGame();
@@ -75,10 +77,10 @@ public class EndGameView extends Pane{
     }
 	
     public void endGame() {
-    	this.txtLogin.setText("INSERT YOUR USERNAME HERE\n     TO SAVE YOUR SCORE:");
+    	this.txtLogin.setText("INSERT YOUR USERNAME HERE\n       TO SAVE YOUR SCORE:");
+    	this.txtLogin.setPrefSize(500, 100);
     	this.txtLogin.setAlignment(Pos.CENTER);
-    	this.txtLogin.setPrefSize(480, 100);
-   		this.txtLogin.setLayoutX((SCREEN_WIDTH/2)-240);
+   		this.txtLogin.setLayoutX((SCREEN_WIDTH/2)-250);
    		this.txtLogin.setLayoutY(450);
    		this.txtLogin.getStyleClass().add("game-score");
     	this.getChildren().add(gameFinish);
@@ -109,7 +111,7 @@ public class EndGameView extends Pane{
 		
 		 this.save.setPrefSize(70, 40);
 		 this.save.setLayoutX(600);
-		 this.save.setLayoutY(550);		
+		 this.save.setLayoutY(580);		
 		 this.save.setText("SAVE");
 		 this.save.getStyleClass().add("reset-button");
 		 this.save.setOnAction(e -> pressSave());
@@ -158,8 +160,8 @@ public class EndGameView extends Pane{
   	
   	public void insertUsername(){
   		textArea.setPrefSize(350,40);
-        textArea.setLayoutX(230);
-        textArea.setLayoutY(550);
+        textArea.setLayoutX((SCREEN_WIDTH/2)-220);
+        textArea.setLayoutY(580);
         textArea.setAccessibleText(getAccessibleText());
         this.getChildren().add(textArea);
     } 	
