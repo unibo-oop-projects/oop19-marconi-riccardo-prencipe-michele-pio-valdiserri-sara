@@ -33,7 +33,7 @@ public class EndGameView extends Pane{
 	  private TextArea textArea;
 	  private GameMode mode;
 	  private GameController controller;
-	  private TextArea ranking;
+	  //private TextArea ranking;
 	  private static final int SCREEN_WIDTH = 900;
 	  private static final int SCREEN_HEIGTH = 700;  
 	  
@@ -48,7 +48,7 @@ public class EndGameView extends Pane{
 		  this.save= new Button();
 		  this.mode=gameMode;
 		  this.textArea = new TextArea();
-		  this.ranking=new TextArea();
+		  //this.ranking=new TextArea();
 		  this.gameFinish.setWidth(SCREEN_WIDTH);
 		  this.gameFinish.setHeight(SCREEN_HEIGTH);
 		  this.controller=gameController;
@@ -87,7 +87,7 @@ public class EndGameView extends Pane{
     	insertUsername();
 		this.getChildren().add(textFinal);
 		this.getChildren().add(txtLogin);
-		ranking();
+		//ranking();
 	    setButtons();
 	}
 	
@@ -154,7 +154,7 @@ public class EndGameView extends Pane{
   	void pressSave() {
   		this.controller.addRankingScore(textArea.getText().toString());
   		this.save.setDisable(true);
-  		ranking.setText(controller.getRankingManager().getHighscoreString());
+  		//ranking.setText(controller.getRankingManager().getHighscoreString());
   		System.out.println("Salvato");
   	}
   	
@@ -164,19 +164,16 @@ public class EndGameView extends Pane{
         textArea.setLayoutY(580);
         textArea.setAccessibleText(getAccessibleText());
         this.getChildren().add(textArea);
-    } 
+    }
   	
+  	/*
   	public void ranking(){
   		ranking.setPrefSize(350,40);
         ranking.setLayoutX(0);
         ranking.setLayoutY(0);
         ranking.setAccessibleText(getAccessibleText());
         this.getChildren().add(ranking);
-<<<<<<< HEAD
-    } 
-=======
-    }
->>>>>>> 5f171407432c65708be6c86e303ee24d3d582e2f
+    }*/
 }
     
     

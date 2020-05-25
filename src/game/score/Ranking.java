@@ -8,7 +8,7 @@ public interface Ranking {
 
 	ArrayList<Highscore> getScores();
 
-	String getHighscoreString();
+	//String getHighscoreString();
 
 	String getNameAtPosition(int i);
 
@@ -17,5 +17,6 @@ public interface Ranking {
 	void clear();
 
 	boolean isPresent();
-
+	
+	ArrayList<Highscore> getHighscore();
 }

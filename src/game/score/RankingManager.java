@@ -50,8 +50,8 @@ public class RankingManager implements Ranking {
     }
     updateScoreFile();
   }
-
-    
+  
+  /*
   @Override
   public String getHighscoreString() {
     String highscoreString = "";
@@ -71,6 +71,11 @@ public class RankingManager implements Ranking {
       i++;
     }
     return highscoreString;
+  } */
+  
+  @Override
+  public ArrayList<Highscore> getHighscore() {
+	  return this.scores;
   }
     
   @Override

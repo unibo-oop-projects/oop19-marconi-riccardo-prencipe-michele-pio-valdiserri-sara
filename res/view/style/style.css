@@ -108,7 +108,8 @@
 .game-finish{
 	-fx-opacity:0.4;
 	-fx-background-color:#f9f6f2;
-	} 
+}
+
 .gameover-title{
 	-fx-font-size: 85px;
 	-fx-text-fill: #793101;
@@ -183,8 +184,11 @@
     -fx-border-width: 0.5px;
 }
 
-.game-cells{
-	-fx-background-color:  #cfb178;	
+.ranking-cell{
+    -fx-font-size: 18px;
+	-fx-text-fill: #793101;
+	-fx-font-weight: bold;
+	-fx-font-family: Ebrima; 
 }
 
 .font-tile5{	
