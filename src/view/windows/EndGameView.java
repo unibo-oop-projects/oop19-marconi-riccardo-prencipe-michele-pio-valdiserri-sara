@@ -71,7 +71,7 @@ public class EndGameView extends Pane{
 		this.textFinal.setAlignment(Pos.CENTER);
    		this.textFinal.setText("GAME \n OVER");
    		this.textFinal.setLayoutX(320);
-   	    this.textFinal.setLayoutY(200);
+   	    this.textFinal.setLayoutY(150);
    		this.textFinal.getStyleClass().add("gameover-title");
    		endGame();
     }
