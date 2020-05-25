@@ -28,7 +28,7 @@
          <children>
             <HBox alignment="CENTER" prefHeight="120.0" prefWidth="898.0" spacing="100.0">
                <children>
-                  <Button mnemonicParsing="false" onAction="#press3X3" prefHeight="120.0" prefWidth="120.0" style="-fx-background-color: red;" text="3X3">
+                  <Button mnemonicParsing="false" onAction="#pressRandom" prefHeight="120.0" prefWidth="120.0" style="-fx-background-color: black;" text="?" textFill="WHITE">
                      <font>
                         <Font name="Ebrima Bold" size="30.0" />
                      </font>

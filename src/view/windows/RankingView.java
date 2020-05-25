@@ -6,17 +6,12 @@ import java.util.ArrayList;
 import game.score.Highscore;
 import game.score.RankingManager;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Group;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
@@ -27,28 +22,23 @@ public class RankingView extends Pane{
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
 	private Rectangle background;
-	private Label rankingL;
 	private RankingManager rankingM;
 	private Button turnBack;
 	private Label title;
-	//private Label types;
-	private Group gridGroup;
-	private VBox vBox;
+	private GridPane gridPane;	 
 	private ArrayList<Highscore> score;
 	
 	public RankingView() {
 		this.rankingM= new RankingManager();
 		this.background=new Rectangle();
-		this.rankingL= new Label();
 		this.turnBack= new Button();
-		this.title=new Label();
-		//this.types= new Label();
+		this.title=new Label();  
+		this.gridPane = new GridPane();
+	    this.score=rankingM.getHighscore();
 		setBackgroundColor();
 		setTitle();
 		createGrid();
 		setButtons();
-		//setTypes();
-		//setRanking();
 	}
 	
 	private void setTitle() {
@@ -60,40 +50,15 @@ public class RankingView extends Pane{
 		this.getChildren().add(this.title);
 	}	
 	
-	/*
-	private void setTypes() {
-		this.types.setPrefSize(500,50);
-		this.types.setLayoutX((SCREEN_WIDTH/2)-250);
-		this.types.setLayoutY(150);
-		this.types.setAlignment(Pos.CENTER_RIGHT);
-		this.types.setText("");
-		this.types.getStyleClass().add("ranking");
-		this.getChildren().add(this.types);
-	}
-
-	private void setRanking() {
-		this.rankingL.setPrefSize(500,500);
-		this.rankingL.setLayoutX((SCREEN_WIDTH/2)-250);
-		this.rankingL.setLayoutY(150);
-		this.rankingL.setAlignment(Pos.CENTER_RIGHT);
-		this.rankingL.setAccessibleText(getAccessibleText());
-		this.rankingL.setText(this.rankingM.getHighscoreString());
-		this.rankingL.getStyleClass().add("ranking");
-        this.getChildren().add(this.rankingL);
-	}*/
-	
 	private void createGrid() {		
-		GridPane gridPane = new GridPane();	    
-	    gridPane.setPrefSize(750, 500);   
-	    gridPane.setLayoutX((SCREEN_WIDTH/2)-375);
-	    gridPane.setLayoutY(150);
-	    //Setting the Grid alignment 
-	    gridPane.setAlignment(Pos.CENTER);       
-	    //Arranging all the nodes in the grid	    
-	    this.score=rankingM.getHighscore();
+		this.gridPane = new GridPane();	    
+		this.gridPane.setPrefSize(750, 500);   
+		this.gridPane.setLayoutX((SCREEN_WIDTH/2)-375);
+		this.gridPane.setLayoutY(150);
+		this.gridPane.setAlignment(Pos.CENTER); 
 	    for(int rows=0; rows<11; rows++) {
     		for(int cols=0; cols <6; cols++) {    			
-    			gridPane.add(createCell(rows,cols,this.score), cols, rows); 
+    			this.gridPane.add(createCell(rows,cols,this.score), cols, rows); 
     		}
     	}
 	    this.getChildren().add(gridPane);

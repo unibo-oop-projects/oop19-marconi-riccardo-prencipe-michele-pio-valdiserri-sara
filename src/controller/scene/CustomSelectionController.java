@@ -2,6 +2,7 @@ package controller.scene;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Random;
 import java.util.ResourceBundle;
 
 import game.logics.Game2048;
@@ -15,6 +16,8 @@ import javafx.scene.layout.AnchorPane;
 import view.utils.FXMLPath;
 
 public class CustomSelectionController {
+	
+	private Random r;
 
     @FXML // ResourceBundle that was given to the FXMLLoader
     private ResourceBundle resources;
@@ -26,10 +29,11 @@ public class CustomSelectionController {
     private AnchorPane rootPane; // Value injected by FXMLLoader
 
     @FXML
-    void press3X3(ActionEvent event) {
+    void pressRandom(ActionEvent event) {
+    	r=new Random();
     	Button btn = (Button)event.getSource();
         btn.getScene().getWindow().hide();
-        new Game2048().startGame(3, GameMode.CLASSIC);
+        new Game2048().startGame(r.nextInt(4)+4, GameMode.CLASSIC);
     }
 
     @FXML
