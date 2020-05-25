@@ -2,11 +2,9 @@ package controller.game;
 
 import game.logics.GameManager;
 import game.logics.GameManagerI;
-import game.logics.GameManagerI.GameStatus;
 import game.logics.GameMode;
 import game.logics.Pair;
 import game.logics.Tile;
-import game.score.Highscore;
 import game.score.RankingManager;
 import javafx.scene.layout.Pane;
 import view.windows.EndGameView;
@@ -155,7 +153,6 @@ public class GameController extends Pane {
 	}
 	
 	public void addRankingScore(String name) {
-		System.out.println(""+name + " " +score);
 		ranking = new RankingManager();
 		ranking.addScore(name, this.score);
 	}

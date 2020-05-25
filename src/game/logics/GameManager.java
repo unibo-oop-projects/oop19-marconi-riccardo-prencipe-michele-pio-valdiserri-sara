@@ -153,13 +153,10 @@ public class GameManager extends Group implements GameManagerI{
 		             var farthest=findFarthestLocation(thisPos, direction);
 		             var nextPosition = farthest.offset(direction);
 		             if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition) && !(optionalTile(nextPosition).get().isMerged())) {	
-			           isMerged=true;
+		            	 return true;
 		             }
 			}
-		}
-		if(isMerged==true) {
-			return true;
-		}
+		}		
 		return false;
 	}
 	

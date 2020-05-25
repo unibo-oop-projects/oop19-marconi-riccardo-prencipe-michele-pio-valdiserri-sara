@@ -37,7 +37,7 @@ public class Tile extends Label implements TileI{
 	}
 	
 	public static Tile newRandomTile(){
-		return new Tile(Math.random() < 0.3 ? 512 : 512);
+		return new Tile(Math.random() < 0.3 ? 2 : 4);
 	}
 	
 	public int getValue() {
