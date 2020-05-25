@@ -172,7 +172,11 @@ public class EndGameView extends Pane{
         ranking.setLayoutY(0);
         ranking.setAccessibleText(getAccessibleText());
         this.getChildren().add(ranking);
+<<<<<<< HEAD
+    } 
+=======
     }
+>>>>>>> 5f171407432c65708be6c86e303ee24d3d582e2f
 }
     
     
