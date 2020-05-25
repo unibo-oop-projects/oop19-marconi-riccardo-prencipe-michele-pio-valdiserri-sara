@@ -20,8 +20,7 @@ public class MenuController{
 	 * Field of the scene's panel
 	 */
 	@FXML
-	private Pane rootPane;
-	
+	private Pane rootPane;	
 
 	/**
      * This method allows to turn to how to play window
