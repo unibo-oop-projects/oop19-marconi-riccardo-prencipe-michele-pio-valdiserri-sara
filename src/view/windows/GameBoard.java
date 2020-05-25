@@ -18,9 +18,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
-import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -29,7 +27,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 import view.utils.FXMLPath;
 
@@ -111,7 +108,6 @@ public class GameBoard extends Pane {
 
 	//this method open a FXML file when you press "Turn Back" button
 	void pressTB(){
-		System.out.println("Clicco turnback");
     	this.getChildren().clear();    	
         Parent root;
         this.gameController.setGameStatusExit();
@@ -168,18 +164,23 @@ public class GameBoard extends Pane {
 	}
 
 	//this method set the label of the title
-	private void setTitle() {
-		switch(gridSize) {
-			case 3: this.title.setText("3x3 MODE");break;		
-			case 4:	this.title.setText("CLASSIC MODE");break;
-			case 5: this.title.setText("5x5 MODE");break;
-			case 6: this.title.setText("6x6 MODE");break;
-			case 7: this.title.setText("7x7 MODE");break;
+	private void setTitle() {		
+		if(this.mode==GameMode.CLASSIC) {
+			switch(gridSize) {
+				case 3: this.title.setText("3x3 MODE");break;		
+				case 4:	this.title.setText("CLASSIC MODE");break;
+				case 5: this.title.setText("5x5 MODE");break;
+				case 6: this.title.setText("6x6 MODE");break;
+				case 7: this.title.setText("7x7 MODE");break;
+			}
+		}
+		else {
+			this.title.setText("ALTERNATIVE MODE");
 		}
 		this.title.setAlignment(Pos.CENTER);
-		this.title.setPrefSize(500, 75);
+		this.title.setPrefSize(700, 75);
 		this.title.getStyleClass().add("game-title");
-		this.title.setLayoutX(((SCREEN_WIDTH/2)-250));
+		this.title.setLayoutX(((SCREEN_WIDTH/2)-350));
 		this.getChildren().add(title);
 	}
 	

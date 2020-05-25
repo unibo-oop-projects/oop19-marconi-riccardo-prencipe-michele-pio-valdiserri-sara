@@ -64,10 +64,10 @@ public class RankingManager implements Ranking {
     if (x > max) {
       x = max;
     }
-    
+    highscoreString+=("N."+"\t"+"SCORE"+"\t"+"NAME"+"\t"+"MODE"+"\n");
     while (i < x) {
-      highscoreString += (i + 1) + ".\t" + scores.get(i).getScore() 
-              + "\t\t" + scores.get(i).getName() + "\n";
+      highscoreString += (i + 1) + " -\t" + scores.get(i).getScore() 
+              + "\t" + scores.get(i).getName() + "\n";
       i++;
     }
     return highscoreString;

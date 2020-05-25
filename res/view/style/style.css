@@ -199,6 +199,14 @@
     -fx-font-size: 20px;
 }
 
+
+.ranking{
+	-fx-font-size: 30px;
+	-fx-text-fill: #793101;
+	-fx-font-family: Ebrima;
+	-fx-font-weight: bold;
+}
+
 .game-blacktile{	
     -fx-font-size: 55px;
     -fx-text-fill: red;

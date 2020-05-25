@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.Pane;
 import view.utils.FXMLPath;
+import view.windows.RankingView;
 
 /**
  * this class manage the main menu of the game
@@ -54,11 +55,12 @@ public class MenuController{
      * @param event
      * @throws IOException
     */
+    
     @FXML
     void pressRanking(ActionEvent event) throws IOException {
-        this.rootPane.getChildren().clear();
-        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.RANKING.getPath()));
-        this.rootPane.getChildren().add(root);
+    	this.rootPane.getChildren().clear();
+    	Parent root = new RankingView();
+    	this.rootPane.getChildren().add(root);
     }
 
     /**
