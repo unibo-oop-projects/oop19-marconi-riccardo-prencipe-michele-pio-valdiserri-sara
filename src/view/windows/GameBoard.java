@@ -63,8 +63,7 @@ public class GameBoard extends Pane {
 		this.turnBack= new Button();
 		this.reset= new Button();
 
-		switch(gridSize) {
-			case 3: cellSize=120;break;			
+		switch(gridSize) {		
 			case 4:	cellSize=105;break;
 			case 5: cellSize=95;break;
 			case 6: cellSize=80;break;
@@ -166,8 +165,7 @@ public class GameBoard extends Pane {
 	//this method set the label of the title
 	private void setTitle() {		
 		if(this.mode==GameMode.CLASSIC) {
-			switch(gridSize) {
-				case 3: this.title.setText("3x3 MODE");break;		
+			switch(gridSize) {		
 				case 4:	this.title.setText("CLASSIC MODE");break;
 				case 5: this.title.setText("5x5 MODE");break;
 				case 6: this.title.setText("6x6 MODE");break;
@@ -187,8 +185,7 @@ public class GameBoard extends Pane {
 	//this method generates a cell of the grid
 	private Rectangle createCell(int i, int j) {
         var cell = new Rectangle(i *cellSize, j * cellSize, cellSize, cellSize);        
-        switch(gridSize) {
-			case 3: cell.getStyleClass().add("game-grid-cell3");break;			
+        switch(gridSize) {		
 			case 4:	cell.getStyleClass().add("game-grid-cell4"); break;
 			case 5: cell.getStyleClass().add("game-grid-cell5"); break;
 			case 6: cell.getStyleClass().add("game-grid-cell6"); break;
@@ -219,8 +216,7 @@ public class GameBoard extends Pane {
         vBox.getChildren().add(hBottom);
         vBox.setLayoutX((SCREEN_WIDTH - cellSize * gridSize)/2 - 6);
         
-        switch(gridSize) {
-			case 3: vBox.setLayoutY(295);break;			
+        switch(gridSize) {		
 			case 4:	vBox.setLayoutY(236); break;
 			case 5: vBox.setLayoutY(185); break;
 			case 6: vBox.setLayoutY(180); break;

@@ -34,8 +34,7 @@ public class GameController extends Pane {
 		gridSize=size;		
         this.gameMode=mode;
         this.score=0;
-        switch(gridSize) {
-			case 3: squareSize=105;width=8;break;			
+        switch(gridSize) {		
 			case 4:	squareSize=90;width=8;break;
 			case 5: squareSize=85;width=5;break;
 			case 6: squareSize=73;width=4;break;
