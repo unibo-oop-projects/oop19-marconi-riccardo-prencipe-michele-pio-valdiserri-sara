@@ -87,7 +87,7 @@ public class EndGameView extends Pane{
     	insertUsername();
 		this.getChildren().add(textFinal);
 		this.getChildren().add(txtLogin);
-		ranking();
+		//ranking();
 	    setButtons();
 	}
 	
@@ -164,15 +164,17 @@ public class EndGameView extends Pane{
         textArea.setLayoutY(580);
         textArea.setAccessibleText(getAccessibleText());
         this.getChildren().add(textArea);
-    } 	
-  	//ranking
+    } 
+  	
+  	
+  	/*ranking
   	public void ranking(){
   		ranking.setPrefSize(350,40);
         ranking.setLayoutX(0);
         ranking.setLayoutY(0);
         ranking.setAccessibleText(getAccessibleText());
         this.getChildren().add(ranking);
-    } 
+    } */
 }
     
     
