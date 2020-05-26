@@ -2,10 +2,14 @@ package game.score;
 
 import java.util.ArrayList;
 
+import game.logics.GameMode;
+
 public interface Ranking {
 
-	void addScore(String name, int score);
-
+	//void addScore(String name, int score);
+	
+	void addScore(String name, int score, GameMode gameMode, int size);
+	
 	ArrayList<Highscore> getScores();
 
 	//String getHighscoreString();
@@ -19,4 +23,6 @@ public interface Ranking {
 	boolean isPresent();
 	
 	ArrayList<Highscore> getHighscore();
+
+	
 }

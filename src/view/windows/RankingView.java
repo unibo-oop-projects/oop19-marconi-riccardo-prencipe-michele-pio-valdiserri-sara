@@ -16,7 +16,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import view.utils.FXMLPath;
-
+/**
+ * This class creates the view of the ranking
+ * 
+ * @author RICCARDO MARCONI
+ *
+ */
 public class RankingView extends Pane{
 
 	private static final int SCREEN_WIDTH = 900;
@@ -52,12 +57,12 @@ public class RankingView extends Pane{
 	
 	private void createGrid() {		
 		this.gridPane = new GridPane();	    
-		this.gridPane.setPrefSize(750, 500);   
-		this.gridPane.setLayoutX((SCREEN_WIDTH/2)-375);
+		this.gridPane.setPrefSize(650, 500);   
+		this.gridPane.setLayoutX((SCREEN_WIDTH/2)-325);
 		this.gridPane.setLayoutY(150);
 		this.gridPane.setAlignment(Pos.CENTER); 
 	    for(int rows=0; rows<11; rows++) {
-    		for(int cols=0; cols <6; cols++) {    			
+    		for(int cols=0; cols <5; cols++) {    			
     			this.gridPane.add(createCell(rows,cols,this.score), cols, rows); 
     		}
     	}
@@ -66,11 +71,11 @@ public class RankingView extends Pane{
 	
 	private Label createCell(int rows, int cols, ArrayList<Highscore> score) {	
 		Label cell= new Label();
-		cell.setAlignment(Pos.CENTER_RIGHT);
+		cell.setAlignment(Pos.CENTER);
 	    cell.setPrefSize(200, 200);
-		cell.getStyleClass().add("ranking-cell");
 		switch(rows) {
 		case 0: 
+			cell.getStyleClass().add("ranking-tables");
 			switch(cols) {
 				case 0: cell.setText("N.");break;
 				case 1: cell.setText("SCORE");break;
@@ -79,13 +84,14 @@ public class RankingView extends Pane{
 				case 4: cell.setText("GRID SIZE");break;
 			}break;
 		default:
+			cell.getStyleClass().add("ranking-cell");
 			rows=rows-1;
 			switch(cols) {
 				case 0: cell.setText(Integer.toString(rows+1));break;
 				case 1: cell.setText(Integer.toString(score.get(rows).getScore()));break;
 				case 2: cell.setText(score.get(rows).getName());break;
-				case 3: cell.setText("MODE");break;
-				case 4: cell.setText("GRID SIZE");break;
+				case 3: cell.setText(score.get(rows).getMode().toString());break;
+				case 4: cell.setText(Integer.toString(score.get(rows).getSize()));break;
 			}break;
 		}		
         return cell;
@@ -120,6 +126,5 @@ public class RankingView extends Pane{
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-	}
-	
+	}	
 }

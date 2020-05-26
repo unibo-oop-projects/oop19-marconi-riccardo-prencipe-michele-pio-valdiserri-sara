@@ -25,6 +25,17 @@
 	-fx-font-weight: bold;
 }
 
+.game-time{	
+    -fx-font-size: 32px;
+	-fx-text-fill: #793101;
+	-fx-font-family: Ebrima;	
+	-fx-font-weight: bold;
+}
+.game-time-label{	
+    -fx-font-size: 32px;
+	-fx-text-fill: #793101;
+	-fx-font-family: Ebrima;
+}
 .game-grid-cell4 {
     -fx-fill: #fff2d8;
     -fx-stroke: #cfb178;
@@ -92,6 +103,13 @@
 
 .ranking-cell{
     -fx-font-size: 18px;
+	-fx-text-fill: #793101;
+	-fx-font-weight: bold;
+	-fx-font-family: Ebrima; 
+}
+
+.ranking-tables{
+    -fx-font-size: 26px;
 	-fx-text-fill: #793101;
 	-fx-font-weight: bold;
 	-fx-font-family: Ebrima; 

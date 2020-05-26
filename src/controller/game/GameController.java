@@ -1,5 +1,4 @@
 package controller.game;
-
 import game.logics.GameManager;
 import game.logics.GameManagerI;
 import game.logics.GameMode;
@@ -10,16 +9,21 @@ import javafx.scene.layout.Pane;
 import view.windows.EndGameView;
 import view.windows.GameBoard;
 import java.util.Map;
-
 import game.logics.AlternativeManager;
 import game.logics.Direction;
-
+/**
+ * This class creates the controller of the game.
+ * 
+ * @author RICCARDO MARCONI
+ *
+ */
 public class GameController extends Pane {
 	
 	private static int squareSize;
 	private static int gridSize;
 	private int turn;
 	private int tileTurn;
+	private int size;
 	private boolean isKeyPressed=false;
 	private GameManagerI gameManager;
 	private GameBoard gameBoard;
@@ -30,8 +34,9 @@ public class GameController extends Pane {
 	private int score;
 	private static int width;
 	
-	public GameController(int size, GameMode mode) {  
-		gridSize=size;		
+	public GameController(int sizeG, GameMode mode) {  
+		gridSize=sizeG;
+		this.size=sizeG;
         this.gameMode=mode;
         this.score=0;
         switch(gridSize) {		
@@ -40,9 +45,7 @@ public class GameController extends Pane {
 			case 6: squareSize=73;width=4;break;
 			case 7:	squareSize=65;width=3;break;
         }
-
-        this.gameBoard = new GameBoard(gridSize,this.gameMode, this);
-        
+        this.gameBoard = new GameBoard(gridSize,this.gameMode, this);        
         switch (gameMode) {
         	case CLASSIC : gameManager= new GameManager(gridSize);
         	this.gameBoard.updateGridClassic(gameManager.getGrid());
@@ -50,6 +53,7 @@ public class GameController extends Pane {
         	case ALTERNATIVE: gameManager= new AlternativeManager(gridSize);
         	this.gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getAlternativeGrid());
         	break;
+		default:System.out.println("NO GAME MODE");break;
         }
         this.gameBoard.updateGridClassic(gameManager.getGrid());
         
@@ -87,7 +91,6 @@ public class GameController extends Pane {
 			status=gameManager.getGameStatus();
 			endGameControl();
 		}
-		System.out.println(""+gameManager.getScore());
     }
 	
 	private void doBasedOnGamemode(Pair<Integer, Integer> position) {
@@ -115,6 +118,7 @@ public class GameController extends Pane {
 				((AlternativeManager) gameManager).controlAlternativePos();
 				gameBoard.updateGridAlternative(gameManager.getGrid(), ((AlternativeManager) gameManager).getAlternativeGrid());
 				break;
+		default: System.out.println("NO GAME MODE");break;
 		}
 	}
 	
@@ -153,7 +157,7 @@ public class GameController extends Pane {
 	
 	public void addRankingScore(String name) {
 		ranking = new RankingManager();
-		ranking.addScore(name, this.score);
+		ranking.addScore(name, this.score,this.gameMode, this.size);
 	}
 
 	public RankingManager getRankingManager() {

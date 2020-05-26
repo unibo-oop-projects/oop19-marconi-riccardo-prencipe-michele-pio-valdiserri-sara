@@ -1,7 +1,6 @@
 package game.score;
-
+import game.logics.GameMode;
 import game.score.Highscore;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -12,7 +11,6 @@ import java.net.URLDecoder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-
 /**
  * This class manipulate the file for the ranking.
  * 
@@ -33,8 +31,21 @@ public class RankingManager implements Ranking {
   public RankingManager() {
     scores = new ArrayList<Highscore>();
     loadScoreFile();
+    arrayControl();
   }
   
+  private void arrayControl() {
+	  ArrayList<Highscore> scores;
+	  scores = getScores();
+	  int size = scores.size();
+	  System.out.println(scores.toString());
+	  int max = 10;
+	  while(size < max) {
+		  scores.add(new Highscore("-", 0, GameMode.NO_MODE, 0));
+		  size=scores.size();
+	  }
+  }
+
   @Override
   public ArrayList<Highscore> getScores() {
     loadScoreFile();
@@ -42,36 +53,14 @@ public class RankingManager implements Ranking {
   }
     
   @Override
-  public void addScore(final String name, final int score) {
-	scores.add(new Highscore(name, score));
+  public void addScore(final String name, final int score, GameMode gameMode, int size) {
+	scores.add(new Highscore(name, score, gameMode, size));
     sort();
     if (scores.size() == NUM_PLAYER_RANKING + 1) {
       scores.remove(NUM_PLAYER_RANKING);
     }
     updateScoreFile();
   }
-  
-  /*
-  @Override
-  public String getHighscoreString() {
-    String highscoreString = "";
-    final int max = 10;
-    ArrayList<Highscore> scores;
-    scores = getScores();
-    int i = 0;
-    int x = scores.size();
-    
-    if (x > max) {
-      x = max;
-    }
-    highscoreString+=("N."+"\t"+"SCORE"+"\t"+"NAME"+"\t"+"MODE"+"\n");
-    while (i < x) {
-      highscoreString += (i + 1) + " -\t" + scores.get(i).getScore() 
-              + "\t" + scores.get(i).getName() + "\n";
-      i++;
-    }
-    return highscoreString;
-  } */
   
   @Override
   public ArrayList<Highscore> getHighscore() {

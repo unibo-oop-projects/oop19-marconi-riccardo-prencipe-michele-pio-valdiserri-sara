@@ -1,11 +1,9 @@
 package view.windows;
-
 import game.logics.Tile;
 import java.io.IOException;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-
 import controller.game.GameController;
 import game.logics.AlternativeTile;
 import game.logics.Game2048;
@@ -27,15 +25,23 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.TextAlignment;
 import javafx.util.Duration;
 import view.utils.FXMLPath;
-
+/**
+ * This class creates the view of the game.
+ * 
+ * @author RICCARDO MARCONI
+ *
+ */
 public class GameBoard extends Pane {
 
 	private Label score;
 	private Label points;
 	private Label title;
 	private Label movePoints;
+	private Label timeLabel;
+	private Label time;
 	private Rectangle background;
 	private Group gridGroup;
 	private VBox vBox;
@@ -54,7 +60,7 @@ public class GameBoard extends Pane {
 		gridSize=size;
 		this.mode=gameMode;
 		this.gameController=gameController;
-		width=GameController.getWidthDim();
+		this.width=GameController.getWidthDim();
 		this.background=new Rectangle();
 		this.score=new Label();
 		this.points=new Label();
@@ -68,17 +74,44 @@ public class GameBoard extends Pane {
 			case 5: cellSize=95;break;
 			case 6: cellSize=80;break;
 			case 7:	cellSize=70;break;
-		}
-		
+		}		
 		setBackgroundColor();
 		setTitle();
 		setScore();
-		setPoints();
+		if(gameMode.equals(GameMode.ALTERNATIVE)) {
+			this.timeLabel=new Label();
+			this.time=new Label();
+			setTime();
+		}
 		setMovePoints();
 		createGrid();
 		setButtons();
 	}
 	
+	private void setTime() {
+	var timegroup = new HBox();
+	timegroup.setMinSize(250,80);
+	timegroup.setPrefSize(250,80);
+	timegroup.setMaxSize(250,80);
+	timegroup.setLayoutX((SCREEN_WIDTH/2)-160);
+	timegroup.setLayoutY(150);
+	this.time.setText("TIME:");
+	this.time.setAlignment(Pos.CENTER_RIGHT);
+	this.time.setTextAlignment(TextAlignment.RIGHT);
+	this.time.getStyleClass().add("game-time");
+	this.time.setPrefSize(150, 80);
+
+	//label da modificare col tempo mich
+	this.timeLabel.getStyleClass().add("game-time-label");
+	this.timeLabel.setAlignment(Pos.CENTER);
+	this.timeLabel.setPrefSize(100,80);
+	this.timeLabel.setText("00:00");
+	timegroup.getChildren().add(time);
+	timegroup.getChildren().add(timeLabel);
+	this.getChildren().add(timegroup);
+		
+	}
+
 	//this method set buttons "Turn Back" and "Reset".
 	private void setButtons() {
 		this.turnBack.setPrefSize(80, 80);
@@ -87,7 +120,7 @@ public class GameBoard extends Pane {
 		this.turnBack.setText("TURN\nBACK");
 		this.turnBack.getStyleClass().add("turnback-button");
 		this.turnBack.setOnAction(e -> pressTB());		
-		this.getChildren().add(turnBack);
+		this.getChildren().add(this.turnBack);
 		
 		this.reset.setPrefSize(80, 80);
 		this.reset.setLayoutX(800);
@@ -95,7 +128,7 @@ public class GameBoard extends Pane {
 		this.reset.setText("RESET");
 		this.reset.getStyleClass().add("reset-button");
 		this.reset.setOnAction(e -> pressRT(e));		
-		this.getChildren().add(reset);
+		this.getChildren().add(this.reset);
 	}
 	
 	//this method generates a new game when you press "Reset" button
@@ -137,29 +170,33 @@ public class GameBoard extends Pane {
 		this.movePoints.setAlignment(Pos.CENTER);
 		this.movePoints.setPrefSize(100, 70);
 		this.movePoints.setLayoutX(SCREEN_WIDTH/2);
-		this.getChildren().add(movePoints);
-	}
-	
-	//this method set the label of the points
-	private void setPoints() {
-		this.points.setText(Integer.toString(0));
-		this.points.getStyleClass().add("game-points");
-		this.points.setPrefSize(100, 70);
-		this.points.setLayoutY(94);
-		this.points.setAlignment(Pos.CENTER);
-		this.points.setLayoutX((SCREEN_WIDTH/2));
-		this.getChildren().add(points);
+		this.getChildren().add(this.movePoints);
 	}
 	
 	//this method set the label of the score
 	private void setScore() {
+		var scoregroup = new HBox();
+		scoregroup.setMinSize(240,100);
+		scoregroup.setPrefSize(240,100);
+		scoregroup.setMaxSize(240,100);
+
+		scoregroup.setLayoutX((SCREEN_WIDTH/2)-110);
+		scoregroup.setLayoutY(100);
 		this.score.setText("SCORE:");
-		this.score.setAlignment(Pos.CENTER);
+		this.score.setAlignment(Pos.CENTER_RIGHT);
+		this.score.setTextAlignment(TextAlignment.RIGHT);
 		this.score.getStyleClass().add("game-score");
-		this.score.setPrefSize(200, 100);
-		this.score.setLayoutY(79);
-		this.score.setLayoutX((SCREEN_WIDTH/2)-150);
-		this.getChildren().add(score);
+		this.score.setPrefSize(120, 50);
+		this.getChildren().add(this.score);
+		
+		this.points.setText(Integer.toString(0));
+		this.points.getStyleClass().add("game-points");
+		this.points.setPrefSize(120, 50);
+		this.points.setAlignment(Pos.CENTER);
+		this.getChildren().add(this.points);
+		scoregroup.getChildren().add(score);
+		scoregroup.getChildren().add(points);
+		this.getChildren().add(scoregroup);
 	}
 
 	//this method set the label of the title
@@ -179,7 +216,7 @@ public class GameBoard extends Pane {
 		this.title.setPrefSize(700, 75);
 		this.title.getStyleClass().add("game-title");
 		this.title.setLayoutX(((SCREEN_WIDTH/2)-350));
-		this.getChildren().add(title);
+		this.getChildren().add(this.title);
 	}
 	
 	//this method generates a cell of the grid
@@ -205,7 +242,7 @@ public class GameBoard extends Pane {
     	}    	
         gridGroup.setManaged(false);
         gridGroup.setLayoutX(5); //fare un campo statico con bordo della cella
-        gridGroup.setLayoutY(5); 
+        gridGroup.setLayoutY(5);
 
         var hBottom = new HBox();
         hBottom.setMinSize(450,450);
@@ -222,7 +259,7 @@ public class GameBoard extends Pane {
 			case 6: vBox.setLayoutY(180); break;
 			case 7: vBox.setLayoutY(172); break;
         }
-        this.getChildren().add(vBox);
+        this.getChildren().add(this.vBox);
     }	
 
     //this method set the background of the window
@@ -232,7 +269,7 @@ public class GameBoard extends Pane {
 		this.background.setHeight(SCREEN_HEIGTH);		
 		this.background.setFill(Color.ORANGE);
 		this.background.setStroke(Paint.valueOf("#793101"));
-		this.getChildren().add(background);
+		this.getChildren().add(this.background);
 	}	
 	
 	//this method add a tile in the grid
@@ -248,7 +285,7 @@ public class GameBoard extends Pane {
 	public void updateScore(int score) {	
 		animateScore(score);
 		int myScore=Integer.parseInt(points.getText())+score;
-		points.setText(Integer.toString(myScore));
+		this.points.setText(Integer.toString(myScore));
 	}
 
 	//method of the animation of the points
