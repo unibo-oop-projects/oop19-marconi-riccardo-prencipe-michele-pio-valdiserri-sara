@@ -180,19 +180,19 @@ public class GameBoard extends Pane {
 		scoregroup.setPrefSize(240,100);
 		scoregroup.setMaxSize(240,100);
 
-		scoregroup.setLayoutX((SCREEN_WIDTH/2)-110);
+		scoregroup.setLayoutX((SCREEN_WIDTH/2)-145);
 		scoregroup.setLayoutY(100);
 		this.score.setText("SCORE:");
 		this.score.setAlignment(Pos.CENTER_RIGHT);
 		this.score.setTextAlignment(TextAlignment.RIGHT);
 		this.score.getStyleClass().add("game-score");
-		this.score.setPrefSize(120, 50);
+		this.score.setPrefSize(130, 50);
 		this.getChildren().add(this.score);
 		
 		this.points.setText(Integer.toString(0));
 		this.points.getStyleClass().add("game-points");
-		this.points.setPrefSize(120, 50);
-		this.points.setAlignment(Pos.CENTER);
+		this.points.setPrefSize(110, 50);
+		this.points.setAlignment(Pos.CENTER_RIGHT);
 		this.getChildren().add(this.points);
 		scoregroup.getChildren().add(score);
 		scoregroup.getChildren().add(points);
