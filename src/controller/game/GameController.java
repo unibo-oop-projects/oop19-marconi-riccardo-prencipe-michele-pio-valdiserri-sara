@@ -81,7 +81,6 @@ public class GameController extends Pane {
 	}
 
 	private void move(Direction direction) {
-		this.turn=this.turn+1;
         gameManager.moveTiles(direction);
 		var findPosition=gameManager.findRandomFreePosition();
 		doBasedOnGamemode(findPosition);	
@@ -97,12 +96,14 @@ public class GameController extends Pane {
 		switch(gameMode) {
 			case CLASSIC: 
 				if(position!=null && gameManager.isTilesMoved()) {
+					this.turn=this.turn+1;
 					gameManager.addNewTile(position);
 				}
 				gameBoard.updateGridClassic(gameManager.getGrid());
 				break;
 			case ALTERNATIVE:
 				if(gameManager.isTilesMoved()) {
+					this.turn=this.turn+1;
 					if((position!=null) && (this.turn % 5 != 0) && gameManager.isTilesMoved()) { 
 						gameManager.addNewTile(position);
 					}
