@@ -60,6 +60,7 @@ public class AlternativeManager extends GameManager{
 						var tile = new Tile(this.value);
 						tile.setPosition(pos);
 						grid.replace(pos, tile);
+						myScore=myScore+this.value;
 						break;
 					}
 					alternativeTilesGrid.remove(pos);

@@ -30,7 +30,7 @@ public class GameManager extends Group implements GameManagerI{
 	
 	private Animations animation;
 	private Set<Tile> mergedToBeRemoved=new HashSet<>();
-	private int myScore;
+	protected int myScore;
 	protected Set<Pair<Integer, Integer>> positions=new HashSet<>();
 	private boolean isMerged=false;
 	private int maxValue;
