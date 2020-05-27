@@ -35,6 +35,7 @@ public class GameManager extends Group implements GameManagerI{
 	private boolean isMerged=false;
 	private int maxValue;
 	private GameManagerI.GameStatus status;
+	private boolean tilesMoved=false;
 	
 	public GameManager(int gridSize) { //costruttore per la grandezza della griglia di default 4x4	
 		this.score=0;	
@@ -98,6 +99,7 @@ public class GameManager extends Group implements GameManagerI{
 		myScore=0;
 		sortGrid(direction);
 		mergedToBeRemoved.clear();
+		tilesMoved=false;
 		var parallelTransition=new ParallelTransition();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
@@ -120,14 +122,12 @@ public class GameManager extends Group implements GameManagerI{
 					grid.replace(thisPos,null);					
 					tile.setPosition(farthest);					
 				}
-				else {
-					System.out.println("ciao");
-				}
 			});
 		});
 		if(parallelTransition.getChildren().size()>0) {
+			tilesMoved=true;
 			parallelTransition.setOnFinished(e->{
-				grid.values().stream().filter(Objects::nonNull).forEach(t->t.setMerged(false));	
+				grid.values().stream().filter(Objects::nonNull).forEach(t->t.setMerged(false));
 			});
 			parallelTransition.play();
 			 
@@ -236,5 +236,9 @@ public class GameManager extends Group implements GameManagerI{
 
 	public void quitGame() {
 		System.exit(0);
+	}
+
+	public boolean isTilesMoved() {
+		return tilesMoved;
 	}
 }

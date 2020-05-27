@@ -31,5 +31,7 @@ public interface GameManagerI {
 	boolean winControl();
 
 	boolean lostControl();
+
+	boolean isTilesMoved();
 	 
 }
