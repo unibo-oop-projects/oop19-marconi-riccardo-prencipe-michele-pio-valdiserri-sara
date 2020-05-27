@@ -1,6 +1,7 @@
 package controller.game;
 import game.logics.GameManager;
 import game.logics.GameManagerI;
+import game.logics.GameManagerI.GameStatus;
 import game.logics.GameMode;
 import game.logics.Pair;
 import game.logics.Tile;
@@ -127,7 +128,6 @@ public class GameController extends Pane {
 	
 	private void endGameControl() {
 		this.endGameView= new EndGameView(this.gameMode,this);
-		this.getChildren().clear();
 		if(status == GameManagerI.GameStatus.LOST) {
 			endGameView.setLost(this.score);
 			this.getChildren().add(endGameView);
@@ -152,6 +152,10 @@ public class GameController extends Pane {
 
 	public static int getWidthDim() {
 		return width;
+	}
+	
+	public GameStatus getGameStatus() {
+		return this.status;
 	}
 
 	public void setGameStatusExit() {

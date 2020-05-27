@@ -96,8 +96,20 @@
 
 .gameover-title{
 	-fx-font-size: 85px;
-	-fx-text-fill: #793101;
+	-fx-text-fill: red;
 	-fx-font-weight: bold;
+	-fx-font-family: Ebrima;
+}
+
+.gameover-words{
+    -fx-font-size: 32px;
+	-fx-text-fill: red;
+	-fx-font-family: Ebrima;
+}
+
+.gamewin-words {
+    -fx-font-size: 32px;
+	-fx-text-fill: #793101;
 	-fx-font-family: Ebrima;
 }
 

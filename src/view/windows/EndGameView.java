@@ -6,6 +6,7 @@ import javafx.scene.control.TextArea;
 import java.io.IOException;
 import controller.game.GameController;
 import game.logics.Game2048;
+import game.logics.GameManagerI;
 import game.logics.GameMode;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
@@ -33,6 +34,7 @@ public class EndGameView extends Pane{
 	  private TextArea textArea;
 	  private GameMode mode;
 	  private GameController controller;
+	  private GameManagerI.GameStatus status;
 	  //private TextArea ranking;
 	  private static final int SCREEN_WIDTH = 900;
 	  private static final int SCREEN_HEIGTH = 700;  
@@ -48,7 +50,7 @@ public class EndGameView extends Pane{
 		  this.save= new Button();
 		  this.mode=gameMode;
 		  this.textArea = new TextArea();
-		  //this.ranking=new TextArea();
+		  this.status=gameController.getGameStatus();
 		  this.gameFinish.setWidth(SCREEN_WIDTH);
 		  this.gameFinish.setHeight(SCREEN_HEIGTH);
 		  this.controller=gameController;
@@ -63,6 +65,7 @@ public class EndGameView extends Pane{
 			 this.textFinal.setLayoutX((SCREEN_WIDTH/2)-250);
 			 this.textFinal.setLayoutY(180);
 			 this.textFinal.getStyleClass().add("game-title");
+			 this.gameFinish.setOpacity(0.7);
 	        endGame();
 	    }
 
@@ -73,6 +76,7 @@ public class EndGameView extends Pane{
    		this.textFinal.setLayoutX(320);
    	    this.textFinal.setLayoutY(150);
    		this.textFinal.getStyleClass().add("gameover-title");
+   		this.gameFinish.setOpacity(0.7);
    		endGame();
     }
 	
@@ -81,8 +85,12 @@ public class EndGameView extends Pane{
     	this.txtLogin.setPrefSize(500, 100);
     	this.txtLogin.setAlignment(Pos.CENTER);
    		this.txtLogin.setLayoutX((SCREEN_WIDTH/2)-250);
-   		this.txtLogin.setLayoutY(450);
-   		this.txtLogin.getStyleClass().add("game-score");
+   		this.txtLogin.setLayoutY(450);   		
+   		switch(this.status) {
+   		case WIN: this.txtLogin.getStyleClass().add("gamewin-words");break;
+   		case LOST: this.txtLogin.getStyleClass().add("gameover-words");break;
+   		default: break;
+		}
     	this.getChildren().add(gameFinish);
     	insertUsername();
 		this.getChildren().add(textFinal);
