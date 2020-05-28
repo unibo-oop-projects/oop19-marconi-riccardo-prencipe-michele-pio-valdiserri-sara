@@ -167,7 +167,7 @@ public class GameBoard extends Pane {
 	private void setMovePoints() {
 		this.movePoints.getStyleClass().add("game-points");
 		this.movePoints.setLayoutY(94);
-		this.movePoints.setAlignment(Pos.CENTER);
+		this.movePoints.setAlignment(Pos.CENTER_RIGHT);
 		this.movePoints.setPrefSize(100, 70);
 		this.movePoints.setLayoutX(SCREEN_WIDTH/2);
 		this.getChildren().add(this.movePoints);

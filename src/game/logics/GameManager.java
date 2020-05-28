@@ -150,9 +150,8 @@ public class GameManager extends Group implements GameManagerI{
 			for(int y=0; y<gridSize-1; y++){
 		             var thisPos=new Pair<>(x,y);
 		             var opTile=optionalTile(thisPos);
-		             var farthest=findFarthestLocation(thisPos, direction);
-		             var nextPosition = farthest.offset(direction);
-		             if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition) && !(optionalTile(nextPosition).get().isMerged())) {	
+		             var nextPosition = thisPos.offset(direction);
+		             if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {	
 		            	 return true;
 		             }
 			}
