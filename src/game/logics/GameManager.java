@@ -36,6 +36,7 @@ public class GameManager extends Group implements GameManagerI{
 	private int maxValue;
 	private GameManagerI.GameStatus status;
 	private boolean tilesMoved=false;
+	private int mergePossible;
 	
 	public GameManager(int gridSize) { //costruttore per la grandezza della griglia di default 4x4	
 		this.score=0;	
@@ -146,17 +147,18 @@ public class GameManager extends Group implements GameManagerI{
 	}
 	
 	private boolean isDirectionMergePossible(Direction direction){
+		mergePossible=0;
 		for(int x=0; x<gridSize-1; x++){
 			for(int y=0; y<gridSize-1; y++){
 		             var thisPos=new Pair<>(x,y);
 		             var opTile=optionalTile(thisPos);
 		             var nextPosition = thisPos.offset(direction);
 		             if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition)) {	
-		            	 return true;
-		             }
+		            	 mergePossible++;
+	            }
 			}
 		}		
-		return false;
+		return mergePossible!=0;
 	}
 	
 	@Override
