@@ -2,8 +2,6 @@ package test;
 
 import static org.junit.Assert.*;
 
-import java.io.IOException;
-//import java.io.IOException;
 import java.util.Map;
 
 import org.junit.Before;
@@ -18,6 +16,7 @@ public class GameManagerTest extends TestCase{
 
 	private Map<Pair<Integer,Integer>,Tile> grid;
 	private Tile tile1;
+	private boolean testMove;
 	
 	private GameManager gameManagerTest;
 
@@ -26,6 +25,11 @@ public class GameManagerTest extends TestCase{
 		this.gameManagerTest= new GameManager(4);
 		gameManagerTest.initGrid();
 		this.grid=gameManagerTest.getGrid();
+		
+		this.tile1 = Tile.newRandomTile();
+		tile1.setPosition(new Pair<>(1,1));
+		this.grid.put(tile1.getPosition(), tile1);
+		this.testMove=gameManagerTest.getGrid().get(tile1.getPosition()).equals(tile1);
 	}
 	 
 	public boolean initializeGrid(){
@@ -45,9 +49,10 @@ public class GameManagerTest extends TestCase{
 	
 	/*private boolean moveGrid(GameManager gameManager) {
 		return gameManager.getGrid().get(tile1.getPosition()).equals(tile1);
-	}
+	}*/
 	
-	@Test
+
+	/*@Test
 	public void testGameMove() { //throws IOException{
 		GameManager gameManager=new GameManager(4);
 		gameManager.initGrid();
@@ -58,5 +63,21 @@ public class GameManagerTest extends TestCase{
 		//gameManager.setGrid(this.grid);
 		assertTrue(moveGrid(gameManager));
 	}*/
+	
+	
+	private boolean moveGrid() {
+		return testMove;
+	}
+	
+	
+	@Test
+	public void testGameMove(){
+		var test=moveGrid();
+		if (test==true)
+		{
+		assertTrue(test);
+		}
+		assertFalse(test);
+	}
 	
 }
