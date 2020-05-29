@@ -17,6 +17,8 @@ public class GameManagerTest extends TestCase{
 	private Map<Pair<Integer,Integer>,Tile> grid;
 	private Tile tile1;
 	private boolean testMove;
+	private boolean testWin;
+	private boolean testLost;
 	
 	private GameManager gameManagerTest;
 
@@ -30,8 +32,13 @@ public class GameManagerTest extends TestCase{
 		tile1.setPosition(new Pair<>(1,1));
 		this.grid.put(tile1.getPosition(), tile1);
 		this.testMove=gameManagerTest.getGrid().get(tile1.getPosition()).equals(tile1);
+		
+		testWin=gameManagerTest.winControl();
+		testLost=gameManagerTest.lostControl();
+		
 	}
-	 
+	
+	
 	public boolean initializeGrid(){
 		return this.grid != null ? true : false;
 	}
@@ -39,30 +46,11 @@ public class GameManagerTest extends TestCase{
 	@Test
 	public void testGameGrid(){
 		var test=initializeGrid();
-		if(test==true)
-		{
+		if(test==true){
 			assertTrue(test);
 		}
 		assertFalse(test);
 	}
-	
-	
-	/*private boolean moveGrid(GameManager gameManager) {
-		return gameManager.getGrid().get(tile1.getPosition()).equals(tile1);
-	}*/
-	
-
-	/*@Test
-	public void testGameMove() { //throws IOException{
-		GameManager gameManager=new GameManager(4);
-		gameManager.initGrid();
-		this.grid=gameManager.getGrid();
-		this.tile1 = new Tile(2);
-		tile1.setPosition(new Pair<>(1,1));
-		this.grid.put(tile1.getPosition(), tile1);
-		//gameManager.setGrid(this.grid);
-		assertTrue(moveGrid(gameManager));
-	}*/
 	
 	
 	private boolean moveGrid() {
@@ -73,11 +61,28 @@ public class GameManagerTest extends TestCase{
 	@Test
 	public void testGameMove(){
 		var test=moveGrid();
-		if (test==true)
-		{
+		if (test==true){
 		assertTrue(test);
 		}
 		assertFalse(test);
 	}
+
+	@Test
+	public void testWin(){
+	    if(testWin==true) {
+	      assertTrue(testWin);
+	    }
+		assertFalse(testWin);
+		
+	}
 	
+	@Test
+	public void testLost(){
+	    if(testLost==true) {
+	      assertTrue(testLost);
+	    }
+		assertFalse(testLost);
+		
+	}
+
 }
