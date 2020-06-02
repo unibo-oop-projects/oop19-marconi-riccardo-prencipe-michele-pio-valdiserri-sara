@@ -12,6 +12,8 @@ import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+
+import controller.game.GameController;
 import javafx.animation.ParallelTransition;
 import javafx.scene.Group;
 import view.windows.Animations;
@@ -64,18 +66,24 @@ public class GameManager extends Group implements GameManagerI{
 		});
 	}
 	
+	/*cambiare per ripetizione di codice*/
 	@Override
 	public void startGame() {
 		position0=findRandomFreePosition();
-		position1=findRandomFreePosition();
-		
+				
 		tile0 =Tile.newRandomTile();
 		tile1 =Tile.newRandomTile();
 		
         tile0.setPosition(position0);
+        
+        Arrays.asList(tile0).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
+        
+        position1=findRandomFreePosition();
+        
         tile1.setPosition(position1);
         
-        Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
+        Arrays.asList(tile1).stream().filter(Objects::nonNull).forEach(t ->grid.put(t.getPosition(), t));
+        
 	}
 	
 	@Override
@@ -114,7 +122,10 @@ public class GameManager extends Group implements GameManagerI{
 					parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
 		            myScore+=tile.getValue();
 		            this.maxValue=tile.getValue();
-		            mergedToBeRemoved.add(opTile.get());		            
+		            mergedToBeRemoved.add(opTile.get());
+		            if(maxValue==2048) {
+		        		this.status=GameManagerI.GameStatus.WIN;
+		            }
 				}
 				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
 					var tile=opTile.get();
@@ -161,11 +172,6 @@ public class GameManager extends Group implements GameManagerI{
 		return mergePossible!=0;
 	}
 	
-	@Override
-	public boolean winControl() {
-		this.status=GameManagerI.GameStatus.WIN;
-		return this.maxValue == 2048 ?  true : false ;
-	}
 	
 	private Tile merge(int value1, int value2, Pair<Integer, Integer> nextPosition) {
 		var parallelTransition=new ParallelTransition();
@@ -198,13 +204,10 @@ public class GameManager extends Group implements GameManagerI{
     
     @Override
     public Pair<Integer,Integer> findRandomFreePosition() {
-        //mi cerco nella griglia tutte le posizioni in cui non c'è una tile
-    	var freePositions = positions.stream().filter(l -> grid.get(l) == null).collect(Collectors.toList());        
-        //caso in cui la griglia è piena di celle nella move tiles fare il check dead
+    	var freePositions = positions.stream().filter(l -> grid.get(l) == null).collect(Collectors.toList());
         if (freePositions.isEmpty()) {
             return null;
         }        
-        //ritorna una qualsiasi delle posizioni libere
         return freePositions.get(new Random().nextInt(freePositions.size()));
     }
     
@@ -241,5 +244,10 @@ public class GameManager extends Group implements GameManagerI{
 
 	public boolean isTilesMoved() {
 		return tilesMoved;
+	}
+
+	@Override
+	public boolean winControl() {
+		return status==GameManagerI.GameStatus.WIN;
 	}
 }
