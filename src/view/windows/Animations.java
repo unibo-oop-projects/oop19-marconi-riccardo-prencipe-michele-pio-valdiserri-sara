@@ -1,8 +1,10 @@
 package view.windows;
 
 import controller.game.GameController;
+import game.logics.AlternativeTile;
 import game.logics.Pair;
 import game.logics.Tile;
+import javafx.animation.Animation;
 import javafx.animation.Interpolator;
 import javafx.animation.ScaleTransition;
 import javafx.animation.SequentialTransition;
@@ -13,6 +15,9 @@ public class Animations {
 	private static final Duration MOVE_TILE = Duration.millis(100);
 	private static final Duration SPAWN_TILE = Duration.millis(125);
 	private static final Duration MERGING_TILE = Duration.millis(105);
+	private static final Duration SPAWN_ALTERNATIVE=Duration.millis(150);
+	private static final Duration DEAD_TILE=Duration.millis(1500);
+	
 	
 
     public ScaleTransition spawnTileAnimation(Tile tile) {
@@ -58,5 +63,44 @@ public class Animations {
         return new SequentialTransition(scale0, scale1);
     }
 
+    public ScaleTransition spawnAlternativeTileAnimation(AlternativeTile tile) {
+        System.out.println("prova spawn");
+    	final var scaleTransition = new ScaleTransition(SPAWN_ALTERNATIVE, tile);
+        scaleTransition.setFromX(0.0);
+        scaleTransition.setFromY(0.0);
+    	
+    	scaleTransition.setToX(1.0);
+        scaleTransition.setToY(1.0);
+        
+        scaleTransition.setInterpolator(Interpolator.EASE_OUT); 
+        
+        return scaleTransition;
+    }
 
+	public ScaleTransition deadTileAnimation(Tile tile) {
+		final var scaleTransition = new ScaleTransition(DEAD_TILE, tile);
+        scaleTransition.setFromX(1.0);
+        scaleTransition.setFromY(1.0);
+    	
+    	scaleTransition.setToX(0.0);
+        scaleTransition.setToY(0.0);
+        
+        scaleTransition.setInterpolator(Interpolator.EASE_OUT); 
+        
+        return scaleTransition;
+    }
+	
+	public SequentialTransition mergingAnimation(Tile tile) {
+        final var scale0 = new ScaleTransition(MERGING_TILE, tile);
+        scale0.setToX(1.2);
+        scale0.setToY(1.2);
+        scale0.setInterpolator(Interpolator.EASE_IN);
+
+        final var scale1 = new ScaleTransition(MERGING_TILE, tile);
+        scale1.setToX(1.0);
+        scale1.setToY(1.0);
+        scale1.setInterpolator(Interpolator.EASE_OUT);
+
+        return new SequentialTransition(scale0, scale1);
+    }
 }

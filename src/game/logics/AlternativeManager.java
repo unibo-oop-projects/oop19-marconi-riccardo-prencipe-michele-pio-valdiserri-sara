@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import javafx.animation.ParallelTransition;
+import view.windows.Animations;
 
 public class AlternativeManager extends GameManager{
 
@@ -15,6 +16,7 @@ public class AlternativeManager extends GameManager{
 	private List<Integer> traversalY;
 	private int size;
 	private int value;
+	private Animations animation=new Animations();
 	
 	public AlternativeManager(int gridSize) {
 		super(gridSize);
@@ -41,12 +43,13 @@ public class AlternativeManager extends GameManager{
 		   var parallelTransition=new ParallelTransition();
 		   alternativeTile.setPosition(randomPosition);
 		   positions.remove(randomPosition);
+		   parallelTransition.getChildren().add(animation.spawnAlternativeTileAnimation(alternativeTile));
 		   alternativeTilesGrid.put(randomPosition,alternativeTile);
-		   //parallelTransition.getChildren().add(animation.spawnTileAnimation(alternativeTile));
 		   parallelTransition.play();
 	}
 	
 	public void controlAlternativePos() {
+		var parallelTransition=new ParallelTransition();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
 				var pos= new Pair<Integer,Integer>(x,y);
@@ -54,7 +57,8 @@ public class AlternativeManager extends GameManager{
 					this.value=grid.get(pos).getValue()*alternativeTilesGrid.get(pos).getValue();
 					switch (this.value) {
 					case 0: 
-						grid.replace(pos, null);				
+						parallelTransition.getChildren().add(animation.deadTileAnimation(grid.get(pos)));	
+						parallelTransition.play();
 						break;
 					default: 
 						var tile = new Tile(this.value);
@@ -63,12 +67,19 @@ public class AlternativeManager extends GameManager{
 						myScore=myScore+this.value;
 						break;
 					}
+					parallelTransition.setOnFinished(e->{
+						grid.replace(pos, null);
+					});
 					alternativeTilesGrid.remove(pos);
 					positions.add(pos);
 				}				
 			});
 		});
+		
 	}
+	
+	
+	
 	
 	public Map<Pair<Integer,Integer>,AlternativeTile> getAlternativeGrid(){
 		return this.alternativeTilesGrid;		

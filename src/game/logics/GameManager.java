@@ -179,8 +179,8 @@ public class GameManager extends Group implements GameManagerI{
         return tile;
 	}
 	
-	//aggiungo il push
-	private boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition) {
+	@Override
+	public boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition) {
 		var first= optionalTile(thisPos).get();
 		var second=optionalTile(nextPosition).get();
 		return first.getValue()==second.getValue();

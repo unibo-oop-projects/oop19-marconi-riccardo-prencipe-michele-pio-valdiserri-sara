@@ -27,6 +27,8 @@ public interface GameManagerI {
 	Pair<Integer, Integer> findRandomFreePosition();
 
 	void quitGame();
+	
+	boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition);
 
 	boolean winControl();
 
