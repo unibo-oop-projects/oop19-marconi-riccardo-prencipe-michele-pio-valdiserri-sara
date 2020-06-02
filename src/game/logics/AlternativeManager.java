@@ -58,6 +58,7 @@ public class AlternativeManager extends GameManager{
 					this.value=grid.get(pos).getValue()*alternativeTilesGrid.get(pos).getValue();
 					switch (this.value) {
 					case 0: 
+						positions.add(pos);
 						parallelTransition.getChildren().add(animation.deadTileAnimation(grid.get(pos)));						
 						parallelTransition.play();
 						parallelTransition.setOnFinished(e->{
@@ -74,7 +75,6 @@ public class AlternativeManager extends GameManager{
 						break;
 					}
 					alternativeTilesGrid.remove(pos);
-					positions.add(pos);
 				}				
 			});
 		});
