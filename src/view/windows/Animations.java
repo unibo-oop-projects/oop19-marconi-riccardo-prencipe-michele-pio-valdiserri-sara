@@ -16,7 +16,7 @@ public class Animations {
 	private static final Duration SPAWN_TILE = Duration.millis(125);
 	private static final Duration MERGING_TILE = Duration.millis(105);
 	private static final Duration SPAWN_ALTERNATIVE=Duration.millis(150);
-	private static final Duration DEAD_TILE=Duration.millis(500);
+	private static final Duration DEAD_TILE=Duration.millis(300);
 	
 	
 

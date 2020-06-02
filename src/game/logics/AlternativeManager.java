@@ -60,7 +60,9 @@ public class AlternativeManager extends GameManager{
 					case 0: 
 						parallelTransition.getChildren().add(animation.deadTileAnimation(grid.get(pos)));						
 						parallelTransition.play();
-						grid.replace(pos, null);
+						parallelTransition.setOnFinished(e->{
+							grid.replace(pos, null);
+						});
 						break;
 					default:						
 						var tile = new Tile(this.value);
@@ -70,7 +72,7 @@ public class AlternativeManager extends GameManager{
 						mergingTransition.getChildren().add(animation.mergingAnimation(tile));
 						mergingTransition.play();
 						break;
-					}					
+					}
 					alternativeTilesGrid.remove(pos);
 					positions.add(pos);
 				}				
