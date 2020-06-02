@@ -50,6 +50,7 @@ public class AlternativeManager extends GameManager{
 	
 	public void controlAlternativePos() {
 		var parallelTransition=new ParallelTransition();
+		var mergingTransition=new ParallelTransition();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
 				var pos= new Pair<Integer,Integer>(x,y);
@@ -57,19 +58,19 @@ public class AlternativeManager extends GameManager{
 					this.value=grid.get(pos).getValue()*alternativeTilesGrid.get(pos).getValue();
 					switch (this.value) {
 					case 0: 
-						parallelTransition.getChildren().add(animation.deadTileAnimation(grid.get(pos)));	
+						parallelTransition.getChildren().add(animation.deadTileAnimation(grid.get(pos)));						
 						parallelTransition.play();
+						grid.replace(pos, null);
 						break;
-					default: 
+					default:						
 						var tile = new Tile(this.value);
 						tile.setPosition(pos);
 						grid.replace(pos, tile);
 						myScore=myScore+this.value;
+						mergingTransition.getChildren().add(animation.mergingAnimation(tile));
+						mergingTransition.play();
 						break;
-					}
-					parallelTransition.setOnFinished(e->{
-						grid.replace(pos, null);
-					});
+					}					
 					alternativeTilesGrid.remove(pos);
 					positions.add(pos);
 				}				

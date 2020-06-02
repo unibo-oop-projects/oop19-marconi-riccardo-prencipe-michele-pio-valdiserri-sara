@@ -16,7 +16,7 @@ public class Animations {
 	private static final Duration SPAWN_TILE = Duration.millis(125);
 	private static final Duration MERGING_TILE = Duration.millis(105);
 	private static final Duration SPAWN_ALTERNATIVE=Duration.millis(150);
-	private static final Duration DEAD_TILE=Duration.millis(1500);
+	private static final Duration DEAD_TILE=Duration.millis(500);
 	
 	
 
@@ -32,10 +32,10 @@ public class Animations {
     	TranslateTransition t = new TranslateTransition(MOVE_TILE, tile);
     	
     	int tileLayoutX=(int) (tile.getLayoutX()-GameController.getWidthDim());
-		int newPosLayoutX=newPosition.getX()*(GameController.getSquareSize()+GameController.getWidthDim()*2);
+		int newPosLayoutX=newPosition.getX()*(GameController.getSquareSize()+GameController.getWidthDim()*2-1);
 		
 		int tileLayoutY=(int) (tile.getLayoutY()-GameController.getWidthDim());
-		int newPosLayoutY=newPosition.getY()*(GameController.getSquareSize()+GameController.getWidthDim()*2);
+		int newPosLayoutY=newPosition.getY()*(GameController.getSquareSize()+GameController.getWidthDim()*2-1);
 		
 		t.setInterpolator(Interpolator.EASE_IN);
 		t.setFromX(tileLayoutX-newPosLayoutX);  // da cambiare 
@@ -91,7 +91,7 @@ public class Animations {
     }
 	
 	public SequentialTransition x2Animation(Tile tile) {
-        final var scale0 = new ScaleTransition(MERGING_TILE, tile);
+        final var scale0 = new ScaleTransition(MERGING_TILE, tile);        
         scale0.setToX(1.2);
         scale0.setToY(1.2);
         scale0.setInterpolator(Interpolator.EASE_IN);
