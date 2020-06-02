@@ -90,7 +90,7 @@ public class Animations {
         return scaleTransition;
     }
 	
-	public SequentialTransition mergingAnimation(Tile tile) {
+	public SequentialTransition x2Animation(Tile tile) {
         final var scale0 = new ScaleTransition(MERGING_TILE, tile);
         scale0.setToX(1.2);
         scale0.setToY(1.2);
