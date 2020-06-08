@@ -16,7 +16,7 @@ import java.util.stream.IntStream;
 import controller.game.GameController;
 import javafx.animation.ParallelTransition;
 import javafx.scene.Group;
-import view.windows.Animations;
+import view.utils.Animations;
 
 public class GameManager extends Group implements GameManagerI{
 	

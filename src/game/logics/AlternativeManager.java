@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import javafx.animation.ParallelTransition;
-import view.windows.Animations;
+import view.utils.Animations;
 
 public class AlternativeManager extends GameManager{
 
@@ -42,7 +42,6 @@ public class AlternativeManager extends GameManager{
 		   this.alternativeTile = new AlternativeTile(value,randomPosition);		   
 		   var parallelTransition=new ParallelTransition();
 		   alternativeTile.setPosition(randomPosition);
-		   positions.remove(randomPosition);
 		   parallelTransition.getChildren().add(animation.spawnAlternativeTileAnimation(alternativeTile));
 		   alternativeTilesGrid.put(randomPosition,alternativeTile);
 		   parallelTransition.play();
@@ -58,12 +57,8 @@ public class AlternativeManager extends GameManager{
 					this.value=grid.get(pos).getValue()*alternativeTilesGrid.get(pos).getValue();
 					switch (this.value) {
 					case 0: 
-						positions.add(pos);
-						parallelTransition.getChildren().add(animation.deadTileAnimation(grid.get(pos)));						
-						parallelTransition.play();
-						parallelTransition.setOnFinished(e->{
-							grid.replace(pos, null);
-						});
+						parallelTransition.getChildren().add(animation.deadTileAnimation(grid.get(pos)));
+						
 						break;
 					default:						
 						var tile = new Tile(this.value);
@@ -74,14 +69,18 @@ public class AlternativeManager extends GameManager{
 						mergingTransition.play();
 						break;
 					}
+					if(parallelTransition.getChildren().size()>0) {
+						parallelTransition.setOnFinished(e->{
+							grid.replace(pos, null);
+						});
+					}
+					parallelTransition.play();
 					alternativeTilesGrid.remove(pos);
 				}				
 			});
 		});
 		
-	}
-	
-	
+	}	
 	
 	
 	public Map<Pair<Integer,Integer>,AlternativeTile> getAlternativeGrid(){

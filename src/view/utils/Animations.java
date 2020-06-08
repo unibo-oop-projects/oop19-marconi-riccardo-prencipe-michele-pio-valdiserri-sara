@@ -1,4 +1,4 @@
-package view.windows;
+package view.utils;
 
 import controller.game.GameController;
 import game.logics.AlternativeTile;

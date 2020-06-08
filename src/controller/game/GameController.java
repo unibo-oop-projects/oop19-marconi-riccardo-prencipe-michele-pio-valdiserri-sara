@@ -106,7 +106,7 @@ public class GameController extends Pane {
 				if(gameManager.isTilesMoved()) {
 					this.turn=this.turn+1;
 					if((position!=null) && (this.turn % 5 != 0) && gameManager.isTilesMoved()) { 
-						gameManager.addNewTile(position);
+							 gameManager.addNewTile(position);							 
 					}
 					else if (position!=null &&gameManager.isTilesMoved()) {
 						if(tileTurn%2==0) {
