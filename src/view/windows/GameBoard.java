@@ -3,7 +3,6 @@ import game.logics.Tile;
 import java.io.IOException;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 import controller.game.GameController;
 import game.logics.AlternativeTile;
 import game.logics.Game2048;
@@ -47,6 +46,8 @@ public class GameBoard extends Pane {
 	private VBox vBox;
 	private Button turnBack;
 	private Button reset;
+	private AlternativeTileView alternativeTileV;
+	private TileView tileV;
 	private static int gridSize;
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
@@ -108,8 +109,7 @@ public class GameBoard extends Pane {
 	this.timeLabel.setText("00:00");
 	timegroup.getChildren().add(time);
 	timegroup.getChildren().add(timeLabel);
-	this.getChildren().add(timegroup);
-		
+	this.getChildren().add(timegroup);		
 	}
 
 	//this method set buttons "Turn Back" and "Reset".
@@ -148,7 +148,6 @@ public class GameBoard extends Pane {
 				root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
 		        this.getChildren().add(root);		        
 			} catch (IOException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
         }
@@ -157,7 +156,6 @@ public class GameBoard extends Pane {
 				root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
 		        this.getChildren().add(root);
 			} catch (IOException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
         }
@@ -277,10 +275,10 @@ public class GameBoard extends Pane {
         double layoutX = tile.getPosition().getX()* cellSize + width;
         double layoutY = tile.getPosition().getY()* cellSize + width;
         final int squareSize = GameController.getSquareSize();
-        TileView lbl=new TileView(tile,squareSize,gridSize);		
-		lbl.setLayoutX(layoutX);
-		lbl.setLayoutY(layoutY);
-        gridGroup.getChildren().add(lbl);
+        this.tileV=new TileView(tile,squareSize,gridSize);		
+        this.tileV.setLayoutX(layoutX);
+        this.tileV.setLayoutY(layoutY);
+        this.gridGroup.getChildren().add(tileV);
     }
 	
 	//this method update the score
@@ -326,11 +324,6 @@ public class GameBoard extends Pane {
 		grid.values().stream().filter(Objects::nonNull).forEach(t->this.addTile(t));
 	}
 	
-	//this method removes the tiles in the grid
-	public void removeTiles(Set<Tile> mergedToBeRemoved) {
-		this.gridGroup.getChildren().removeAll(mergedToBeRemoved);
-	}
-	
 	public void updateGridAlternative(Map<Pair<Integer,Integer>,Tile> tiles, Map<Pair<Integer,Integer>,AlternativeTile> alternativeTiles) {
 		this.gridGroup.getChildren().clear();
 		createGrid();
@@ -341,19 +334,10 @@ public class GameBoard extends Pane {
 	private void addAlternativeTiles(AlternativeTile t) {
         double layoutX = t.getPosition().getX()* cellSize + width;
         double layoutY = t.getPosition().getY()* cellSize + width;
-        Label at=new Label();
-        int value=t.getValue();
-        at.setMinSize(90,90);
-        at.setMaxSize(90, 90);
-        at.setPrefSize(90, 90);
-        at.setAlignment(Pos.CENTER);
-		switch(value) {
-			case 0: at.getStyleClass().addAll("game-label", "game-blacktile"); at.setText("x0");break;
-			case 2: at.getStyleClass().addAll("game-label", "game-greentile"); at.setText("x2");break;
-		}
-        at.setLayoutX(layoutX);
-        at.setLayoutY(layoutY);        
-        gridGroup.getChildren().add(at);
+        this.alternativeTileV=new AlternativeTileView(t);        
+        this.alternativeTileV.setLayoutX(layoutX);
+        this.alternativeTileV.setLayoutY(layoutY);        
+        this.gridGroup.getChildren().add(alternativeTileV);
 	}
 	
 }
