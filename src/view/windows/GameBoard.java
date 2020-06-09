@@ -275,19 +275,11 @@ public class GameBoard extends Pane {
 	//this method add a tile in the grid
 	public void addTile(Tile tile){
         double layoutX = tile.getPosition().getX()* cellSize + width;
-        double layoutY = tile.getPosition().getY()* cellSize + width;  
-        Label lbl=new Label();
+        double layoutY = tile.getPosition().getY()* cellSize + width;
         final int squareSize = GameController.getSquareSize();
-		int gridSize=GameController.getGridDim();
-        lbl.setMinSize(squareSize, squareSize);
-        lbl.setMaxSize(squareSize, squareSize);
-        lbl.setPrefSize(squareSize, squareSize);
-        lbl.setAlignment(Pos.CENTER);
-		int value=tile.getValue();
-		lbl.setText(Integer.toString(value));
+        TileView lbl=new TileView(tile,squareSize,gridSize);		
 		lbl.setLayoutX(layoutX);
 		lbl.setLayoutY(layoutY);
-		lbl.getStyleClass().addAll("game-label", "game-tile-" + value + "-" + gridSize);
         gridGroup.getChildren().add(lbl);
     }
 	
