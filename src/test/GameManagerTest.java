@@ -2,87 +2,63 @@ package test;
 
 import static org.junit.Assert.*;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import org.junit.Before;
 import org.junit.Test;
 
+import game.logics.Direction;
 import game.logics.GameManager;
 import game.logics.Pair;
 import game.logics.Tile;
+import javafx.scene.Node;
 import junit.framework.TestCase;
 
 public class GameManagerTest extends TestCase{
 
-	private Map<Pair<Integer,Integer>,Tile> grid;
+	private Map<Pair<Integer,Integer>,Tile> grid=new HashMap<>();
 	private Tile tile1=new Tile(2);
-	private boolean testMove;
-	private boolean testWin;
-	private boolean testLost;
+	GameManager gm=new GameManager(4);
 	
-	private GameManager gameManagerTest;
-
-	@Before
-	 public void createGrid(){
-		this.gameManagerTest= new GameManager(4);
-		gameManagerTest.initGrid();
-		this.grid=gameManagerTest.getGrid();
-		
-		this.tile1 = Tile.newRandomTile();
-		tile1.setPosition(new Pair<>(1,1));
-		this.grid.put(tile1.getPosition(), tile1);
-		this.testMove=gameManagerTest.getGrid().get(tile1.getPosition()).equals(tile1);
-		
-		testWin=gameManagerTest.winControl();
-		testLost=gameManagerTest.lostControl();
-		
-	}
-	
-	
-	public boolean initializeGrid(){
-		return this.grid != null ? true : false;
-	}
-	 
 	@Test
-	public void testGameGrid(){
-		var test=initializeGrid();
-		if(test==true){
-			assertTrue(test);
+	public void testInitializeBoardProducesTwoTiles() throws Exception {
+	 grid=gm.getGrid();
+     gm.initGrid();
+
+     int numOfTilesFound = 0;
+     for (int i = 0; i <4; i++){
+    	 for(int j=0;j<4;j++) {
+    		 if(grid.get(new Pair<>(j,i))!=null) {
+    			 numOfTilesFound++;
+    		 }
+    	 }
+     }
+     
+     assertEquals(2, numOfTilesFound);
+
+     }
+	
+	@Test
+	public void testMove() throws Exception{
+		gm.moveTiles(Direction.UP);
+		gm.moveTiles(Direction.LEFT);
+		grid=gm.getGrid();		
+		boolean opt=false;
+		if(grid.get(new Pair<>(0,0))!=null) {
+			opt=true;
 		}
-		assertFalse(test);
-	}
-	
-	
-	private boolean moveGrid() {
-		return testMove;
-	}
-	
-	
-	@Test
-	public void testGameMove(){
-		var test=moveGrid();
-		if (test==true){
-		assertTrue(test);
+		//assertTrue(opt);
+		gm.moveTiles(Direction.RIGHT);
+		gm.moveTiles(Direction.DOWN);
+		grid=gm.getGrid();
+		boolean opt1=false;
+		if(grid.get(new Pair<>(0,0))!=null) {
+			opt1=true;
 		}
-		assertFalse(test);
-	}
-
-	@Test
-	public void testWin(){
-	    if(testWin==true) {
-	      assertTrue(testWin);
-	    }
-		assertFalse(testWin);
+		assertTrue(opt1);
 		
 	}
 	
-	@Test
-	public void testLost(){
-	    if(testLost==true) {
-	      assertTrue(testLost);
-	    }
-		assertFalse(testLost);
-		
-	}
-
+	
 }
