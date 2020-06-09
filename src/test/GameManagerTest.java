@@ -69,9 +69,7 @@ public class GameManagerTest extends TestCase{
 	
 	@Test
 	public void testMerge() throws Exception{
-		grid=gm.getGrid();
-	    gm.initGrid();
-	    
+		//TODO	    
 	}
 	
 	
