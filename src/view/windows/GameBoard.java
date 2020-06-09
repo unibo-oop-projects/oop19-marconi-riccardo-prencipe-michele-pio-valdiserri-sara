@@ -348,10 +348,20 @@ public class GameBoard extends Pane {
 
 	private void addAlternativeTiles(AlternativeTile t) {
         double layoutX = t.getPosition().getX()* cellSize + width;
-        double layoutY = t.getPosition().getY()* cellSize + width;        
-        t.setLayoutX(layoutX);
-        t.setLayoutY(layoutY);        
-        gridGroup.getChildren().add(t);
+        double layoutY = t.getPosition().getY()* cellSize + width;
+        Label at=new Label();
+        int value=t.getValue();
+        at.setMinSize(90,90);
+        at.setMaxSize(90, 90);
+        at.setPrefSize(90, 90);
+        at.setAlignment(Pos.CENTER);
+		switch(value) {
+			case 0: at.getStyleClass().addAll("game-label", "game-blacktile"); at.setText("x0");break;
+			case 2: at.getStyleClass().addAll("game-label", "game-greentile"); at.setText("x2");break;
+		}
+        at.setLayoutX(layoutX);
+        at.setLayoutY(layoutY);        
+        gridGroup.getChildren().add(at);
 	}
 	
 }

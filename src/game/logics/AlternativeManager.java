@@ -40,16 +40,16 @@ public class AlternativeManager extends GameManager{
 	
 	public void addAlternativeTile(int value, Pair<Integer, Integer> randomPosition) {
 		   this.alternativeTile = new AlternativeTile(value,randomPosition);		   
-		   var parallelTransition=new ParallelTransition();
+		   //var parallelTransition=new ParallelTransition();
 		   alternativeTile.setPosition(randomPosition);
-		   parallelTransition.getChildren().add(animation.spawnAlternativeTileAnimation(alternativeTile));
+		   //parallelTransition.getChildren().add(animation.spawnAlternativeTileAnimation(alternativeTile));
 		   alternativeTilesGrid.put(randomPosition,alternativeTile);
-		   parallelTransition.play();
+		   //parallelTransition.play();
 	}
 	
 	public void controlAlternativePos() {
-		var parallelTransition=new ParallelTransition();
-		var mergingTransition=new ParallelTransition();
+		//var parallelTransition=new ParallelTransition();
+		//var mergingTransition=new ParallelTransition();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
 				var pos= new Pair<Integer,Integer>(x,y);
@@ -57,24 +57,23 @@ public class AlternativeManager extends GameManager{
 					this.value=grid.get(pos).getValue()*alternativeTilesGrid.get(pos).getValue();
 					switch (this.value) {
 					case 0: 
-						parallelTransition.getChildren().add(animation.deadTileAnimation(grid.get(pos)));
-						
+						//parallelTransition.getChildren().add(animation.deadTileAnimation(grid.get(pos)));
+						grid.replace(pos, null);
 						break;
 					default:						
 						var tile = new Tile(this.value);
 						tile.setPosition(pos);
 						grid.replace(pos, tile);
 						myScore=myScore+this.value;
-						mergingTransition.getChildren().add(animation.mergingAnimation(tile));
-						mergingTransition.play();
+						//mergingTransition.getChildren().add(animation.mergingAnimation(tile));
+						//mergingTransition.play();
 						break;
 					}
-					if(parallelTransition.getChildren().size()>0) {
-						parallelTransition.setOnFinished(e->{
-							grid.replace(pos, null);
-						});
-					}
-					parallelTransition.play();
+					//if(parallelTransition.getChildren().size()>0) {
+						//parallelTransition.setOnFinished(e->{
+						//});
+					//}
+					//parallelTransition.play();
 					alternativeTilesGrid.remove(pos);
 				}				
 			});

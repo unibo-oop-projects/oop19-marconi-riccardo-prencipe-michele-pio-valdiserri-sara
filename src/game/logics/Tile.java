@@ -13,7 +13,7 @@ import javafx.scene.control.Label;
  *
  */
 
-public class Tile implements TileI{
+public class Tile extends Label implements TileI{
 	
 	private final int value;
 	private Pair<Integer,Integer> position;

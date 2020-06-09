@@ -3,7 +3,7 @@ package game.logics;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 
-public class AlternativeTile extends Label implements AlternativeTileI{
+public class AlternativeTile implements AlternativeTileI{
 	
 	private int value;
 	private Pair<Integer,Integer> position;
@@ -12,14 +12,7 @@ public class AlternativeTile extends Label implements AlternativeTileI{
 	public AlternativeTile(int valueI, Pair<Integer,Integer> positionI){
 		this.value = valueI;
 		this.position= positionI;
-        setMinSize(squareSize, squareSize);
-        setMaxSize(squareSize, squareSize);
-        setPrefSize(squareSize, squareSize);
-        setAlignment(Pos.CENTER);
-		switch(value) {
-			case 0: getStyleClass().addAll("game-label", "game-blacktile"); this.setText("x0");break;
-			case 2: getStyleClass().addAll("game-label", "game-greentile"); this.setText("x2");break;
-		}
+        
 	}
 	
 	@Override

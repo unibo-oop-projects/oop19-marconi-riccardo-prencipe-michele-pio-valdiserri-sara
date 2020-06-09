@@ -15,7 +15,7 @@ import junit.framework.TestCase;
 public class GameManagerTest extends TestCase{
 
 	private Map<Pair<Integer,Integer>,Tile> grid;
-	private Tile tile1;
+	private Tile tile1=new Tile(2);
 	private boolean testMove;
 	private boolean testWin;
 	private boolean testLost;
