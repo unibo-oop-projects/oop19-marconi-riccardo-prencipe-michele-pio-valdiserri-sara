@@ -13,7 +13,7 @@ import javafx.scene.control.Label;
  *
  */
 
-public class Tile extends Label implements TileI{
+public class Tile implements TileI{
 	
 	private final int value;
 	private Pair<Integer,Integer> position;
@@ -21,15 +21,16 @@ public class Tile extends Label implements TileI{
 	
 	public Tile(int value){
 		this.position = null;
-		final int squareSize = GameController.getSquareSize();
-		int gridSize=GameController.getGridDim();
-        setMinSize(squareSize, squareSize);
+		/*final int squareSize = GameController.getSquareSize();
+		int gridSize=GameController.getGridDim();*/
+        /*setMinSize(squareSize, squareSize);
         setMaxSize(squareSize, squareSize);
         setPrefSize(squareSize, squareSize);
-        setAlignment(Pos.CENTER);
+        setAlignment(Pos.CENTER);*/
 		this.value=value;
+		/*
 		setText(Integer.toString(value));
-		getStyleClass().addAll("game-label", "game-tile-" + value + "-" + gridSize);		
+		getStyleClass().addAll("game-label", "game-tile-" + value + "-" + gridSize);*/		
 	}
 	
 	static Tile empty() {

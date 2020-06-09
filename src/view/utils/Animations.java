@@ -21,15 +21,16 @@ public class Animations {
 	
 
     public ScaleTransition spawnTileAnimation(Tile tile) {
-        final var scaleTransition = new ScaleTransition(SPAWN_TILE, tile);
+        /*final var scaleTransition = new ScaleTransition(SPAWN_TILE, tile);
         scaleTransition.setToX(1.0);
         scaleTransition.setToY(1.0);
         scaleTransition.setInterpolator(Interpolator.EASE_OUT);       
-        return scaleTransition;
+        return scaleTransition;*/
+    	return null;
     }
     
     public TranslateTransition slidingAnimation(Tile tile, Pair<Integer,Integer> newPosition) {
-    	TranslateTransition t = new TranslateTransition(MOVE_TILE, tile);
+    	/*TranslateTransition t = new TranslateTransition(MOVE_TILE, tile);
     	
     	int tileLayoutX=(int) (tile.getLayoutX()-GameController.getWidthDim());
 		int newPosLayoutX=newPosition.getX()*(GameController.getSquareSize()+GameController.getWidthDim()*2-1);
@@ -46,11 +47,12 @@ public class Animations {
     	t.setToX(0);
     	t.setToY(0);
     	
-    	return t;
+    	return t;*/
+    	return null;
     }
 
     public SequentialTransition mergingAnimation(Tile tile) {
-        final var scale0 = new ScaleTransition(MERGING_TILE, tile);
+        /*final var scale0 = new ScaleTransition(MERGING_TILE, tile);
         scale0.setToX(1.2);
         scale0.setToY(1.2);
         scale0.setInterpolator(Interpolator.EASE_IN);
@@ -60,11 +62,12 @@ public class Animations {
         scale1.setToY(1.0);
         scale1.setInterpolator(Interpolator.EASE_OUT);
 
-        return new SequentialTransition(scale0, scale1);
+        return new SequentialTransition(scale0, scale1);*/
+    	return null;
     }
 
     public ScaleTransition spawnAlternativeTileAnimation(AlternativeTile tile) {
-        System.out.println("prova spawn");
+        /*System.out.println("prova spawn");
     	final var scaleTransition = new ScaleTransition(SPAWN_ALTERNATIVE, tile);
         scaleTransition.setFromX(0.0);
         scaleTransition.setFromY(0.0);
@@ -74,11 +77,12 @@ public class Animations {
         
         scaleTransition.setInterpolator(Interpolator.EASE_OUT); 
         
-        return scaleTransition;
+        return scaleTransition;*/
+    	return null;
     }
 
 	public ScaleTransition deadTileAnimation(Tile tile) {
-		final var scaleTransition = new ScaleTransition(DEAD_TILE, tile);
+		/*final var scaleTransition = new ScaleTransition(DEAD_TILE, tile);
         scaleTransition.setFromX(1.0);
         scaleTransition.setFromY(1.0);
     	
@@ -87,11 +91,12 @@ public class Animations {
         
         scaleTransition.setInterpolator(Interpolator.EASE_OUT); 
         
-        return scaleTransition;
+        return scaleTransition;*/
+		return null;
     }
 	
 	public SequentialTransition x2Animation(Tile tile) {
-        final var scale0 = new ScaleTransition(MERGING_TILE, tile);        
+        /*final var scale0 = new ScaleTransition(MERGING_TILE, tile);        
         scale0.setToX(1.2);
         scale0.setToY(1.2);
         scale0.setInterpolator(Interpolator.EASE_IN);
@@ -101,6 +106,7 @@ public class Animations {
         scale1.setToY(1.0);
         scale1.setInterpolator(Interpolator.EASE_OUT);
 
-        return new SequentialTransition(scale0, scale1);
+        return new SequentialTransition(scale0, scale1);*/
+		return null;
     }
 }

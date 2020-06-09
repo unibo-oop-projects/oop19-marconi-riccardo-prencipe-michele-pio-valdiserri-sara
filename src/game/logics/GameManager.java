@@ -89,13 +89,11 @@ public class GameManager extends Group implements GameManagerI{
 	@Override
 	public void addNewTile(Pair<Integer,Integer> randomPosition){	   
 	   var tile=Tile.newRandomTile();
-	   var parallelTransition=new ParallelTransition();
+	   //var parallelTransition=new ParallelTransition();
 	   tile.setPosition(randomPosition);
-	   tile.setScaleX(0);
-	   tile.setScaleY(0);
 	   grid.put(randomPosition,tile);
-	   parallelTransition.getChildren().add(animation.spawnTileAnimation(tile));
-	   parallelTransition.play();
+	   //parallelTransition.getChildren().add(animation.spawnTileAnimation(tile));
+	   //parallelTransition.play();
 	}
 	
 	private void sortGrid(Direction direction) {
@@ -109,7 +107,7 @@ public class GameManager extends Group implements GameManagerI{
 		sortGrid(direction);
 		mergedToBeRemoved.clear();
 		tilesMoved=false;
-		var parallelTransition=new ParallelTransition();
+		//var parallelTransition=new ParallelTransition();
 		traversalX.forEach(x->{
 			traversalY.forEach(y->{
 				var thisPos=new Pair<>(x,y);
@@ -119,7 +117,7 @@ public class GameManager extends Group implements GameManagerI{
 				if(optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos,nextPosition) && !(optionalTile(nextPosition).get().isMerged())) {					
 					Tile tile=merge(opTile.get().getValue(),optionalTile(thisPos).get().getValue(),nextPosition);
 		            grid.replace(thisPos, null);   
-					parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
+					//parallelTransition.getChildren().add(animation.slidingAnimation(opTile.get(), farthest));
 		            myScore+=tile.getValue();
 		            this.maxValue=tile.getValue();
 		            mergedToBeRemoved.add(opTile.get());
@@ -129,21 +127,21 @@ public class GameManager extends Group implements GameManagerI{
 				}
 				else if(opTile.isPresent() && !farthest.equals(thisPos)) {
 					var tile=opTile.get();
-					parallelTransition.getChildren().add(animation.slidingAnimation(tile,farthest));
+					//parallelTransition.getChildren().add(animation.slidingAnimation(tile,farthest));
 					grid.put(farthest,tile);
 					grid.replace(thisPos,null);					
 					tile.setPosition(farthest);					
 				}
 			});
 		});
-		if(parallelTransition.getChildren().size()>0) {
+		//if(parallelTransition.getChildren().size()>0) {
 			tilesMoved=true;
-			parallelTransition.setOnFinished(e->{
+			//parallelTransition.setOnFinished(e->{
 				grid.values().stream().filter(Objects::nonNull).forEach(t->t.setMerged(false));
-			});
-			parallelTransition.play();
+			//});
+			//parallelTransition.play();
 			 
-		}
+		//}
 	}	
 	
 	@Override
@@ -174,14 +172,14 @@ public class GameManager extends Group implements GameManagerI{
 	
 	
 	private Tile merge(int value1, int value2, Pair<Integer, Integer> nextPosition) {
-		var parallelTransition=new ParallelTransition();
+		//var parallelTransition=new ParallelTransition();
 		Tile tile= new Tile(value1+value2);
 		tile.setMerged(true);
 		grid.put(nextPosition, tile);
         tile.setPosition(nextPosition);
         this.score+=tile.getValue();
-        parallelTransition.getChildren().add(animation.mergingAnimation(tile));
-        parallelTransition.play();
+        //parallelTransition.getChildren().add(animation.mergingAnimation(tile));
+        //parallelTransition.play();
         return tile;
 	}
 	
