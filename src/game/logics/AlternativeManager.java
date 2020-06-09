@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-import javafx.animation.ParallelTransition;
-import view.utils.Animations;
+/*import javafx.animation.ParallelTransition;
+import view.utils.Animations;*/
 
 public class AlternativeManager extends GameManager{
 
@@ -16,7 +16,7 @@ public class AlternativeManager extends GameManager{
 	private List<Integer> traversalY;
 	private int size;
 	private int value;
-	private Animations animation=new Animations();
+	//private Animations animation=new Animations();
 	
 	public AlternativeManager(int gridSize) {
 		super(gridSize);
@@ -80,7 +80,6 @@ public class AlternativeManager extends GameManager{
 		});
 		
 	}	
-	
 	
 	public Map<Pair<Integer,Integer>,AlternativeTile> getAlternativeGrid(){
 		return this.alternativeTilesGrid;		
