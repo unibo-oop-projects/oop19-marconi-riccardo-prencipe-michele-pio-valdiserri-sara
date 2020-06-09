@@ -44,6 +44,9 @@ public class GameBoard extends Pane {
 	private Rectangle background;
 	private Group gridGroup;
 	private VBox vBox;
+	private HBox hBottom;
+	private HBox scoreGroup;
+	private HBox timeGroup;
 	private Button turnBack;
 	private Button reset;
 	private AlternativeTileView alternativeTileV;
@@ -90,12 +93,12 @@ public class GameBoard extends Pane {
 	}
 	
 	private void setTime() {
-	var timegroup = new HBox();
-	timegroup.setMinSize(250,80);
-	timegroup.setPrefSize(250,80);
-	timegroup.setMaxSize(250,80);
-	timegroup.setLayoutX((SCREEN_WIDTH/2)-160);
-	timegroup.setLayoutY(150);
+	this.timeGroup = new HBox();
+	this.timeGroup.setMinSize(250,80);
+	this.timeGroup.setPrefSize(250,80);
+	this.timeGroup.setMaxSize(250,80);
+	this.timeGroup.setLayoutX((SCREEN_WIDTH/2)-160);
+	this.timeGroup.setLayoutY(150);
 	this.time.setText("TIME:");
 	this.time.setAlignment(Pos.CENTER_RIGHT);
 	this.time.setTextAlignment(TextAlignment.RIGHT);
@@ -107,9 +110,9 @@ public class GameBoard extends Pane {
 	this.timeLabel.setAlignment(Pos.CENTER);
 	this.timeLabel.setPrefSize(100,80);
 	this.timeLabel.setText("00:00");
-	timegroup.getChildren().add(time);
-	timegroup.getChildren().add(timeLabel);
-	this.getChildren().add(timegroup);		
+	this.timeGroup.getChildren().add(time);
+	this.timeGroup.getChildren().add(timeLabel);
+	this.getChildren().add(this.timeGroup);		
 	}
 
 	//this method set buttons "Turn Back" and "Reset".
@@ -173,13 +176,13 @@ public class GameBoard extends Pane {
 	
 	//this method set the label of the score
 	private void setScore() {
-		var scoregroup = new HBox();
-		scoregroup.setMinSize(240,100);
-		scoregroup.setPrefSize(240,100);
-		scoregroup.setMaxSize(240,100);
+		this.scoreGroup = new HBox();
+		this.scoreGroup.setMinSize(240,100);
+		this.scoreGroup.setPrefSize(240,100);
+		this.scoreGroup.setMaxSize(240,100);
 
-		scoregroup.setLayoutX((SCREEN_WIDTH/2)-145);
-		scoregroup.setLayoutY(100);
+		this.scoreGroup.setLayoutX((SCREEN_WIDTH/2)-145);
+		this.scoreGroup.setLayoutY(100);
 		this.score.setText("SCORE:");
 		this.score.setAlignment(Pos.CENTER_RIGHT);
 		this.score.setTextAlignment(TextAlignment.RIGHT);
@@ -192,9 +195,9 @@ public class GameBoard extends Pane {
 		this.points.setPrefSize(110, 50);
 		this.points.setAlignment(Pos.CENTER_RIGHT);
 		this.getChildren().add(this.points);
-		scoregroup.getChildren().add(score);
-		scoregroup.getChildren().add(points);
-		this.getChildren().add(scoregroup);
+		this.scoreGroup.getChildren().add(score);
+		this.scoreGroup.getChildren().add(points);
+		this.getChildren().add(this.scoreGroup);
 	}
 
 	//this method set the label of the title
@@ -231,25 +234,25 @@ public class GameBoard extends Pane {
 
 	//this method create the grid of the game
     private void createGrid() {
-        gridGroup=new Group();
-        vBox=new VBox();
+        this.gridGroup=new Group();
+        this.vBox=new VBox();
     	for(int i=0;i<gridSize;i++) {
     		for(int j=0;j<gridSize;j++) {
     			gridGroup.getChildren().add(createCell(j,i));
     		}
     	}    	
-        gridGroup.setManaged(false);
-        gridGroup.setLayoutX(5); //fare un campo statico con bordo della cella
-        gridGroup.setLayoutY(5);
+    	this.gridGroup.setManaged(false);
+    	this.gridGroup.setLayoutX(5); //fare un campo statico con bordo della cella
+    	this.gridGroup.setLayoutY(5);
 
-        var hBottom = new HBox();
-        hBottom.setMinSize(450,450);
-        hBottom.setPrefSize(450, 450);
-        hBottom.setMaxSize(450, 450);
-        hBottom.getChildren().add(gridGroup);
+        this.hBottom = new HBox();
+        this.hBottom.setMinSize(450,450);
+        this.hBottom.setPrefSize(450, 450);
+        this.hBottom.setMaxSize(450, 450);
+        this.hBottom.getChildren().add(gridGroup);
 
-        vBox.getChildren().add(hBottom);
-        vBox.setLayoutX((SCREEN_WIDTH - cellSize * gridSize)/2 - 6);
+        this.vBox.getChildren().add(hBottom);
+        this.vBox.setLayoutX((SCREEN_WIDTH - cellSize * gridSize)/2 - 6);
         
         switch(gridSize) {		
 			case 4:	vBox.setLayoutY(236); break;
