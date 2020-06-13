@@ -1,4 +1,5 @@
 package view.windows;
+
 import game.logics.Tile;
 import java.io.IOException;
 import java.util.Map;
@@ -27,12 +28,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.TextAlignment;
 import javafx.util.Duration;
 import view.utils.FXMLPath;
-/**
- * This class creates the view of the game.
- * 
- * @author RICCARDO MARCONI
- *
- */
+
 public class GameBoard extends Pane {
 
 	private Label score;
@@ -56,25 +52,40 @@ public class GameBoard extends Pane {
 	private int cellSize;
 	private int width;
 	private int squareSize;
-	
-	//Constructor
+
 	public GameBoard(int size, GameMode gameMode, GameController gameController) {
-		
-		gridSize=size;
-		this.mode=gameMode;
-		this.gameController=gameController;
-		this.background=new Rectangle();
-		this.score=new Label();
-		this.points=new Label();
+
+		gridSize = size;
+		this.mode = gameMode;
+		this.gameController = gameController;
+		this.background = new Rectangle();
+		this.score = new Label();
+		this.points = new Label();
 		this.title = new Label();
-		this.movePoints=new Label();
-		this.turnBack= new Button();
-		this.reset= new Button();
-		switch(gridSize) {		
-			case 4:	cellSize=105;this.squareSize=90; this.width=8;break;
-			case 5: cellSize=95;this.squareSize=85; this.width=5;break;
-			case 6: cellSize=80;this.squareSize=73; this.width=4;break;
-			case 7:	cellSize=70;this.squareSize=65; this.width=3;break;
+		this.movePoints = new Label();
+		this.turnBack = new Button();
+		this.reset = new Button();
+		switch (gridSize) {
+		case 4:
+			cellSize = 105;
+			this.squareSize = 90;
+			this.width = 8;
+			break;
+		case 5:
+			cellSize = 95;
+			this.squareSize = 85;
+			this.width = 5;
+			break;
+		case 6:
+			cellSize = 80;
+			this.squareSize = 73;
+			this.width = 4;
+			break;
+		case 7:
+			cellSize = 70;
+			this.squareSize = 65;
+			this.width = 3;
+			break;
 		}
 		setBackgroundColor();
 		setTitle();
@@ -83,74 +94,68 @@ public class GameBoard extends Pane {
 		createGrid();
 		setButtons();
 	}
-	
-	//this method set buttons "Turn Back" and "Reset".
+
 	private void setButtons() {
 		this.turnBack.setPrefSize(80, 80);
 		this.turnBack.setLayoutX(800);
-		this.turnBack.setLayoutY(590);		
+		this.turnBack.setLayoutY(590);
 		this.turnBack.setText("TURN\nBACK");
 		this.turnBack.getStyleClass().add("turnback-button");
-		this.turnBack.setOnAction(e -> pressTB());		
+		this.turnBack.setOnAction(e -> pressTB());
 		this.getChildren().add(this.turnBack);
-		
+
 		this.reset.setPrefSize(80, 80);
 		this.reset.setLayoutX(800);
-		this.reset.setLayoutY(490);		
+		this.reset.setLayoutY(490);
 		this.reset.setText("RESET");
 		this.reset.getStyleClass().add("reset-button");
-		this.reset.setOnAction(e -> pressRT(e));		
+		this.reset.setOnAction(e -> pressRT(e));
 		this.getChildren().add(this.reset);
 	}
-	
-	//this method generates a new game when you press "Reset" button
-	void pressRT(ActionEvent e) {
-    	Button btn = (Button)e.getSource();
-        btn.getScene().getWindow().hide();
-        new Game2048().startGame(gridSize,this.mode);
+
+	private void pressRT(ActionEvent e) {
+		Button btn = (Button) e.getSource();
+		btn.getScene().getWindow().hide();
+		new Game2048().startGame(gridSize, this.mode);
 	}
 
-	//this method open a FXML file when you press "Turn Back" button
-	void pressTB(){
-    	this.getChildren().clear();    	
-        Parent root;
-        this.gameController.setGameStatusExit();
-        if(gridSize==4) {
+	private void pressTB() {
+		this.getChildren().clear();
+		Parent root;
+		this.gameController.setGameStatusExit();
+		if (gridSize == 4) {
 			try {
 				root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
-		        this.getChildren().add(root);		        
+				this.getChildren().add(root);
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
-        }
-        else {
-        	try {
+		} else {
+			try {
 				root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
-		        this.getChildren().add(root);
+				this.getChildren().add(root);
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
-        }
+		}
 	}
-	
-	//this method set the animation of the points
+
 	private void setMovePoints() {
 		this.movePoints.getStyleClass().add("game-points");
 		this.movePoints.setLayoutY(94);
 		this.movePoints.setAlignment(Pos.CENTER_RIGHT);
 		this.movePoints.setPrefSize(100, 70);
-		this.movePoints.setLayoutX(SCREEN_WIDTH/2);
+		this.movePoints.setLayoutX(SCREEN_WIDTH / 2);
 		this.getChildren().add(this.movePoints);
 	}
-	
-	//this method set the label of the score
+
 	private void setScore() {
 		this.scoreGroup = new HBox();
-		this.scoreGroup.setMinSize(240,100);
-		this.scoreGroup.setPrefSize(240,100);
-		this.scoreGroup.setMaxSize(240,100);
+		this.scoreGroup.setMinSize(240, 100);
+		this.scoreGroup.setPrefSize(240, 100);
+		this.scoreGroup.setMaxSize(240, 100);
 
-		this.scoreGroup.setLayoutX((SCREEN_WIDTH/2)-145);
+		this.scoreGroup.setLayoutX((SCREEN_WIDTH / 2) - 145);
 		this.scoreGroup.setLayoutY(100);
 		this.score.setText("SCORE:");
 		this.score.setAlignment(Pos.CENTER_RIGHT);
@@ -158,7 +163,7 @@ public class GameBoard extends Pane {
 		this.score.getStyleClass().add("game-score");
 		this.score.setPrefSize(130, 50);
 		this.getChildren().add(this.score);
-		
+
 		this.points.setText(Integer.toString(0));
 		this.points.getStyleClass().add("game-points");
 		this.points.setPrefSize(110, 50);
@@ -169,147 +174,162 @@ public class GameBoard extends Pane {
 		this.getChildren().add(this.scoreGroup);
 	}
 
-	//this method set the label of the title
-	private void setTitle() {		
-		if(this.mode==GameMode.CLASSIC) {
-			switch(gridSize) {		
-				case 4:	this.title.setText("CLASSIC MODE");break;
-				case 5: this.title.setText("5x5 MODE");break;
-				case 6: this.title.setText("6x6 MODE");break;
-				case 7: this.title.setText("7x7 MODE");break;
+	private void setTitle() {
+		if (this.mode == GameMode.CLASSIC) {
+			switch (gridSize) {
+			case 4:
+				this.title.setText("CLASSIC MODE");
+				break;
+			case 5:
+				this.title.setText("5x5 MODE");
+				break;
+			case 6:
+				this.title.setText("6x6 MODE");
+				break;
+			case 7:
+				this.title.setText("7x7 MODE");
+				break;
 			}
-		}
-		else {
+		} else {
 			this.title.setText("ALTERNATIVE MODE");
 		}
 		this.title.setAlignment(Pos.CENTER);
 		this.title.setPrefSize(700, 75);
 		this.title.getStyleClass().add("game-title");
-		this.title.setLayoutX(((SCREEN_WIDTH/2)-350));
+		this.title.setLayoutX(((SCREEN_WIDTH / 2) - 350));
 		this.getChildren().add(this.title);
 	}
-	
-	//this method generates a cell of the grid
+
 	private Rectangle createCell(int i, int j) {
-        var cell = new Rectangle(i *cellSize, j * cellSize, cellSize, cellSize);        
-        switch(gridSize) {		
-			case 4:	cell.getStyleClass().add("game-grid-cell4"); break;
-			case 5: cell.getStyleClass().add("game-grid-cell5"); break;
-			case 6: cell.getStyleClass().add("game-grid-cell6"); break;
-			case 7:	cell.getStyleClass().add("game-grid-cell7"); break;
-        }
-        return cell;
+		var cell = new Rectangle(i * cellSize, j * cellSize, cellSize, cellSize);
+		switch (gridSize) {
+		case 4:
+			cell.getStyleClass().add("game-grid-cell4");
+			break;
+		case 5:
+			cell.getStyleClass().add("game-grid-cell5");
+			break;
+		case 6:
+			cell.getStyleClass().add("game-grid-cell6");
+			break;
+		case 7:
+			cell.getStyleClass().add("game-grid-cell7");
+			break;
+		}
+		return cell;
 	}
 
-	//this method create the grid of the game
-    private void createGrid() {
-        this.gridGroup=new Group();
-        this.vBox=new VBox();
-    	for(int i=0;i<gridSize;i++) {
-    		for(int j=0;j<gridSize;j++) {
-    			gridGroup.getChildren().add(createCell(j,i));
-    		}
-    	}    	
-    	this.gridGroup.setManaged(false);
-    	this.gridGroup.setLayoutX(5); //fare un campo statico con bordo della cella
-    	this.gridGroup.setLayoutY(5);
+	private void createGrid() {
+		this.gridGroup = new Group();
+		this.vBox = new VBox();
+		for (int i = 0; i < gridSize; i++) {
+			for (int j = 0; j < gridSize; j++) {
+				gridGroup.getChildren().add(createCell(j, i));
+			}
+		}
+		this.gridGroup.setManaged(false);
+		this.gridGroup.setLayoutX(5); // fare un campo statico con bordo della cella
+		this.gridGroup.setLayoutY(5);
 
-        this.hBottom = new HBox();
-        this.hBottom.setMinSize(450,450);
-        this.hBottom.setPrefSize(450, 450);
-        this.hBottom.setMaxSize(450, 450);
-        this.hBottom.getChildren().add(gridGroup);
+		this.hBottom = new HBox();
+		this.hBottom.setMinSize(450, 450);
+		this.hBottom.setPrefSize(450, 450);
+		this.hBottom.setMaxSize(450, 450);
+		this.hBottom.getChildren().add(gridGroup);
 
-        this.vBox.getChildren().add(hBottom);
-        this.vBox.setLayoutX((SCREEN_WIDTH - cellSize * gridSize)/2 - 6);
-        
-        switch(gridSize) {		
-			case 4:	vBox.setLayoutY(236); break;
-			case 5: vBox.setLayoutY(185); break;
-			case 6: vBox.setLayoutY(180); break;
-			case 7: vBox.setLayoutY(172); break;
-        }
-        this.getChildren().add(this.vBox);
-    }	
+		this.vBox.getChildren().add(hBottom);
+		this.vBox.setLayoutX((SCREEN_WIDTH - cellSize * gridSize) / 2 - 6);
 
-    //this method set the background of the window
+		switch (gridSize) {
+		case 4:
+			vBox.setLayoutY(236);
+			break;
+		case 5:
+			vBox.setLayoutY(185);
+			break;
+		case 6:
+			vBox.setLayoutY(180);
+			break;
+		case 7:
+			vBox.setLayoutY(172);
+			break;
+		}
+		this.getChildren().add(this.vBox);
+	}
+
 	private void setBackgroundColor() {
 		this.background.setLayoutX(0);
 		this.background.setWidth(SCREEN_WIDTH);
-		this.background.setHeight(SCREEN_HEIGTH);		
+		this.background.setHeight(SCREEN_HEIGTH);
 		this.background.setFill(Color.ORANGE);
 		this.background.setStroke(Paint.valueOf("#793101"));
 		this.getChildren().add(this.background);
-	}	
-	
-	//this method add a tile in the grid
-	public void addTile(Tile tile){
-        double layoutX = tile.getPosition().getX()* cellSize + width;
-        double layoutY = tile.getPosition().getY()* cellSize + width;
-        this.tileV=new TileView(tile,squareSize,gridSize);		
-        this.tileV.setLayoutX(layoutX);
-        this.tileV.setLayoutY(layoutY);
-        this.gridGroup.getChildren().add(tileV);
-    }
-	
-	//this method update the score
-	public void updateScore(int score) {	
+	}
+
+	public void addTile(Tile tile) {
+		double layoutX = tile.getPosition().getX() * cellSize + width;
+		double layoutY = tile.getPosition().getY() * cellSize + width;
+		this.tileV = new TileView(tile, squareSize, gridSize);
+		this.tileV.setLayoutX(layoutX);
+		this.tileV.setLayoutY(layoutY);
+		this.gridGroup.getChildren().add(tileV);
+	}
+
+	public void updateScore(int score) {
 		animateScore(score);
-		int myScore=Integer.parseInt(points.getText())+score;
+		int myScore = Integer.parseInt(points.getText()) + score;
 		this.points.setText(Integer.toString(myScore));
 	}
 
-	//method of the animation of the points
 	private void animateScore(int score) {
-        if (score == 0) {
-            return;
-        }
-        final var timeline = new Timeline();
-        this.movePoints.setText("+" + score);
-        this.movePoints.setOpacity(1);
+		if (score == 0) {
+			return;
+		}
+		final var timeline = new Timeline();
+		this.movePoints.setText("+" + score);
+		this.movePoints.setOpacity(1);
 
-        double posX = movePoints.localToScene(movePoints.getWidth() / 2d, 0).getX();
-        this.movePoints.setTranslateX(0);
-        this.movePoints.setTranslateX(movePoints.sceneToLocal(posX, 0).getX() - movePoints.getWidth() / 2d);
-        this.movePoints.setLayoutY(20);
+		double posX = movePoints.localToScene(movePoints.getWidth() / 2d, 0).getX();
+		this.movePoints.setTranslateX(0);
+		this.movePoints.setTranslateX(movePoints.sceneToLocal(posX, 0).getX() - movePoints.getWidth() / 2d);
+		this.movePoints.setLayoutY(20);
 
-        final var kvO = new KeyValue(movePoints.opacityProperty(), 0);
-        final var kvY = new KeyValue(movePoints.layoutYProperty(), 100);
+		final var kvO = new KeyValue(movePoints.opacityProperty(), 0);
+		final var kvY = new KeyValue(movePoints.layoutYProperty(), 100);
 
-        var animationDuration = Duration.millis(600);
-        final KeyFrame kfO = new KeyFrame(animationDuration, kvO);
-        final KeyFrame kfY = new KeyFrame(animationDuration, kvY);
+		var animationDuration = Duration.millis(600);
+		final KeyFrame kfO = new KeyFrame(animationDuration, kvO);
+		final KeyFrame kfY = new KeyFrame(animationDuration, kvY);
 
-        timeline.getKeyFrames().add(kfO);
-        timeline.getKeyFrames().add(kfY);
-        timeline.play();
-        timeline.setOnFinished(e->{
-        this.movePoints.setText(Integer.toString(score));
-        });
-    }
-
-	//this method updates the grid
-	public void updateGridClassic(Map<Pair<Integer,Integer>,Tile> grid) {
-		this.gridGroup.getChildren().clear();
-		createGrid();
-		grid.values().stream().filter(Objects::nonNull).forEach(t->this.addTile(t));
+		timeline.getKeyFrames().add(kfO);
+		timeline.getKeyFrames().add(kfY);
+		timeline.play();
+		timeline.setOnFinished(e -> {
+			this.movePoints.setText(Integer.toString(score));
+		});
 	}
-	
-	public void updateGridAlternative(Map<Pair<Integer,Integer>,Tile> tiles, Map<Pair<Integer,Integer>,AlternativeTile> alternativeTiles) {
+
+	public void updateGridClassic(Map<Pair<Integer, Integer>, Tile> grid) {
 		this.gridGroup.getChildren().clear();
 		createGrid();
-		alternativeTiles.values().stream().filter(Objects::nonNull).forEach(t->this.addAlternativeTiles(t));
-		tiles.values().stream().filter(Objects::nonNull).forEach(t->this.addTile(t));
+		grid.values().stream().filter(Objects::nonNull).forEach(t -> this.addTile(t));
+	}
+
+	public void updateGridAlternative(Map<Pair<Integer, Integer>, Tile> tiles,
+			Map<Pair<Integer, Integer>, AlternativeTile> alternativeTiles) {
+		this.gridGroup.getChildren().clear();
+		createGrid();
+		alternativeTiles.values().stream().filter(Objects::nonNull).forEach(t -> this.addAlternativeTiles(t));
+		tiles.values().stream().filter(Objects::nonNull).forEach(t -> this.addTile(t));
 	}
 
 	private void addAlternativeTiles(AlternativeTile t) {
-        double layoutX = t.getPosition().getX()* cellSize + width;
-        double layoutY = t.getPosition().getY()* cellSize + width;
-        this.alternativeTileV=new AlternativeTileView(t);        
-        this.alternativeTileV.setLayoutX(layoutX);
-        this.alternativeTileV.setLayoutY(layoutY);        
-        this.gridGroup.getChildren().add(alternativeTileV);
+		double layoutX = t.getPosition().getX() * cellSize + width;
+		double layoutY = t.getPosition().getY() * cellSize + width;
+		this.alternativeTileV = new AlternativeTileView(t);
+		this.alternativeTileV.setLayoutX(layoutX);
+		this.alternativeTileV.setLayoutY(layoutY);
+		this.gridGroup.getChildren().add(alternativeTileV);
 	}
-	
-}
 
+}
