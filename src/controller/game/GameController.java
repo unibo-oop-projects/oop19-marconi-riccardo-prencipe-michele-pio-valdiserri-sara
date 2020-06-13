@@ -14,6 +14,9 @@ import java.util.Map;
 import game.logics.AlternativeManager;
 import game.logics.Direction;
 
+/**
+ * This class control the model and the view.
+ */
 public class GameController extends Pane {
 
 	private static final int ALTERNATIVE_TILE_X0 = 0;
@@ -33,6 +36,9 @@ public class GameController extends Pane {
 	
 	
 
+	/**
+	 * Constructor.
+	 */
 	public GameController(int sizeG, GameMode mode) {
 		gridSize = sizeG;
 		this.size = sizeG;
@@ -60,6 +66,9 @@ public class GameController extends Pane {
 		this.addKeyListener();
 	}
 
+	/**
+	 * This method listen the commands from the keyboard and set the directions.
+	 */
 	private void addKeyListener() {
 		this.setOnKeyPressed(e -> {
 			if (!isKeyPressed && (status != GameManagerI.GameStatus.EXIT) && (status != GameManagerI.GameStatus.LOST)
@@ -96,6 +105,11 @@ public class GameController extends Pane {
 		});
 	}
 
+	/**
+	 * This method manages the model and the view.
+	 * 
+	 * @param direction
+	 */
 	private void move(Direction direction) {
 		gameManager.moveTiles(direction);
 		var findPosition = gameManager.findRandomFreePosition();
@@ -108,6 +122,11 @@ public class GameController extends Pane {
 		}
 	}
 
+	/**
+	 * This method upgrade the model according to the GameMode.
+	 * 
+	 * @param position
+	 */
 	private void doBasedOnGamemode(Pair<Integer, Integer> position) {
 		switch (gameMode) {
 		case CLASSIC:
@@ -142,6 +161,9 @@ public class GameController extends Pane {
 		}
 	}
 
+	/**
+	 * This method set the EndGameView when the game finish.
+	 */
 	private void endGameControl() {
 		this.endGameView = new EndGameView(this.gameMode, this);
 		if (status == GameManagerI.GameStatus.LOST) {
@@ -153,27 +175,53 @@ public class GameController extends Pane {
 		}
 	}
 
+	/**
+	 * This method return the grid of the game.
+	 * 
+	 * @return
+	 */
 	public Map<Pair<Integer, Integer>, Tile> getGameManager() {
 		return this.gameManager.getGrid();
 	}
 
+	/**
+	 * @return This method return the size of the grid.
+	 */
 	public static int getGridDim() {
 		return gridSize;
 	}
 
+	/**
+	 * This method return the game status.
+	 * 
+	 * @return
+	 */
 	public GameStatus getGameStatus() {
 		return this.status;
 	}
 
+	/**
+	 * This method set the GameStatus on EXIT.
+	 */
 	public void setGameStatusExit() {
 		this.status = GameManagerI.GameStatus.EXIT;
 	}
 
+	/**
+	 * This method add the name of the player in a RankingManager
+	 * 
+	 * @param name
+	 */
 	public void addRankingScore(String name) {
 		ranking = new RankingManager();
 		ranking.addScore(name, this.score, this.gameMode, this.size);
 	}
 
+	/**
+	 * This method return the ranking.
+	 * 
+	 * @return
+	 */
 	public RankingManager getRankingManager() {
 		return this.ranking;
 	}
