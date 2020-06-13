@@ -6,23 +6,18 @@ import game.logics.GameMode;
 
 public interface Ranking {
 
-	//void addScore(String name, int score);
-	
-	void addScore(String name, int score, GameMode gameMode, int size);
-	
-	ArrayList<Highscore> getScores();
+    void addScore(String name, int score, GameMode gameMode, int size);
 
-	//String getHighscoreString();
+    ArrayList<Highscore> getScores();
 
-	String getNameAtPosition(int i);
+    String getNameAtPosition(int i);
 
-	int getScoreAtPosition(int i);
+    int getScoreAtPosition(int i);
 
-	void clear();
+    void clear();
 
-	boolean isPresent();
-	
-	ArrayList<Highscore> getHighscore();
+    boolean isPresent();
 
-	
+    ArrayList<Highscore> getHighscore();
+
 }

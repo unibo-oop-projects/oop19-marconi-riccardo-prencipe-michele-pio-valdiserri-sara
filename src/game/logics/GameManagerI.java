@@ -3,37 +3,34 @@ package game.logics;
 import java.util.Map;
 
 public interface GameManagerI {
-	 enum GameStatus {
-		 	EXIT,
-	        PLAYING,
-	        WIN,
-	        LOST,
-	    }
-	 
-	void initGrid();
-	
-	void startGame(); 
+    enum GameStatus {
+	EXIT, PLAYING, WIN, LOST,
+    }
 
-	void addNewTile(Pair<Integer, Integer> randomPosition);
+    void initGrid();
 
-	void moveTiles(Direction direction);
+    void startGame();
 
-	int getScore();
+    void addNewTile(Pair<Integer, Integer> randomPosition);
 
-	Map<Pair<Integer, Integer>, Tile> getGrid();
+    void moveTiles(Direction direction);
 
-	GameStatus getGameStatus();
+    int getScore();
 
-	Pair<Integer, Integer> findRandomFreePosition();
+    Map<Pair<Integer, Integer>, Tile> getGrid();
 
-	void quitGame();
-	
-	boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition);
+    GameStatus getGameStatus();
 
-	boolean winControl();
+    Pair<Integer, Integer> findRandomFreePosition();
 
-	boolean lostControl();
+    void quitGame();
 
-	boolean isTilesMoved();
-	 
+    boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition);
+
+    boolean winControl();
+
+    boolean lostControl();
+
+    boolean isTilesMoved();
+
 }
