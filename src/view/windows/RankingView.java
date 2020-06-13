@@ -16,13 +16,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import view.utils.FXMLPath;
-/**
- * This class creates the view of the ranking
- * 
- * @author RICCARDO MARCONI
- *
- */
-public class RankingView extends Pane{
+
+public class RankingView extends Pane {
 
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
@@ -30,101 +25,122 @@ public class RankingView extends Pane{
 	private RankingManager rankingM;
 	private Button turnBack;
 	private Label title;
-	private GridPane gridPane;	 
+	private GridPane gridPane;
 	private ArrayList<Highscore> score;
-	
+
 	public RankingView() {
-		this.rankingM= new RankingManager();
-		this.background=new Rectangle();
-		this.turnBack= new Button();
-		this.title=new Label();  
+		this.rankingM = new RankingManager();
+		this.background = new Rectangle();
+		this.turnBack = new Button();
+		this.title = new Label();
 		this.gridPane = new GridPane();
-	    this.score=rankingM.getHighscore();
+		this.score = rankingM.getHighscore();
 		setBackgroundColor();
 		setTitle();
 		createGrid();
 		setButtons();
 	}
-	
+
 	private void setTitle() {
 		this.title.setText("RANKING");
 		this.title.setAlignment(Pos.CENTER);
 		this.title.setPrefSize(500, 75);
 		this.title.getStyleClass().add("game-title");
-		this.title.setLayoutX(((SCREEN_WIDTH/2)-250));
+		this.title.setLayoutX(((SCREEN_WIDTH / 2) - 250));
 		this.getChildren().add(this.title);
-	}	
-	
-	private void createGrid() {		
-		this.gridPane = new GridPane();	    
-		this.gridPane.setPrefSize(650, 500);   
-		this.gridPane.setLayoutX((SCREEN_WIDTH/2)-325);
-		this.gridPane.setLayoutY(150);
-		this.gridPane.setAlignment(Pos.CENTER); 
-	    for(int rows=0; rows<11; rows++) {
-    		for(int cols=0; cols <5; cols++) {    			
-    			this.gridPane.add(createCell(rows,cols,this.score), cols, rows); 
-    		}
-    	}
-	    this.getChildren().add(gridPane);
-    }
-	
-	private Label createCell(int rows, int cols, ArrayList<Highscore> score) {	
-		Label cell= new Label();
-		cell.setAlignment(Pos.CENTER);
-	    cell.setPrefSize(200, 200);
-		switch(rows) {
-		case 0: 
-			cell.getStyleClass().add("ranking-tables");
-			switch(cols) {
-				case 0: cell.setText("N.");break;
-				case 1: cell.setText("SCORE");break;
-				case 2: cell.setText("NAME");break;
-				case 3: cell.setText("MODE");break;
-				case 4: cell.setText("GRID SIZE");break;
-			}break;
-		default:
-			cell.getStyleClass().add("ranking-cell");
-			rows=rows-1;
-			switch(cols) {
-				case 0: cell.setText(Integer.toString(rows+1));break;
-				case 1: cell.setText(Integer.toString(score.get(rows).getScore()));break;
-				case 2: cell.setText(score.get(rows).getName());break;
-				case 3: cell.setText(score.get(rows).getMode().toString());break;
-				case 4: cell.setText(Integer.toString(score.get(rows).getSize()));break;
-			}break;
-		}		
-        return cell;
 	}
 
-	//this method set the background of the window
+	private void createGrid() {
+		this.gridPane = new GridPane();
+		this.gridPane.setPrefSize(650, 500);
+		this.gridPane.setLayoutX((SCREEN_WIDTH / 2) - 325);
+		this.gridPane.setLayoutY(150);
+		this.gridPane.setAlignment(Pos.CENTER);
+		for (int rows = 0; rows < 11; rows++) {
+			for (int cols = 0; cols < 5; cols++) {
+				this.gridPane.add(createCell(rows, cols, this.score), cols, rows);
+			}
+		}
+		this.getChildren().add(gridPane);
+	}
+
+	private Label createCell(int rows, int cols, ArrayList<Highscore> score) {
+		Label cell = new Label();
+		cell.setAlignment(Pos.CENTER);
+		cell.setPrefSize(200, 200);
+		switch (rows) {
+		case 0:
+			cell.getStyleClass().add("ranking-tables");
+			switch (cols) {
+			case 0:
+				cell.setText("N.");
+				break;
+			case 1:
+				cell.setText("SCORE");
+				break;
+			case 2:
+				cell.setText("NAME");
+				break;
+			case 3:
+				cell.setText("MODE");
+				break;
+			case 4:
+				cell.setText("GRID SIZE");
+				break;
+			}
+			break;
+		default:
+			cell.getStyleClass().add("ranking-cell");
+			rows = rows - 1;
+			switch (cols) {
+			case 0:
+				cell.setText(Integer.toString(rows + 1));
+				break;
+			case 1:
+				cell.setText(Integer.toString(score.get(rows).getScore()));
+				break;
+			case 2:
+				cell.setText(score.get(rows).getName());
+				break;
+			case 3:
+				cell.setText(score.get(rows).getMode().toString());
+				break;
+			case 4:
+				cell.setText(Integer.toString(score.get(rows).getSize()));
+				break;
+			}
+			break;
+		}
+		return cell;
+	}
+
 	private void setBackgroundColor() {
 		this.background.setLayoutX(0);
 		this.background.setWidth(SCREEN_WIDTH);
-		this.background.setHeight(SCREEN_HEIGTH);		
+		this.background.setHeight(SCREEN_HEIGTH);
 		this.background.setFill(Color.ORANGE);
 		this.background.setStroke(Paint.valueOf("#793101"));
 		this.getChildren().add(this.background);
 	}
-	
+
 	private void setButtons() {
 		this.turnBack.setPrefSize(80, 80);
 		this.turnBack.setLayoutX(800);
-		this.turnBack.setLayoutY(590);		
+		this.turnBack.setLayoutY(590);
 		this.turnBack.setText("TURN\nBACK");
 		this.turnBack.getStyleClass().add("turnback-button");
-		this.turnBack.setOnAction(e -> pressTB());		
+		this.turnBack.setOnAction(e -> pressTB());
 		this.getChildren().add(this.turnBack);
 	}
-	
-	void pressTB(){
-    	this.getChildren().clear();    	
-        Parent root;
+
+	void pressTB() {
+		this.getChildren().clear();
+		Parent root;
 		try {
 			root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
-	        this.getChildren().add(root);		        
+			this.getChildren().add(root);
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-	}	
+	}
 }
