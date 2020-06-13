@@ -20,7 +20,6 @@ import game.logics.Direction;
  */
 public class GameController extends Pane {
 	
-	private static int squareSize;
 	private static int gridSize;
 	private int turn;
 	private int tileTurn;
@@ -33,19 +32,15 @@ public class GameController extends Pane {
 	private GameMode gameMode;
 	private RankingManager ranking;
 	private int score;
-	private static int width;
+	
 	
 	public GameController(int sizeG, GameMode mode) {  
 		gridSize=sizeG;
 		this.size=sizeG;
         this.gameMode=mode;
         this.score=0;
-        switch(gridSize) {		
-			case 4:	squareSize=90;width=8;break;
-			case 5: squareSize=85;width=5;break;
-			case 6: squareSize=73;width=4;break;
-			case 7:	squareSize=65;width=3;break;
-        }
+        
+        
         this.gameBoard = new GameBoard(gridSize,this.gameMode, this);        
         switch (gameMode) {
         	case CLASSIC : gameManager= new GameManager(gridSize);
@@ -142,16 +137,8 @@ public class GameController extends Pane {
 		return this.gameManager.getGrid();
 	}
 
-	public static int getSquareSize() {
-		return squareSize;
-	}
-
 	public static int getGridDim() {
 		return gridSize;
-	}
-
-	public static int getWidthDim() {
-		return width;
 	}
 	
 	public GameStatus getGameStatus() {

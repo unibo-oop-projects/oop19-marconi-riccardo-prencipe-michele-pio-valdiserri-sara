@@ -39,14 +39,11 @@ public class GameBoard extends Pane {
 	private Label points;
 	private Label title;
 	private Label movePoints;
-	private Label timeLabel;
-	private Label time;
 	private Rectangle background;
 	private Group gridGroup;
 	private VBox vBox;
 	private HBox hBottom;
 	private HBox scoreGroup;
-	private HBox timeGroup;
 	private Button turnBack;
 	private Button reset;
 	private AlternativeTileView alternativeTileV;
@@ -54,17 +51,18 @@ public class GameBoard extends Pane {
 	private static int gridSize;
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
-	private GameMode mode;
-	private static int cellSize;
-	private int width;
 	private GameController gameController;
+	private GameMode mode;
+	private int cellSize;
+	private int width;
+	private int squareSize;
 	
 	//Constructor
 	public GameBoard(int size, GameMode gameMode, GameController gameController) {
+		
 		gridSize=size;
 		this.mode=gameMode;
 		this.gameController=gameController;
-		this.width=GameController.getWidthDim();
 		this.background=new Rectangle();
 		this.score=new Label();
 		this.points=new Label();
@@ -72,49 +70,20 @@ public class GameBoard extends Pane {
 		this.movePoints=new Label();
 		this.turnBack= new Button();
 		this.reset= new Button();
-
 		switch(gridSize) {		
-			case 4:	cellSize=105;break;
-			case 5: cellSize=95;break;
-			case 6: cellSize=80;break;
-			case 7:	cellSize=70;break;
-		}		
+			case 4:	cellSize=105;this.squareSize=90; this.width=8;break;
+			case 5: cellSize=95;this.squareSize=85; this.width=5;break;
+			case 6: cellSize=80;this.squareSize=73; this.width=4;break;
+			case 7:	cellSize=70;this.squareSize=65; this.width=3;break;
+		}
 		setBackgroundColor();
 		setTitle();
 		setScore();
-		if(gameMode.equals(GameMode.ALTERNATIVE)) {
-			this.timeLabel=new Label();
-			this.time=new Label();
-			setTime();
-		}
 		setMovePoints();
 		createGrid();
 		setButtons();
 	}
 	
-	private void setTime() {
-	this.timeGroup = new HBox();
-	this.timeGroup.setMinSize(250,80);
-	this.timeGroup.setPrefSize(250,80);
-	this.timeGroup.setMaxSize(250,80);
-	this.timeGroup.setLayoutX((SCREEN_WIDTH/2)-160);
-	this.timeGroup.setLayoutY(150);
-	this.time.setText("TIME:");
-	this.time.setAlignment(Pos.CENTER_RIGHT);
-	this.time.setTextAlignment(TextAlignment.RIGHT);
-	this.time.getStyleClass().add("game-time");
-	this.time.setPrefSize(150, 80);
-
-	//label da modificare col tempo mich
-	this.timeLabel.getStyleClass().add("game-time-label");
-	this.timeLabel.setAlignment(Pos.CENTER);
-	this.timeLabel.setPrefSize(100,80);
-	this.timeLabel.setText("00:00");
-	this.timeGroup.getChildren().add(time);
-	this.timeGroup.getChildren().add(timeLabel);
-	this.getChildren().add(this.timeGroup);		
-	}
-
 	//this method set buttons "Turn Back" and "Reset".
 	private void setButtons() {
 		this.turnBack.setPrefSize(80, 80);
@@ -277,7 +246,6 @@ public class GameBoard extends Pane {
 	public void addTile(Tile tile){
         double layoutX = tile.getPosition().getX()* cellSize + width;
         double layoutY = tile.getPosition().getY()* cellSize + width;
-        final int squareSize = GameController.getSquareSize();
         this.tileV=new TileView(tile,squareSize,gridSize);		
         this.tileV.setLayoutX(layoutX);
         this.tileV.setLayoutY(layoutY);

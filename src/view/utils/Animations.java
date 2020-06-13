@@ -34,7 +34,7 @@ public class Animations {
     	
     	TranslateTransition t = new TranslateTransition(MOVE_TILE, tile);
     	
-    	int tileLayoutX=(int) (tile.getLayoutX()-GameController.getWidthDim());
+    	/*int tileLayoutX=(int) (tile.getLayoutX()-GameController.getWidthDim());
 		int newPosLayoutX=newPosition.getX()*(GameController.getSquareSize()+GameController.getWidthDim()*2-1);
 		
 		int tileLayoutY=(int) (tile.getLayoutY()-GameController.getWidthDim());
@@ -47,7 +47,7 @@ public class Animations {
     	
     	
     	t.setToX(0);
-    	t.setToY(0);
+    	t.setToY(0);*/
     	
     	return t;
     }
