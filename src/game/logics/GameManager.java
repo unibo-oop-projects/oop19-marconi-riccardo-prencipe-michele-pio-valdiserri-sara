@@ -12,11 +12,20 @@ import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-import javafx.scene.Group;
 
-public class GameManager extends Group implements GameManagerI {
+/**
+ * This class is the "mind" of the game, it deals with logic, how to move the
+ * tiles, updating the score
+ *
+ */
+public class GameManager implements GameManagerI {
+    
+
+    private static final int MAX_VALUE_TO_WIN=2048;
     
     protected Map<Pair<Integer, Integer>, Tile> grid;
+    protected int myScore;
+    protected Set<Pair<Integer, Integer>> positions = new HashSet<>();
     private int gridSize;
     private Pair<Integer, Integer> position0;
     private Pair<Integer, Integer> position1;
@@ -24,14 +33,16 @@ public class GameManager extends Group implements GameManagerI {
     private Tile tile1;
     private List<Integer> traversalX;
     private List<Integer> traversalY;
-    private static final int MAX_VALUE_TO_WIN=2048;
-    protected int myScore;
-    protected Set<Pair<Integer, Integer>> positions = new HashSet<>();
     private int maxValue;
     private GameManagerI.GameStatus status;
     private boolean tilesMoved = false;
     private int mergePossible;
 
+    /**
+     * Constructor
+     * 
+     * @param gridSize
+     */
     public GameManager(int gridSize) {
 	this.status = GameManagerI.GameStatus.PLAYING;
 	this.gridSize = gridSize;
@@ -58,19 +69,16 @@ public class GameManager extends Group implements GameManagerI {
     @Override
     public void startGame() {
 	position0 = findRandomFreePosition();
+	positions.add(position0);
+	position1 = findRandomFreePosition();
 
 	tile0 = Tile.newRandomTile();
 	tile1 = Tile.newRandomTile();
 
 	tile0.setPosition(position0);
-
-	Arrays.asList(tile0).stream().filter(Objects::nonNull).forEach(t -> grid.put(t.getPosition(), t));
-
-	position1 = findRandomFreePosition();
-
 	tile1.setPosition(position1);
 
-	Arrays.asList(tile1).stream().filter(Objects::nonNull).forEach(t -> grid.put(t.getPosition(), t));
+	Arrays.asList(tile0,tile1).stream().filter(Objects::nonNull).forEach(t -> grid.put(t.getPosition(), t));
 
     }
 
@@ -97,7 +105,7 @@ public class GameManager extends Group implements GameManagerI {
 	    traversalY.forEach(y -> {
 		var thisPos = new Pair<>(x, y);
 		var opTile = optionalTile(thisPos);
-		var farthest = findFarthestLocation(thisPos, direction);
+		var farthest = findFarthestPosition(thisPos, direction);
 		var nextPosition = farthest.offset(direction);
 		if (optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos, nextPosition)
 			&& !(optionalTile(nextPosition).get().isMerged())) {
@@ -133,10 +141,16 @@ public class GameManager extends Group implements GameManagerI {
 	return false;
     }
 
+    /**
+     * 
+     * @param direction
+     * @return if there is merging possible
+     */
     private boolean isDirectionMergePossible(Direction direction) {
 	mergePossible = 0;
-	for (int x = 0; x < gridSize - 1; x++) {
-	    for (int y = 0; y < gridSize - 1; y++) {
+	sortGrid(direction);
+	traversalX.forEach(x -> {
+	    traversalY.forEach(y -> {
 		var thisPos = new Pair<>(x, y);
 		var opTile = optionalTile(thisPos);
 		var nextPosition = thisPos.offset(direction);
@@ -144,11 +158,18 @@ public class GameManager extends Group implements GameManagerI {
 			&& isMergeable(thisPos, nextPosition)) {
 		    mergePossible++;
 		}
-	    }
-	}
+	    });
+	});
 	return mergePossible != 0;
     }
 
+    
+    /**
+     * @param value1
+     * @param value2
+     * @param nextPosition
+     * @return new tile merged with another
+     */
     private Tile merge(int value1, int value2, Pair<Integer, Integer> nextPosition) {
 	Tile tile = new Tile(value1 + value2);
 	tile.setMerged(true);
@@ -164,6 +185,10 @@ public class GameManager extends Group implements GameManagerI {
 	return first.getValue() == second.getValue();
     }
 
+    /**
+     * @param pos
+     * @return return if pos is a valid position in the grid
+     */
     private boolean isValidPosition(Pair<Integer, Integer> pos) {
 	return pos.getX() >= 0 && pos.getX() < gridSize && pos.getY() >= 0 && pos.getY() < gridSize;
     }
@@ -182,7 +207,12 @@ public class GameManager extends Group implements GameManagerI {
     }
 
     
-    private Pair<Integer, Integer> findFarthestLocation(Pair<Integer, Integer> pos, Direction direction) {
+    /**
+     * @param pos
+     * @param direction
+     * @return the farthest location from pos in that direction
+     */
+    private Pair<Integer, Integer> findFarthestPosition(Pair<Integer, Integer> pos, Direction direction) {
 	Pair<Integer, Integer> farthest;
 
 	do {
@@ -208,10 +238,12 @@ public class GameManager extends Group implements GameManagerI {
 	return this.status;
     }
 
+    @Override
     public void quitGame() {
 	System.exit(0);
     }
 
+    @Override
     public boolean isTilesMoved() {
 	return tilesMoved;
     }

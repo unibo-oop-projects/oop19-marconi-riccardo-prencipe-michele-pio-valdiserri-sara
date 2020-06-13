@@ -30,6 +30,8 @@ public class GameController extends Pane {
 	private GameMode gameMode;
 	private RankingManager ranking;
 	private int score;
+	
+	
 
 	public GameController(int sizeG, GameMode mode) {
 		gridSize = sizeG;

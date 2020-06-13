@@ -9,9 +9,8 @@ import javafx.scene.control.Label;
 /**
  * this class describe how the tile is made
  * 
- *
- *
  */
+
 
 public class Tile implements TileI {
 
