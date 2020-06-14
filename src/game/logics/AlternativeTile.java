@@ -1,10 +1,19 @@
 package game.logics;
 
+/**
+ * This class describe the alternative tile of the game.
+ */
 public class AlternativeTile implements AlternativeTileI {
 
     private int value;
     private Pair<Integer, Integer> position;
 
+    /**
+     * Constructor.
+     * 
+     * @param valueI
+     * @param positionI
+     */
     public AlternativeTile(int valueI, Pair<Integer, Integer> positionI) {
 	this.value = valueI;
 	this.position = positionI;

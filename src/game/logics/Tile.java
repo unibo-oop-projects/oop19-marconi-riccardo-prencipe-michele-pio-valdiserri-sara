@@ -1,16 +1,9 @@
 package game.logics;
 
 import java.lang.Math;
-
-import controller.game.GameController;
-import javafx.geometry.Pos;
-import javafx.scene.control.Label;
-
 /**
- * this class describe how the tile is made
- * 
+ * This class describe how the tile is made.
  */
-
 
 public class Tile implements TileI {
 

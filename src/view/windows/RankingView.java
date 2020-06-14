@@ -2,8 +2,7 @@ package view.windows;
 
 import java.io.IOException;
 import java.util.ArrayList;
-
-import game.score.Highscore;
+import game.score.HighScore;
 import game.score.RankingManager;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
@@ -16,7 +15,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import view.utils.FXMLPath;
-
+/**
+ * This class manage the ranking view.
+ */
 public class RankingView extends Pane {
 
 	private static final int SCREEN_WIDTH = 900;
@@ -26,8 +27,11 @@ public class RankingView extends Pane {
 	private Button turnBack;
 	private Label title;
 	private GridPane gridPane;
-	private ArrayList<Highscore> score;
+	private ArrayList<HighScore> score;
 
+	/**
+	 * Constructor.
+	 */
 	public RankingView() {
 		this.rankingM = new RankingManager();
 		this.background = new Rectangle();
@@ -41,6 +45,9 @@ public class RankingView extends Pane {
 		setButtons();
 	}
 
+	/**
+	 * This method set title of the ranking view.
+	 */
 	private void setTitle() {
 		this.title.setText("RANKING");
 		this.title.setAlignment(Pos.CENTER);
@@ -50,6 +57,9 @@ public class RankingView extends Pane {
 		this.getChildren().add(this.title);
 	}
 
+	/**
+	 * This method create the grid of the ranking.
+	 */
 	private void createGrid() {
 		this.gridPane = new GridPane();
 		this.gridPane.setPrefSize(650, 500);
@@ -64,7 +74,15 @@ public class RankingView extends Pane {
 		this.getChildren().add(gridPane);
 	}
 
-	private Label createCell(int rows, int cols, ArrayList<Highscore> score) {
+	/**
+	 * This method create the cell of the grid.
+	 * 
+	 * @param rows
+	 * @param cols
+	 * @param score
+	 * @return
+	 */
+	private Label createCell(int rows, int cols, ArrayList<HighScore> score) {
 		Label cell = new Label();
 		cell.setAlignment(Pos.CENTER);
 		cell.setPrefSize(200, 200);
@@ -114,6 +132,9 @@ public class RankingView extends Pane {
 		return cell;
 	}
 
+	/**
+	 * This method set the background of the window.
+	 */
 	private void setBackgroundColor() {
 		this.background.setLayoutX(0);
 		this.background.setWidth(SCREEN_WIDTH);
@@ -123,6 +144,9 @@ public class RankingView extends Pane {
 		this.getChildren().add(this.background);
 	}
 
+	/**
+	 * This method set the buttons of the view.
+	 */
 	private void setButtons() {
 		this.turnBack.setPrefSize(80, 80);
 		this.turnBack.setLayoutX(800);
@@ -133,7 +157,10 @@ public class RankingView extends Pane {
 		this.getChildren().add(this.turnBack);
 	}
 
-	void pressTB() {
+	/**
+	 * This method allow to return to the main menu window.
+	 */
+	private void pressTB() {
 		this.getChildren().clear();
 		Parent root;
 		try {

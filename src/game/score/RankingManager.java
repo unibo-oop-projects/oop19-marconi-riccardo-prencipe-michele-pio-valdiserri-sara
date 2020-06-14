@@ -1,7 +1,7 @@
 package game.score;
 
 import game.logics.GameMode;
-import game.score.Highscore;
+import game.score.HighScore;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -23,38 +23,38 @@ public class RankingManager implements Ranking {
     private static final String HIGHSCORE_FILE = "scores.dat";
     private static final String SP = File.separator;
 
-    private ArrayList<Highscore> scores;
+    private ArrayList<HighScore> scores;
 
     /**
      * Constructor.
      */
     public RankingManager() {
-	scores = new ArrayList<Highscore>();
+	scores = new ArrayList<HighScore>();
 	loadScoreFile();
 	arrayControl();
     }
 
     private void arrayControl() {
-	ArrayList<Highscore> scores;
+	ArrayList<HighScore> scores;
 	scores = getScores();
 	int size = scores.size();
 	System.out.println(scores.toString());
 	int max = 10;
 	while (size < max) {
-	    scores.add(new Highscore("-", 0, GameMode.NO_MODE, 0));
+	    scores.add(new HighScore("-", 0, GameMode.NO_MODE, 0));
 	    size = scores.size();
 	}
     }
 
     @Override
-    public ArrayList<Highscore> getScores() {
+    public ArrayList<HighScore> getScores() {
 	loadScoreFile();
 	return scores;
     }
 
     @Override
     public void addScore(final String name, final int score, GameMode gameMode, int size) {
-	scores.add(new Highscore(name, score, gameMode, size));
+	scores.add(new HighScore(name, score, gameMode, size));
 	sort();
 	if (scores.size() == NUM_PLAYER_RANKING + 1) {
 	    scores.remove(NUM_PLAYER_RANKING);
@@ -63,7 +63,7 @@ public class RankingManager implements Ranking {
     }
 
     @Override
-    public ArrayList<Highscore> getHighscore() {
+    public ArrayList<HighScore> getHighscore() {
 	return this.scores;
     }
 
@@ -159,7 +159,7 @@ public class RankingManager implements Ranking {
 	    try {
 		final ObjectInputStream in = new ObjectInputStream(new FileInputStream(f));
 
-		scores = (ArrayList<Highscore>) in.readObject();
+		scores = (ArrayList<HighScore>) in.readObject();
 		in.close();
 	    } catch (final Exception e) {
 		e.printStackTrace();
@@ -170,10 +170,10 @@ public class RankingManager implements Ranking {
     }
 
     private void sort() {
-	Comparator<Highscore> comparator = new Comparator<Highscore>() {
+	Comparator<HighScore> comparator = new Comparator<HighScore>() {
 
 	    @Override
-	    public int compare(Highscore score1, Highscore score2) {
+	    public int compare(HighScore score1, HighScore score2) {
 		final int sc1 = score1.getScore();
 		final int sc2 = score2.getScore();
 

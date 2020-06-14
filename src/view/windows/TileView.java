@@ -4,8 +4,18 @@ import game.logics.Tile;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 
+/**
+ * This class describe the view of a tile according to the grid size.
+ */
 public class TileView extends Label {
 
+	/**
+	 * Constructor.
+	 * 
+	 * @param tile
+	 * @param squareSize
+	 * @param gridSize
+	 */
 	public TileView(Tile tile, int squareSize, int gridSize) {
 		this.setMinSize(squareSize, squareSize);
 		this.setMaxSize(squareSize, squareSize);
@@ -15,5 +25,4 @@ public class TileView extends Label {
 		this.setText(Integer.toString(value));
 		this.getStyleClass().addAll("game-label", "game-tile-" + value + "-" + gridSize);
 	}
-
 }

@@ -8,23 +8,19 @@ import javafx.scene.Parent;
 import javafx.scene.layout.Pane;
 import view.utils.FXMLPath;
 import view.windows.RankingView;
-
 /**
- * this class manage the main menu of the game
- * 
- * @author MARCONI RICCARDO
- *
+ * This class manage the main menu scene of the game.
  */
 public class MenuController{	
 	
 	/**
-	 * Field of the scene's panel
+	 * Field of the scene's panel.
 	 */
 	@FXML
 	private Pane rootPane;	
 
 	/**
-     * This method allows to turn to how to play window
+     * This method allows to turn to how to play window.
 	 * 
      * @param event
      * @throws IOException
@@ -37,7 +33,7 @@ public class MenuController{
     }
     
     /**
-     * This method allows to turn to start game window
+     * This method allows to turn to start game window.
 	 * 
      * @param event
      * @throws IOException
@@ -50,12 +46,11 @@ public class MenuController{
     }
     
     /**
-     * This method allows to turn to ranking window
+     * This method allows to turn to ranking window.
 	 * 
      * @param event
      * @throws IOException
-    */
-    
+    */    
     @FXML
     void pressRanking(ActionEvent event) throws IOException {
     	this.rootPane.getChildren().clear();
@@ -64,7 +59,7 @@ public class MenuController{
     }
 
     /**
-     * This method initialize a root pane if it doesn't exist
+     * This method initialize a root pane if it doesn't exist.
      */
 	@FXML
 	public void initialize() {

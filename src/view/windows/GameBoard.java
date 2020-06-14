@@ -29,6 +29,9 @@ import javafx.scene.text.TextAlignment;
 import javafx.util.Duration;
 import view.utils.FXMLPath;
 
+/**
+ * This class manage the view of the game.
+ */
 public class GameBoard extends Pane {
 
 	private Label score;
@@ -53,6 +56,13 @@ public class GameBoard extends Pane {
 	private int width;
 	private int squareSize;
 
+	/**
+	 * Constructor.
+	 * 
+	 * @param size
+	 * @param gameMode
+	 * @param gameController
+	 */
 	public GameBoard(int size, GameMode gameMode, GameController gameController) {
 
 		gridSize = size;
@@ -95,6 +105,9 @@ public class GameBoard extends Pane {
 		setButtons();
 	}
 
+	/**
+	 * This method set the buttons of the view.
+	 */
 	private void setButtons() {
 		this.turnBack.setPrefSize(80, 80);
 		this.turnBack.setLayoutX(800);
@@ -113,12 +126,21 @@ public class GameBoard extends Pane {
 		this.getChildren().add(this.reset);
 	}
 
+	/**
+	 * This method start a new Game with the same size and mode.
+	 * 
+	 * @param e
+	 */
 	private void pressRT(ActionEvent e) {
 		Button btn = (Button) e.getSource();
 		btn.getScene().getWindow().hide();
 		new Game2048().startGame(gridSize, this.mode);
 	}
 
+	/**
+	 * This method allow to return to the mode selection or custom mode selection
+	 * windows.
+	 */
 	private void pressTB() {
 		this.getChildren().clear();
 		Parent root;
@@ -140,6 +162,9 @@ public class GameBoard extends Pane {
 		}
 	}
 
+	/**
+	 * This method set the move points.
+	 */
 	private void setMovePoints() {
 		this.movePoints.getStyleClass().add("game-points");
 		this.movePoints.setLayoutY(94);
@@ -149,6 +174,9 @@ public class GameBoard extends Pane {
 		this.getChildren().add(this.movePoints);
 	}
 
+	/**
+	 * This method set the score of the game.
+	 */
 	private void setScore() {
 		this.scoreGroup = new HBox();
 		this.scoreGroup.setMinSize(240, 100);
@@ -174,6 +202,9 @@ public class GameBoard extends Pane {
 		this.getChildren().add(this.scoreGroup);
 	}
 
+	/**
+	 * This method set the title according to the game mode.
+	 */
 	private void setTitle() {
 		if (this.mode == GameMode.CLASSIC) {
 			switch (gridSize) {
@@ -200,6 +231,13 @@ public class GameBoard extends Pane {
 		this.getChildren().add(this.title);
 	}
 
+	/**
+	 * This method return a cell to the grid.
+	 * 
+	 * @param i
+	 * @param j
+	 * @return
+	 */
 	private Rectangle createCell(int i, int j) {
 		var cell = new Rectangle(i * cellSize, j * cellSize, cellSize, cellSize);
 		switch (gridSize) {
@@ -219,6 +257,9 @@ public class GameBoard extends Pane {
 		return cell;
 	}
 
+	/**
+	 * This method create the grid.
+	 */
 	private void createGrid() {
 		this.gridGroup = new Group();
 		this.vBox = new VBox();
@@ -257,6 +298,9 @@ public class GameBoard extends Pane {
 		this.getChildren().add(this.vBox);
 	}
 
+	/**
+	 * This method create the background of the window game.
+	 */
 	private void setBackgroundColor() {
 		this.background.setLayoutX(0);
 		this.background.setWidth(SCREEN_WIDTH);
@@ -266,6 +310,11 @@ public class GameBoard extends Pane {
 		this.getChildren().add(this.background);
 	}
 
+	/**
+	 * This method add a tile in the grid.
+	 * 
+	 * @param tile
+	 */
 	public void addTile(Tile tile) {
 		double layoutX = tile.getPosition().getX() * cellSize + width;
 		double layoutY = tile.getPosition().getY() * cellSize + width;
@@ -275,12 +324,22 @@ public class GameBoard extends Pane {
 		this.gridGroup.getChildren().add(tileV);
 	}
 
+	/**
+	 * This method update the score of the game.
+	 * 
+	 * @param score
+	 */
 	public void updateScore(int score) {
 		animateScore(score);
 		int myScore = Integer.parseInt(points.getText()) + score;
 		this.points.setText(Integer.toString(myScore));
 	}
 
+	/**
+	 * This method animate the score updating.
+	 * 
+	 * @param score
+	 */
 	private void animateScore(int score) {
 		if (score == 0) {
 			return;
@@ -309,12 +368,23 @@ public class GameBoard extends Pane {
 		});
 	}
 
+	/**
+	 * This method update the grid when the mode is set on classic.
+	 * 
+	 * @param grid
+	 */
 	public void updateGridClassic(Map<Pair<Integer, Integer>, Tile> grid) {
 		this.gridGroup.getChildren().clear();
 		createGrid();
 		grid.values().stream().filter(Objects::nonNull).forEach(t -> this.addTile(t));
 	}
 
+	/**
+	 * This method update the grid when the mode is set on alternative.
+	 * 
+	 * @param tiles
+	 * @param alternativeTiles
+	 */
 	public void updateGridAlternative(Map<Pair<Integer, Integer>, Tile> tiles,
 			Map<Pair<Integer, Integer>, AlternativeTile> alternativeTiles) {
 		this.gridGroup.getChildren().clear();
@@ -323,6 +393,11 @@ public class GameBoard extends Pane {
 		tiles.values().stream().filter(Objects::nonNull).forEach(t -> this.addTile(t));
 	}
 
+	/**
+	 * This method add an alternative tile in the grid.
+	 * 
+	 * @param t
+	 */
 	private void addAlternativeTiles(AlternativeTile t) {
 		double layoutX = t.getPosition().getX() * cellSize + width;
 		double layoutY = t.getPosition().getY() * cellSize + width;
@@ -331,5 +406,4 @@ public class GameBoard extends Pane {
 		this.alternativeTileV.setLayoutY(layoutY);
 		this.gridGroup.getChildren().add(alternativeTileV);
 	}
-
 }

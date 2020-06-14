@@ -8,7 +8,7 @@ public interface Ranking {
 
     void addScore(String name, int score, GameMode gameMode, int size);
 
-    ArrayList<Highscore> getScores();
+    ArrayList<HighScore> getScores();
 
     String getNameAtPosition(int i);
 
@@ -18,6 +18,6 @@ public interface Ranking {
 
     boolean isPresent();
 
-    ArrayList<Highscore> getHighscore();
+    ArrayList<HighScore> getHighscore();
 
 }

@@ -4,8 +4,16 @@ import game.logics.AlternativeTile;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 
+/**
+ * This class set the view of the alternative tile.
+ */
 public class AlternativeTileView extends Label {
 
+	/**
+	 * Constructor.
+	 * 
+	 * @param at
+	 */
 	public AlternativeTileView(AlternativeTile at) {
 		this.setMinSize(90, 90);
 		this.setMaxSize(90, 90);

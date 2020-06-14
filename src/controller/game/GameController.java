@@ -15,7 +15,7 @@ import game.logics.AlternativeManager;
 import game.logics.Direction;
 
 /**
- * This class control the model and the view.
+ * This class control the model and the view of the game.
  */
 public class GameController extends Pane {
 
@@ -33,11 +33,12 @@ public class GameController extends Pane {
 	private GameMode gameMode;
 	private RankingManager ranking;
 	private int score;
-	
-	
 
 	/**
 	 * Constructor.
+	 * 
+	 * @param sizeG
+	 * @param mode
 	 */
 	public GameController(int sizeG, GameMode mode) {
 		gridSize = sizeG;
@@ -208,7 +209,7 @@ public class GameController extends Pane {
 	}
 
 	/**
-	 * This method add the name of the player in a RankingManager
+	 * This method add the name of the player in a RankingManager.
 	 * 
 	 * @param name
 	 */

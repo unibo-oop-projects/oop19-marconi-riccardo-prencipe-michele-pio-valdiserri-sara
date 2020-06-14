@@ -13,60 +13,73 @@ import javafx.scene.layout.BorderPane;
 import view.utils.FXMLPath;
 
 /**
- * This class manage the mode selection scene of the game
- * 
- * @author MARCONI RICCARDO
- *
+ * This class manage the mode selection scene of the game.
  */
 public class ModeSelectionController {
-		
-	    /**
-	     * Fields to allow user to move window of the game.
-	     */
-	    @FXML
-	    private BorderPane rootPane;
-	    
-	    
-	    /**
-	     * This method allows to turn back to main menu 
- 	     * 
-	     * @param event
-	     * @throws IOException
-	     */
-	    @FXML
-	    void pressTurnBackCM(ActionEvent event) throws IOException {
-	    	this.rootPane.getChildren().clear();
-	        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
-	        this.rootPane.getChildren().add(root);
-	    }
-	    
-	    @FXML
-	    void pressAlternative(ActionEvent event) throws IOException {
-	    	Button btn = (Button)event.getSource();
-	        btn.getScene().getWindow().hide();
-	        new Game2048().startGame(4, GameMode.ALTERNATIVE);
-	    }
 
-	    @FXML
-	    void pressClassic(ActionEvent event) throws IOException {
-	    	Button btn = (Button)event.getSource();
-	        btn.getScene().getWindow().hide();
-	        new Game2048().startGame(4, GameMode.CLASSIC);
-	    }
+	/**
+	 * Fields to allow user to move window of the game.
+	 */
+	@FXML
+	private BorderPane rootPane;
 
-	    @FXML
-	    void pressCustom(ActionEvent event) throws IOException {
-	    	this.rootPane.getChildren().clear();
-	        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
-	        this.rootPane.getChildren().add(root);
-	    }
-	    
-	    /**
-	     * This method initialize a root pane if it doesn't exist
-	     */
-	    @FXML
-	    void initialize() {
-	        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'ModeSelection.fxml'.";
-	    }
+	/**
+	 * This method allows to turn back to main menu window.
+	 * 
+	 * @param event
+	 * @throws IOException
+	 */
+	@FXML
+	void pressTurnBackCM(ActionEvent event) throws IOException {
+		this.rootPane.getChildren().clear();
+		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
+		this.rootPane.getChildren().add(root);
+	}
 
+	/**
+	 * This method start a new alternative game with a 4x4 size grid.
+	 * 
+	 * @param event
+	 * @throws IOException
+	 */
+	@FXML
+	void pressAlternative(ActionEvent event) throws IOException {
+		Button btn = (Button) event.getSource();
+		btn.getScene().getWindow().hide();
+		new Game2048().startGame(4, GameMode.ALTERNATIVE);
+	}
+
+	/**
+	 * This method start a new classic game with a 4x4 size grid.
+	 * 
+	 * @param event
+	 * @throws IOException
+	 */
+	@FXML
+	void pressClassic(ActionEvent event) throws IOException {
+		Button btn = (Button) event.getSource();
+		btn.getScene().getWindow().hide();
+		new Game2048().startGame(4, GameMode.CLASSIC);
+	}
+
+	/**
+	 * This method allows to turn to custom mode selection window.
+	 * 
+	 * @param event
+	 * @throws IOException
+	 */
+	@FXML
+	void pressCustom(ActionEvent event) throws IOException {
+		this.rootPane.getChildren().clear();
+		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
+		this.rootPane.getChildren().add(root);
+	}
+
+	/**
+	 * This method initialize a root pane if it doesn't exist.
+	 */
+	@FXML
+	void initialize() {
+		assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'ModeSelection.fxml'.";
+	}
 }

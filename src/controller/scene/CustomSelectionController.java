@@ -15,57 +15,92 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import view.utils.FXMLPath;
 
+/**
+ * This class manage the custom mode selection scene of the game.
+ */
 public class CustomSelectionController {
-	
+
 	private Random r;
 
-    @FXML // ResourceBundle that was given to the FXMLLoader
-    private ResourceBundle resources;
+	@FXML
+	private ResourceBundle resources;
 
-    @FXML // URL location of the FXML file that was given to the FXMLLoader
-    private URL location;
+	@FXML
+	private URL location;
 
-    @FXML // fx:id="rootPane"
-    private AnchorPane rootPane; // Value injected by FXMLLoader
+	/**
+	 * Field of the scene's panel.
+	 */
+	@FXML
+	private AnchorPane rootPane;
 
-    @FXML
-    void pressRandom(ActionEvent event) {
-    	r=new Random();
-    	Button btn = (Button)event.getSource();
-        btn.getScene().getWindow().hide();
-        new Game2048().startGame(r.nextInt(4)+4, GameMode.CLASSIC);
-    }
+	/**
+	 * This method start a new classic game with a random grid size.
+	 * 
+	 * @param event
+	 */
+	@FXML
+	private void pressRandom(ActionEvent event) {
+		r = new Random();
+		Button btn = (Button) event.getSource();
+		btn.getScene().getWindow().hide();
+		new Game2048().startGame(r.nextInt(4) + 4, GameMode.CLASSIC);
+	}
 
-    @FXML
-    void press5X5(ActionEvent event) {
-    	Button btn = (Button)event.getSource();
-        btn.getScene().getWindow().hide();
-        new Game2048().startGame(5, GameMode.CLASSIC);
-    }
+	/**
+	 * This method start a new classic game with a 5x5 size grid.
+	 * 
+	 * @param event
+	 */
+	@FXML
+	private void press5X5(ActionEvent event) {
+		Button btn = (Button) event.getSource();
+		btn.getScene().getWindow().hide();
+		new Game2048().startGame(5, GameMode.CLASSIC);
+	}
 
-    @FXML
-    void press6X6(ActionEvent event) {
-    	Button btn = (Button)event.getSource();
-        btn.getScene().getWindow().hide();
-        new Game2048().startGame(6, GameMode.CLASSIC);
-    }
+	/**
+	 * This method start a new classic game with a 6x6 size grid.
+	 * 
+	 * @param event
+	 */
+	@FXML
+	private void press6X6(ActionEvent event) {
+		Button btn = (Button) event.getSource();
+		btn.getScene().getWindow().hide();
+		new Game2048().startGame(6, GameMode.CLASSIC);
+	}
 
-    @FXML
-    void press7X7(ActionEvent event) {
-    	Button btn = (Button)event.getSource();
-        btn.getScene().getWindow().hide();
-        new Game2048().startGame(7, GameMode.CLASSIC);
-    }
-    
-    @FXML
-    void pressTBCustom(ActionEvent event) throws IOException {
-    	this.rootPane.getChildren().clear();
-        Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
-        this.rootPane.getChildren().add(root);
-    }
+	/**
+	 * This method start a new classic game with a 7x7 size grid.
+	 * 
+	 * @param event
+	 */
+	@FXML
+	private void press7X7(ActionEvent event) {
+		Button btn = (Button) event.getSource();
+		btn.getScene().getWindow().hide();
+		new Game2048().startGame(7, GameMode.CLASSIC);
+	}
 
-    @FXML // This method is called by the FXMLLoader when initialization is complete
-    void initialize() {
-        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'HowToPlay.fxml'.";
-    }
+	/**
+	 * This method allows to turn to mode selection window.
+	 * 
+	 * @param event
+	 * @throws IOException
+	 */
+	@FXML
+	private void pressTBCustom(ActionEvent event) throws IOException {
+		this.rootPane.getChildren().clear();
+		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
+		this.rootPane.getChildren().add(root);
+	}
+
+	/**
+	 * This method is called by the FXMLLoader when initialization is complete.
+	 */
+	@FXML
+	private void initialize() {
+		assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'HowToPlay.fxml'.";
+	}
 }
