@@ -13,7 +13,6 @@ import view.windows.GameBoard;
 import java.util.Map;
 import game.logics.AlternativeManager;
 import game.logics.Direction;
-
 /**
  * This class control the model and the view of the game.
  */
