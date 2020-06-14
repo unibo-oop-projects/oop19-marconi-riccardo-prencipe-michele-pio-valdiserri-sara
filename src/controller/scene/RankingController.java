@@ -7,7 +7,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.AnchorPane;
 import view.utils.FXMLPath;
-
 /**
  * This class manage the ranking scene of the game.
  */
