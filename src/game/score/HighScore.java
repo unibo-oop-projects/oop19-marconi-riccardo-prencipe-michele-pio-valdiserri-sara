@@ -2,6 +2,7 @@ package game.score;
 
 import java.io.Serializable;
 import game.logics.GameMode;
+
 /**
  * This class describe an HighScore.
  */

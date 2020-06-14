@@ -15,6 +15,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import view.utils.FXMLPath;
+
 /**
  * This class manage the ranking view.
  */

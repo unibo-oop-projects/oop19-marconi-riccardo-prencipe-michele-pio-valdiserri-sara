@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Random;
 import java.util.ResourceBundle;
-
 import game.logics.Game2048;
 import game.logics.GameMode;
 import javafx.event.ActionEvent;
@@ -14,7 +13,6 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import view.utils.FXMLPath;
-
 /**
  * This class manage the custom mode selection scene of the game.
  */
