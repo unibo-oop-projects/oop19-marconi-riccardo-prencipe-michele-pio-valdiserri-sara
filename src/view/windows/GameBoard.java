@@ -1,22 +1,17 @@
 package view.windows;
 
 import game.logics.Tile;
-import java.io.IOException;
 import java.util.Map;
 import java.util.Objects;
 import controller.game.GameController;
 import game.logics.AlternativeTile;
-import game.logics.Game2048;
 import game.logics.GameMode;
 import game.logics.Pair;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
-import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -27,8 +22,6 @@ import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.TextAlignment;
 import javafx.util.Duration;
-import view.utils.FXMLPath;
-
 /**
  * This class manage the view of the game.
  */
@@ -114,7 +107,7 @@ public class GameBoard extends Pane {
 		this.turnBack.setLayoutY(590);
 		this.turnBack.setText("TURN\nBACK");
 		this.turnBack.getStyleClass().add("turnback-button");
-		this.turnBack.setOnAction(e -> pressTB());
+		this.turnBack.setOnAction(e -> gameController.pressTB());
 		this.getChildren().add(this.turnBack);
 
 		this.reset.setPrefSize(80, 80);
@@ -122,44 +115,8 @@ public class GameBoard extends Pane {
 		this.reset.setLayoutY(490);
 		this.reset.setText("RESET");
 		this.reset.getStyleClass().add("reset-button");
-		this.reset.setOnAction(e -> pressRT(e));
+		this.reset.setOnAction(e -> gameController.pressRT(e));
 		this.getChildren().add(this.reset);
-	}
-
-	/**
-	 * This method start a new Game with the same size and mode.
-	 * 
-	 * @param e
-	 */
-	private void pressRT(ActionEvent e) {
-		Button btn = (Button) e.getSource();
-		btn.getScene().getWindow().hide();
-		new Game2048().startGame(gridSize, this.mode);
-	}
-
-	/**
-	 * This method allow to return to the mode selection or custom mode selection
-	 * windows.
-	 */
-	private void pressTB() {
-		this.getChildren().clear();
-		Parent root;
-		this.gameController.setGameStatusExit();
-		if (gridSize == 4) {
-			try {
-				root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
-				this.getChildren().add(root);
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		} else {
-			try {
-				root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
-				this.getChildren().add(root);
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		}
 	}
 
 	/**

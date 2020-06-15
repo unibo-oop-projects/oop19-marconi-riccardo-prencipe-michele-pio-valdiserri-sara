@@ -7,12 +7,20 @@ import game.logics.GameMode;
 import game.logics.Pair;
 import game.logics.Tile;
 import game.score.RankingManager;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
+import view.utils.FXMLPath;
 import view.windows.EndGameView;
 import view.windows.GameBoard;
+
+import java.io.IOException;
 import java.util.Map;
 import game.logics.AlternativeManager;
 import game.logics.Direction;
+import game.logics.Game2048;
 /**
  * This class control the model and the view of the game.
  */
@@ -204,7 +212,7 @@ public class GameController extends Pane {
 	 * This method set the GameStatus on EXIT.
 	 */
 	public void setGameStatusExit() {
-		this.status = GameManagerI.GameStatus.EXIT;
+		
 	}
 
 	/**
@@ -224,5 +232,40 @@ public class GameController extends Pane {
 	 */
 	public RankingManager getRankingManager() {
 		return this.ranking;
+	}
+	/**
+	 * This method start a new Game with the same size and mode.
+	 * 
+	 * @param e
+	 */
+	public void pressRT(ActionEvent e) {
+		Button btn = (Button) e.getSource();
+		btn.getScene().getWindow().hide();
+		new Game2048().startGame(gridSize, this.gameMode);
+	}
+
+	/**
+	 * This method allow to return to the mode selection or custom mode selection
+	 * windows.
+	 */
+	public void pressTB() {
+		this.getChildren().clear();
+		Parent root;
+		this.status = GameManagerI.GameStatus.EXIT;
+		if (gridSize == 4) {
+			try {
+				root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
+				this.getChildren().add(root);
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		} else {
+			try {
+				root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
+				this.getChildren().add(root);
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
 	}
 }
