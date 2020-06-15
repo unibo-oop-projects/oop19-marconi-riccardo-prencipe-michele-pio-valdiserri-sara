@@ -21,6 +21,7 @@ import java.util.Map;
 import game.logics.AlternativeManager;
 import game.logics.Direction;
 import game.logics.Game2048;
+
 /**
  * This class control the model and the view of the game.
  */
@@ -212,7 +213,7 @@ public class GameController extends Pane {
 	 * This method set the GameStatus on EXIT.
 	 */
 	public void setGameStatusExit() {
-		
+
 	}
 
 	/**
@@ -233,6 +234,7 @@ public class GameController extends Pane {
 	public RankingManager getRankingManager() {
 		return this.ranking;
 	}
+
 	/**
 	 * This method start a new Game with the same size and mode.
 	 * 
