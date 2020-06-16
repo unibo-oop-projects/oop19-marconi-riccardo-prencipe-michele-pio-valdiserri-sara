@@ -25,7 +25,7 @@ public class HowToPlayController {
 	 * @throws IOException
 	 */
 	@FXML
-	void pressTurnBackHTP(ActionEvent event) throws IOException {
+	private void pressTurnBackHTP(ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
 		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
 		this.rootPane.getChildren().add(root);
@@ -35,7 +35,7 @@ public class HowToPlayController {
 	 * This method initialize a root pane if it doesn't exist.
 	 */
 	@FXML
-	void initialize() {
+	private void initialize() {
 		assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'HowToPlay.fxml'.";
 	}
 }

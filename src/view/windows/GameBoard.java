@@ -120,6 +120,7 @@ public class GameBoard extends Pane {
 		this.getChildren().add(this.reset);
 	}
 
+
 	/**
 	 * This method set the move points.
 	 */
@@ -347,7 +348,7 @@ public class GameBoard extends Pane {
 			Map<Pair<Integer, Integer>, AlternativeTile> alternativeTiles) {
 		this.gridGroup.getChildren().clear();
 		createGrid();
-		alternativeTiles.values().stream().filter(Objects::nonNull).forEach(t -> this.addAlternativeTiles(t));
+		alternativeTiles.values().stream().filter(Objects::nonNull).forEach(t -> this.addAlternativeTile(t));
 		tiles.values().stream().filter(Objects::nonNull).forEach(t -> this.addTile(t));
 	}
 
@@ -356,7 +357,7 @@ public class GameBoard extends Pane {
 	 * 
 	 * @param t
 	 */
-	private void addAlternativeTiles(AlternativeTile t) {
+	private void addAlternativeTile(AlternativeTile t) {
 		double layoutX = t.getPosition().getX() * cellSize + width;
 		double layoutY = t.getPosition().getY() * cellSize + width;
 		this.alternativeTileV = new AlternativeTileView(t);

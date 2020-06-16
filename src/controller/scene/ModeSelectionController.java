@@ -28,7 +28,7 @@ public class ModeSelectionController {
 	 * @throws IOException
 	 */
 	@FXML
-	void pressTurnBackCM(ActionEvent event) throws IOException {
+	private void pressTurnBackCM(ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
 		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
 		this.rootPane.getChildren().add(root);
@@ -41,7 +41,7 @@ public class ModeSelectionController {
 	 * @throws IOException
 	 */
 	@FXML
-	void pressAlternative(ActionEvent event) throws IOException {
+	private void pressAlternative(ActionEvent event) throws IOException {
 		Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
 		new Game2048().startGame(4, GameMode.ALTERNATIVE);
@@ -54,7 +54,7 @@ public class ModeSelectionController {
 	 * @throws IOException
 	 */
 	@FXML
-	void pressClassic(ActionEvent event) throws IOException {
+	private void pressClassic(ActionEvent event) throws IOException {
 		Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
 		new Game2048().startGame(4, GameMode.CLASSIC);
@@ -67,7 +67,7 @@ public class ModeSelectionController {
 	 * @throws IOException
 	 */
 	@FXML
-	void pressCustom(ActionEvent event) throws IOException {
+	private void pressCustom(ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
 		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
 		this.rootPane.getChildren().add(root);
@@ -77,7 +77,7 @@ public class ModeSelectionController {
 	 * This method initialize a root pane if it doesn't exist.
 	 */
 	@FXML
-	void initialize() {
+	private void initialize() {
 		assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'ModeSelection.fxml'.";
 	}
 }

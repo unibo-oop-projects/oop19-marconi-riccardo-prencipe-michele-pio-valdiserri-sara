@@ -26,7 +26,7 @@ public class MenuController{
      * @throws IOException
     */
     @FXML
-    void pressHowToPlay(ActionEvent event) throws IOException {
+    private void pressHowToPlay(ActionEvent event) throws IOException {
     	this.rootPane.getChildren().clear();
         Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.HOWTOPLAY.getPath()));
         this.rootPane.getChildren().add(root);
@@ -39,7 +39,7 @@ public class MenuController{
      * @throws IOException
     */
     @FXML
-    void pressModeSelection(ActionEvent event) throws IOException {
+    private void pressModeSelection(ActionEvent event) throws IOException {
         this.rootPane.getChildren().clear();
         Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
         this.rootPane.getChildren().add(root);
@@ -52,7 +52,7 @@ public class MenuController{
      * @throws IOException
     */    
     @FXML
-    void pressRanking(ActionEvent event) throws IOException {
+    private void pressRanking(ActionEvent event) throws IOException {
     	this.rootPane.getChildren().clear();
     	Parent root = new RankingView();
     	this.rootPane.getChildren().add(root);
@@ -62,7 +62,7 @@ public class MenuController{
      * This method initialize a root pane if it doesn't exist.
      */
 	@FXML
-	public void initialize() {
+	private void initialize() {
         assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'HowToPlay.fxml'.";
 	}
 }
