@@ -2,8 +2,6 @@ package view.utils;
 
 /**
  * This class create the string path to upload the scene of the game
- * 
- * @author PRENCIPE MICHELE
  *
  */
 public enum FXMLPath {

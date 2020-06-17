@@ -244,7 +244,7 @@ public class GameManager implements GameManagerI {
     }
 
     @Override
-    public boolean isTilesMoved() {
+    public boolean isTileMoved() {
 	return tilesMoved;
     }
 

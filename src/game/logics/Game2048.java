@@ -5,6 +5,12 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import view.utils.ImageViewObject;
 
+
+
+/**
+ * Frame for the game
+ *
+ */
 public class Game2048 extends Stage {
 
     private GameController gameController;

@@ -77,10 +77,19 @@ public interface GameManagerI {
      */
     boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition);
 
+    /**
+     * @return if you are won
+     */
     boolean winControl();
 
+    /**
+     * @return if you are lost
+     */
     boolean lostControl();
 
-    boolean isTilesMoved();
+    /**
+     * @return if tile were moved
+     */
+    boolean isTileMoved();
 
 }

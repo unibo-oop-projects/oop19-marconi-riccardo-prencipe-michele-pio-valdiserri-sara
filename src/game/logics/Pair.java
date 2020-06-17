@@ -1,7 +1,7 @@
 package game.logics;
 
 /*
- * A standard generic Pair<X,Y>, with getters, hashCode, equals, and toString well implemented. 
+ * A standard generic Pair<X,Y>, with getters, hashCode, offset(how far is a pair in some direction), equals, and toString well implemented. 
  */
 
 public class Pair<X, Y> {

@@ -2,6 +2,10 @@ package game.logics;
 
 import javafx.scene.input.KeyCode;
 
+/**
+ * enum for direction composed of an x and an y based on where the tile go
+ *
+ */
 public enum Direction {
 
     UP(0, -1), RIGHT(1, 0), DOWN(0, 1), LEFT(-1, 0);

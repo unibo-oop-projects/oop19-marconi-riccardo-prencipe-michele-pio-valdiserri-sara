@@ -34,11 +34,14 @@ public class RankingManager implements Ranking {
 	arrayControl();
     }
 
+    
+    /**
+     * control for the max size of the ranking list
+     */
     private void arrayControl() {
 	ArrayList<HighScore> scores;
 	scores = getScores();
 	int size = scores.size();
-	System.out.println(scores.toString());
 	int max = 10;
 	while (size < max) {
 	    scores.add(new HighScore("-", 0, GameMode.NO_MODE, 0));
@@ -117,6 +120,10 @@ public class RankingManager implements Ranking {
 	return f.exists();
     }
 
+    
+    /**
+     * update the file (if exists) with a new score
+     */
     private void updateScoreFile() {
 
 	String jarPath = "";
@@ -142,6 +149,10 @@ public class RankingManager implements Ranking {
 
     }
 
+    
+    /**
+     * load all score from file
+     */
     @SuppressWarnings("unchecked")
     private void loadScoreFile() {
 	String jarPath = "";
@@ -169,6 +180,10 @@ public class RankingManager implements Ranking {
 	}
     }
 
+    
+    /**
+     * sort all of the scores
+     */
     private void sort() {
 	Comparator<HighScore> comparator = new Comparator<HighScore>() {
 

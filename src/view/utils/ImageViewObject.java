@@ -2,6 +2,12 @@ package view.utils;
 
 import javafx.scene.image.Image;
 
+
+
+/**
+ * convert to an Image Object
+ *
+ */
 public enum ImageViewObject {
 
     /**
