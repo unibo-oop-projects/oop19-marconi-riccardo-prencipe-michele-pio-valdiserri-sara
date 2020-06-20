@@ -1,21 +1,16 @@
 package view.windows;
 
-import view.utils.FXMLPath;
 import javafx.scene.layout.*;
 import javafx.scene.control.TextArea;
-import java.io.IOException;
 import controller.game.GameController;
-import game.logics.Game2048;
 import game.logics.GameManagerI;
 import game.logics.GameMode;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
-import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
 
 public class EndGameView extends Pane {
 
@@ -26,12 +21,18 @@ public class EndGameView extends Pane {
 	private Button reset;
 	private Button save;
 	private TextArea textArea;
-	private GameMode mode;
 	private GameController controller;
 	private GameManagerI.GameStatus status;
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
 
+	
+	/**
+	 * Constructor.
+	 * 
+	 * @param gameMode
+	 * @param gameController
+	 */
 	public EndGameView(GameMode gameMode, GameController gameController) {
 		this.textFinal = new Label();
 		this.txtLogin = new Label();
@@ -39,7 +40,6 @@ public class EndGameView extends Pane {
 		this.turnBack = new Button();
 		this.reset = new Button();
 		this.save = new Button();
-		this.mode = gameMode;
 		this.textArea = new TextArea();
 		this.status = gameController.getGameStatus();
 		this.gameFinish.setWidth(SCREEN_WIDTH);
@@ -47,6 +47,11 @@ public class EndGameView extends Pane {
 		this.controller = gameController;
 	}
 
+	/**
+	 * This method set the final scene into the win scene if the user win the game. 
+	 * 
+	 * @param score
+	 */
 	public void setWin(int score) {
 		this.gameFinish.setFill(Color.ORANGE);
 		this.textFinal.setPrefSize(500, 200);
@@ -60,6 +65,12 @@ public class EndGameView extends Pane {
 		endGame();
 	}
 
+	/**
+	 * This method, contrary to the win, set the scene to 'Game Over' because the 
+	 * user lost the game.
+	 * 
+	 * @param score
+	 */
 	public void setLost(int score) {
 		this.gameFinish.setFill(Color.BLACK);
 		this.textFinal.setAlignment(Pos.CENTER);
@@ -71,6 +82,11 @@ public class EndGameView extends Pane {
 		endGame();
 	}
 
+	/**
+	 * This method set the final scene of the game. 
+	 * if the user reaches the value 2048 (the status of the game is Win) the method set the win scene,
+	 * in reverse if the user lost the method set the lost scene.
+	 */
 	public void endGame() {
 		this.txtLogin.setText("INSERT YOUR USERNAME HERE\n       TO SAVE YOUR SCORE:");
 		this.txtLogin.setPrefSize(500, 100);
@@ -94,13 +110,19 @@ public class EndGameView extends Pane {
 		setButtons();
 	}
 
+	/**
+	 * This method set the button of the view.
+	 * Respect to the other scene this method adds the button
+	 * to save the result of the game.
+	 * 
+	 */
 	private void setButtons() {
 		this.turnBack.setPrefSize(80, 80);
 		this.turnBack.setLayoutX(800);
 		this.turnBack.setLayoutY(590);
 		this.turnBack.setText("TURN\nBACK");
 		this.turnBack.getStyleClass().add("turnback-button");
-		this.turnBack.setOnAction(e -> pressTB());
+		this.turnBack.setOnAction(e -> controller.pressTB());
 		this.getChildren().add(turnBack);
 
 		this.reset.setPrefSize(80, 80);
@@ -108,7 +130,7 @@ public class EndGameView extends Pane {
 		this.reset.setLayoutY(490);
 		this.reset.setText("RESET");
 		this.reset.getStyleClass().add("reset-button");
-		this.reset.setOnAction(e -> pressRT(e));
+		this.reset.setOnAction(e -> controller.pressRT(e));
 		this.getChildren().add(reset);
 
 		this.save.setPrefSize(70, 40);
@@ -120,42 +142,22 @@ public class EndGameView extends Pane {
 		this.getChildren().add(save);
 	}
 
-	void pressRT(ActionEvent e) {
-		Button btn = (Button) e.getSource();
-		btn.getScene().getWindow().hide();
-		new Game2048().startGame(GameController.getGridDim(), this.mode);
-	}
-
-	void pressTB() {
-		System.out.println("Clicco turnback");
-		this.getChildren().clear();
-		Parent root;
-
-		if (GameController.getGridDim() == 4) {
-			try {
-				root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
-				this.getChildren().add(root);
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		} else {
-			try {
-				root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
-				this.getChildren().add(root);
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		}
-	}
-
+	/**
+	 * This method allows to save the result in the ranking and it will be linked 
+	 * to the name insert in the login.
+	 */
 	void pressSave() {
 		this.controller.addRankingScore(textArea.getText().toString());
 		this.save.setDisable(true);
 		System.out.println("Salvato");
 	}
 
+	/**
+	 * This method allows to login, the user can enter his name. 
+	 */
 	public void insertUsername() {
 		textArea.setPrefSize(350, 40);
+		textArea.setFont(Font.font(20));
 		textArea.setLayoutX((SCREEN_WIDTH / 2) - 220);
 		textArea.setLayoutY(580);
 		textArea.setAccessibleText(getAccessibleText());
