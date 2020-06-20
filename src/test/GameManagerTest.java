@@ -53,21 +53,16 @@ public class GameManagerTest extends TestCase {
 	public void testMove() throws Exception {
 		gm.moveTiles(Direction.UP);
 		gm.moveTiles(Direction.LEFT);
+		gm.moveTiles(Direction.DOWN);
+		gm.moveTiles(Direction.RIGHT);
 		grid = gm.getGrid();
 		score = gm.getScore();
 		boolean opt = false;
 		if (grid.get(new Pair<>(0, 0)) != null) {
 			opt = true;
+			assertTrue(opt);
 		}
-		gm.moveTiles(Direction.RIGHT);
-		gm.moveTiles(Direction.DOWN);
-		grid = gm.getGrid();
-		boolean opt1 = false;
-		if (grid.get(new Pair<>(0, 0)) != null) {
-			opt1 = true;
-			assertTrue(opt1);
-		}
-		assertFalse(opt1);
+		assertFalse(opt);
 	}
 
 	/**
