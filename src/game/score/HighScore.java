@@ -37,7 +37,7 @@ public class HighScore implements Serializable {
 	/**
 	 * This method return the name of a player.
 	 * 
-	 * @return
+	 * @return string
 	 */
 	public String getName() {
 		return this.name;
@@ -46,7 +46,7 @@ public class HighScore implements Serializable {
 	/**
 	 * This method return the score.
 	 * 
-	 * @return
+	 * @return score
 	 */
 	public int getScore() {
 		return this.score;
@@ -55,7 +55,7 @@ public class HighScore implements Serializable {
 	/**
 	 * This method return the mode.
 	 * 
-	 * @return
+	 * @return mode
 	 */
 	public GameMode getMode() {
 		return this.mode;
@@ -64,7 +64,7 @@ public class HighScore implements Serializable {
 	/**
 	 * This method return the size of the grid.
 	 * 
-	 * @return
+	 * @return size
 	 */
 	public int getSize() {
 		return this.gridSize;

@@ -90,7 +90,7 @@ public class AlternativeManager extends GameManager {
 	/**
 	 * This method return the alternative tile grid.
 	 * 
-	 * @return
+	 * @return AlternativeGrid
 	 */
 	public Map<Pair<Integer, Integer>, AlternativeTile> getAlternativeGrid() {
 		return this.alternativeTilesGrid;

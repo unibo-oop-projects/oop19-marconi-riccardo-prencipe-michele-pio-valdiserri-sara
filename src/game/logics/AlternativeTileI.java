@@ -8,14 +8,14 @@ public interface AlternativeTileI {
 	/**
 	 * This method return the value of an alternative tile.
 	 * 
-	 * @return
+	 * @return value
 	 */
 	int getValue();
 
 	/**
 	 * This method return the position of an alternative tile.
 	 * 
-	 * @return
+	 * @return position
 	 */
 	Pair<Integer, Integer> getPosition();
 

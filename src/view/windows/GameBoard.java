@@ -195,7 +195,7 @@ public class GameBoard extends Pane {
 	 * 
 	 * @param i
 	 * @param j
-	 * @return
+	 * @return rectangle
 	 */
 	private Rectangle createCell(int i, int j) {
 		var cell = new Rectangle(i * cellSize, j * cellSize, cellSize, cellSize);

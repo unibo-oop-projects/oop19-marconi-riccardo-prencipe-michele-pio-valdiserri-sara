@@ -47,16 +47,8 @@ public class GameManagerTest {
 	public void testMove() {
 		gm.moveTiles(Direction.UP);
 		gm.moveTiles(Direction.LEFT);
-		gm.moveTiles(Direction.DOWN);
-		gm.moveTiles(Direction.RIGHT);
 		grid = gm.getGrid();
-		score = gm.getScore();
-		boolean opt = false;
-		if (grid.get(new Pair<>(0, 0)) != null) {
-			opt = true;
-			assertTrue(opt);
-		}
-		assertFalse(opt);
+		assertTrue(grid.get(new Pair<>(0, 0)) != null);
 	}
 
 	/**

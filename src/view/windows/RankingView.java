@@ -81,7 +81,7 @@ public class RankingView extends Pane {
 	 * @param rows
 	 * @param cols
 	 * @param score
-	 * @return
+	 * @return label
 	 */
 	private Label createCell(int rows, int cols, ArrayList<HighScore> score) {
 		Label cell = new Label();

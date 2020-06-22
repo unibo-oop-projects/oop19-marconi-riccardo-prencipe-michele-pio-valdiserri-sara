@@ -38,7 +38,7 @@ public interface GameControllerI {
 	/**
 	 * This method return the grid of the game.
 	 * 
-	 * @return
+	 * @return GameManager
 	 */
 	Map<Pair<Integer, Integer>, Tile> getGameManager();
 
@@ -50,7 +50,7 @@ public interface GameControllerI {
 	/**
 	 * This method return the game status.
 	 * 
-	 * @return
+	 * @return GameStatus
 	 */
 	GameStatus getGameStatus();
 
@@ -64,7 +64,7 @@ public interface GameControllerI {
 	/**
 	 * This method return the ranking.
 	 * 
-	 * @return
+	 * @return RankingManager
 	 */
 	RankingManager getRankingManager();
 
