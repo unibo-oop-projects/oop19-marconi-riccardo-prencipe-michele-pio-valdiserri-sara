@@ -25,7 +25,7 @@ public class GameManagerTest extends TestCase {
 	GameManager gm = new GameManager(4);
 
 	/**
-	 * This method represent the test to set the initialize grid.
+	 * This method check the initialize grid.
 	 * 
 	 * @throws Exception
 	 */
@@ -45,7 +45,7 @@ public class GameManagerTest extends TestCase {
 	}
 
 	/**
-	 * This method is for the test the move of the tile. 
+	 * This method test the move of the tile. 
 	 * 
 	 * @throws Exception
 	 */
