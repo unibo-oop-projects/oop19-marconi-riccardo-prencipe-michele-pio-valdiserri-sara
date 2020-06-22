@@ -25,11 +25,11 @@ import game.logics.Game2048;
 /**
  * This class control the model and the view of the game.
  */
-public class GameController extends Pane {
+public class GameController extends Pane implements GameControllerI {
 
 	private static final int ALTERNATIVE_TILE_X0 = 0;
 	private static final int ALTERNATIVE_TILE_X2 = 2;
-	private static int gridSize;
+	private final int gridSize;
 	private int turn;
 	private int tileTurn;
 	private int size;
@@ -75,10 +75,8 @@ public class GameController extends Pane {
 		this.addKeyListener();
 	}
 
-	/**
-	 * This method listen the commands from the keyboard and set the directions.
-	 */
-	private void addKeyListener() {
+	@Override
+	public void addKeyListener() {
 		this.setOnKeyPressed(e -> {
 			if (!isKeyPressed && (status != GameManagerI.GameStatus.EXIT) && (status != GameManagerI.GameStatus.LOST)
 					&& (status != GameManagerI.GameStatus.WIN)) {
@@ -114,15 +112,11 @@ public class GameController extends Pane {
 		});
 	}
 
-	/**
-	 * This method manages the model and the view.
-	 * 
-	 * @param direction
-	 */
-	private void move(Direction direction) {
+	@Override
+	public void move(Direction direction) {
 		gameManager.moveTiles(direction);
 		var findPosition = gameManager.findRandomFreePosition();
-		doBasedOnGamemode(findPosition);
+		updateManager(findPosition);
 		this.score += gameManager.getScore();
 		gameBoard.updateScore(gameManager.getScore());
 		if (gameManager.winControl() || gameManager.lostControl()) {
@@ -131,12 +125,8 @@ public class GameController extends Pane {
 		}
 	}
 
-	/**
-	 * This method upgrade the model according to the GameMode.
-	 * 
-	 * @param position
-	 */
-	private void doBasedOnGamemode(Pair<Integer, Integer> position) {
+	@Override
+	public void updateManager(Pair<Integer, Integer> position) {
 		switch (gameMode) {
 		case CLASSIC:
 			if (position != null && gameManager.isTileMoved()) {
@@ -170,10 +160,8 @@ public class GameController extends Pane {
 		}
 	}
 
-	/**
-	 * This method set the EndGameView when the game finish.
-	 */
-	private void endGameControl() {
+	@Override
+	public void endGameControl() {
 		this.endGameView = new EndGameView(this.gameMode, this);
 		if (status == GameManagerI.GameStatus.LOST) {
 			endGameView.setLost(this.score);
@@ -184,72 +172,40 @@ public class GameController extends Pane {
 		}
 	}
 
-	/**
-	 * This method return the grid of the game.
-	 * 
-	 * @return
-	 */
+	@Override
 	public Map<Pair<Integer, Integer>, Tile> getGameManager() {
 		return this.gameManager.getGrid();
 	}
 
-	/**
-	 * @return This method return the size of the grid.
-	 */
-	public static int getGridDim() {
+	@Override
+	public int getGridDim() {
 		return gridSize;
 	}
 
-	/**
-	 * This method return the game status.
-	 * 
-	 * @return
-	 */
+	@Override
 	public GameStatus getGameStatus() {
 		return this.status;
 	}
 
-	/**
-	 * This method set the GameStatus on EXIT.
-	 */
-	public void setGameStatusExit() {
-
-	}
-
-	/**
-	 * This method add the name of the player in a RankingManager.
-	 * 
-	 * @param name
-	 */
+	@Override
 	public void addRankingScore(String name) {
 		ranking = new RankingManager();
 		ranking.addScore(name, this.score, this.gameMode, this.size);
 	}
 
-	/**
-	 * This method return the ranking.
-	 * 
-	 * @return
-	 */
+	@Override
 	public RankingManager getRankingManager() {
 		return this.ranking;
 	}
 
-	/**
-	 * This method start a new Game with the same size and mode.
-	 * 
-	 * @param e
-	 */
+	@Override
 	public void pressRT(ActionEvent e) {
 		Button btn = (Button) e.getSource();
 		btn.getScene().getWindow().hide();
 		new Game2048().startGame(gridSize, this.gameMode);
 	}
 
-	/**
-	 * This method allow to return to the mode selection or custom mode selection
-	 * windows.
-	 */
+	@Override
 	public void pressTB() {
 		this.getChildren().clear();
 		Parent root;

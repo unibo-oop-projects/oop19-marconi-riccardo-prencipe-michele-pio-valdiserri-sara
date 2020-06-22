@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.BorderPane;
 import view.utils.FXMLPath;
+
 /**
  * This class manage the how to play scene of the game.
  */

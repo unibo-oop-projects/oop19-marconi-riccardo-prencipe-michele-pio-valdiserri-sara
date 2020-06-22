@@ -13,12 +13,17 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import view.utils.FXMLPath;
+
 /**
  * This class manage the custom mode selection scene of the game.
  */
 public class CustomSelectionController {
 
 	private Random r;
+	private final static int BASE_SIZE = 4;
+	private final static int SIZE_5 = 5;
+	private final static int SIZE_6 = 6;
+	private final static int SIZE_7 = 7;
 
 	@FXML
 	private ResourceBundle resources;
@@ -42,7 +47,7 @@ public class CustomSelectionController {
 		r = new Random();
 		Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
-		new Game2048().startGame(r.nextInt(4) + 4, GameMode.CLASSIC);
+		new Game2048().startGame(r.nextInt(4) + BASE_SIZE, GameMode.CLASSIC);
 	}
 
 	/**
@@ -54,7 +59,7 @@ public class CustomSelectionController {
 	private void press5X5(ActionEvent event) {
 		Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
-		new Game2048().startGame(5, GameMode.CLASSIC);
+		new Game2048().startGame(SIZE_5, GameMode.CLASSIC);
 	}
 
 	/**
@@ -66,7 +71,7 @@ public class CustomSelectionController {
 	private void press6X6(ActionEvent event) {
 		Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
-		new Game2048().startGame(6, GameMode.CLASSIC);
+		new Game2048().startGame(SIZE_6, GameMode.CLASSIC);
 	}
 
 	/**
@@ -78,7 +83,7 @@ public class CustomSelectionController {
 	private void press7X7(ActionEvent event) {
 		Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
-		new Game2048().startGame(7, GameMode.CLASSIC);
+		new Game2048().startGame(SIZE_7, GameMode.CLASSIC);
 	}
 
 	/**

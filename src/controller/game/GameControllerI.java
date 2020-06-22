@@ -1,0 +1,83 @@
+package controller.game;
+
+import java.util.Map;
+
+import game.logics.Direction;
+import game.logics.GameManagerI.GameStatus;
+import game.logics.Pair;
+import game.logics.Tile;
+import game.score.RankingManager;
+import javafx.event.ActionEvent;
+
+public interface GameControllerI {
+
+	/**
+	 * This method listen the commands from the keyboard and set the directions.
+	 */
+	void addKeyListener();
+
+	/**
+	 * This method manages the model and the view.
+	 * 
+	 * @param direction
+	 */
+	void move(Direction direction);
+
+	/**
+	 * This method upgrade the model according to the GameMode.
+	 * 
+	 * @param position
+	 */
+	void updateManager(Pair<Integer, Integer> position);
+
+	/**
+	 * This method set the EndGameView when the game finish.
+	 */
+	void endGameControl();
+
+	/**
+	 * This method return the grid of the game.
+	 * 
+	 * @return
+	 */
+	Map<Pair<Integer, Integer>, Tile> getGameManager();
+
+	/**
+	 * @return This method return the size of the grid.
+	 */
+	int getGridDim();
+
+	/**
+	 * This method return the game status.
+	 * 
+	 * @return
+	 */
+	GameStatus getGameStatus();
+
+	/**
+	 * This method add the name of the player in a RankingManager.
+	 * 
+	 * @param name
+	 */
+	void addRankingScore(String name);
+
+	/**
+	 * This method return the ranking.
+	 * 
+	 * @return
+	 */
+	RankingManager getRankingManager();
+
+	/**
+	 * This method start a new Game with the same size and mode.
+	 * 
+	 * @param e
+	 */
+	void pressRT(ActionEvent e);
+
+	/**
+	 * This method allow to return to the mode selection or custom mode selection
+	 * windows.
+	 */
+	void pressTB();
+}

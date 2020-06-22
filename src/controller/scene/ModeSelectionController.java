@@ -10,10 +10,13 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import view.utils.FXMLPath;
+
 /**
  * This class manage the mode selection scene of the game.
  */
 public class ModeSelectionController {
+
+	private final static int CLASSIC_SIZE = 4;
 
 	/**
 	 * Fields to allow user to move window of the game.
@@ -44,7 +47,7 @@ public class ModeSelectionController {
 	private void pressAlternative(ActionEvent event) throws IOException {
 		Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
-		new Game2048().startGame(4, GameMode.ALTERNATIVE);
+		new Game2048().startGame(CLASSIC_SIZE, GameMode.ALTERNATIVE);
 	}
 
 	/**
@@ -57,7 +60,7 @@ public class ModeSelectionController {
 	private void pressClassic(ActionEvent event) throws IOException {
 		Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
-		new Game2048().startGame(4, GameMode.CLASSIC);
+		new Game2048().startGame(CLASSIC_SIZE, GameMode.CLASSIC);
 	}
 
 	/**
