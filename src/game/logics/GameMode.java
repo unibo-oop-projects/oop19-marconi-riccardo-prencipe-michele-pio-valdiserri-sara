@@ -18,6 +18,5 @@ public enum GameMode {
 	/**
 	 * Alternative game mode.
 	 */
-	ALTERNATIVE;
-
+	ALTERNATIVE
 }

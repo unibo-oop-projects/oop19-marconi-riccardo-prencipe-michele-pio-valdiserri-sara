@@ -195,7 +195,7 @@ public class GameBoard extends Pane {
 	 * 
 	 * @param i
 	 * @param j
-	 * @return rectangle
+	 * @return
 	 */
 	private Rectangle createCell(int i, int j) {
 		var cell = new Rectangle(i * cellSize, j * cellSize, cellSize, cellSize);
@@ -228,7 +228,7 @@ public class GameBoard extends Pane {
 			}
 		}
 		this.gridGroup.setManaged(false);
-		this.gridGroup.setLayoutX(5); // fare un campo statico con bordo della cella
+		this.gridGroup.setLayoutX(5);
 		this.gridGroup.setLayoutY(5);
 
 		this.hBottom = new HBox();
