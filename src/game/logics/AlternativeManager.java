@@ -68,15 +68,15 @@ public class AlternativeManager extends GameManager {
         traversalX.forEach(x -> {
             traversalY.forEach(y -> {
                 final var pos = new Pair<Integer, Integer>(x, y);
-                if ((grid.get(pos) != null) && (alternativeTilesGrid.get(pos) != null)) {
+                if ((this.grid.get(pos) != null) && (alternativeTilesGrid.get(pos) != null)) {
                     this.value = grid.get(pos).getValue() * alternativeTilesGrid.get(pos).getValue();
                     if (this.value == 0) {
                         grid.replace(pos, null);
                     } else {
                         final var tile = new Tile(this.value);
                         tile.setPosition(pos);
-                        grid.replace(pos, tile);
-                        myScore = myScore + this.value;
+                        this.grid.replace(pos, tile);
+                        this.myScore = myScore + this.value;
                     }
                     alternativeTilesGrid.remove(pos);
                 }

@@ -21,7 +21,11 @@ import java.util.stream.IntStream;
 public class GameManager implements GameManagerI {
 
     private static final int MAX_VALUE_TO_WIN = 2048;
-    protected Map<Pair<Integer, Integer>, Tile> grid;
+
+    /**
+     * 
+     */
+    private Map<Pair<Integer, Integer>, Tile> grid;
     protected int myScore;
     protected Set<Pair<Integer, Integer>> positions = new HashSet<>();
     private final int gridSize;
@@ -123,9 +127,8 @@ public class GameManager implements GameManagerI {
     @Override
     public boolean lostControl() {
         if (findRandomFreePosition() == null) {
-            if (isDirectionMergePossible(Direction.LEFT) == false && isDirectionMergePossible(Direction.RIGHT) == false
-                    && isDirectionMergePossible(Direction.UP) == false
-                    && isDirectionMergePossible(Direction.DOWN) == false) {
+            if (!isDirectionMergePossible(Direction.LEFT) && !isDirectionMergePossible(Direction.RIGHT)
+                    && !isDirectionMergePossible(Direction.UP) && !isDirectionMergePossible(Direction.DOWN)) {
                 this.status = GameManagerI.GameStatus.LOST;
                 return true;
             }
