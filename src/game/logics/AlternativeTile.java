@@ -3,7 +3,7 @@ package game.logics;
 /**
  * This class describe the alternative tile of the game.
  */
-public class AlternativeTile implements AlternativeTileI {
+public class AlternativeTile implements TileI {
 
     private final int value;
     private Pair<Integer, Integer> position;
@@ -34,5 +34,15 @@ public class AlternativeTile implements AlternativeTileI {
     public void setPosition(final Pair<Integer, Integer> p) {
         this.position = p;
     }
+
+	@Override
+	public void setMerged(boolean b) {
+	}
+
+
+	@Override
+	public boolean isMerged() {
+		return false;
+	}
 
 }
