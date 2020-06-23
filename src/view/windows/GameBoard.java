@@ -58,7 +58,7 @@ public class GameBoard extends Pane {
 	 * @param gameController
 	 */
 	public GameBoard(final int size, final GameMode gameMode, final GameController gameController) {
-
+		
 		gridSize = size;
 		this.mode = gameMode;
 		this.gameController = gameController;
@@ -71,7 +71,7 @@ public class GameBoard extends Pane {
 		this.reset = new Button();
 		switch (gridSize) {
 		case 4:
-			cellSize = 105;
+			this.cellSize = 105;
 			this.squareSize = 90;
 			this.width = 8;
 			break;
