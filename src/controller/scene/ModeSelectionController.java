@@ -16,14 +16,14 @@ import view.utils.FXMLPath;
  */
 public class ModeSelectionController {
 
-    private final static int CLASSIC_SIZE = 4;
-
     /**
      * Fields to allow user to move window of the game.
      */
     @FXML
     private BorderPane rootPane;
 
+    private static final int CLASSIC_SIZE = 4;
+    
     /**
      * This method allows to turn back to main menu window.
      * 
