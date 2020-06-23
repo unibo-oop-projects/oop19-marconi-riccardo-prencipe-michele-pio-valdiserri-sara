@@ -23,11 +23,20 @@ public class GameManager implements GameManagerI {
     private static final int MAX_VALUE_TO_WIN = 2048;
 
     /**
-     * 
+     * This field is the grid of the game.
      */
-    private Map<Pair<Integer, Integer>, Tile> grid;
+    protected Map<Pair<Integer, Integer>, Tile> grid;
+
+    /**
+     * This field count the score of the game.
+     */
     protected int myScore;
+
+    /**
+     * This contains the free positions of the game.
+     */
     protected Set<Pair<Integer, Integer>> positions = new HashSet<>();
+
     private final int gridSize;
     private List<Integer> traversalX;
     private List<Integer> traversalY;
@@ -180,8 +189,10 @@ public class GameManager implements GameManagerI {
     }
 
     /**
+     * This method return if a position is valid in the grid.
+     * 
      * @param pos
-     * @return return if pos is a valid position in the grid
+     * @return return boolean
      */
     private boolean isValidPosition(final Pair<Integer, Integer> pos) {
         return pos.getX() >= 0 && pos.getX() < gridSize && pos.getY() >= 0 && pos.getY() < gridSize;
