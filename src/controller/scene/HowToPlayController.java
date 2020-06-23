@@ -26,9 +26,9 @@ public class HowToPlayController {
 	 * @throws IOException
 	 */
 	@FXML
-	private void pressTurnBackHTP(ActionEvent event) throws IOException {
+	private void pressTurnBackHTP(final ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
-		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
+		final Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
 		this.rootPane.getChildren().add(root);
 	}
 

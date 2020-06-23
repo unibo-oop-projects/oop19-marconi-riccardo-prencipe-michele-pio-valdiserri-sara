@@ -16,12 +16,12 @@ public class TileView extends Label {
 	 * @param squareSize
 	 * @param gridSize
 	 */
-	public TileView(Tile tile, int squareSize, int gridSize) {
+	public TileView(final Tile tile, final int squareSize, final int gridSize) {
 		this.setMinSize(squareSize, squareSize);
 		this.setMaxSize(squareSize, squareSize);
 		this.setPrefSize(squareSize, squareSize);
 		this.setAlignment(Pos.CENTER);
-		int value = tile.getValue();
+		final int value = tile.getValue();
 		this.setText(Integer.toString(value));
 		this.getStyleClass().addAll("game-label", "game-tile-" + value + "-" + gridSize);
 	}

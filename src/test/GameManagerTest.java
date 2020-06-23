@@ -18,8 +18,6 @@ import game.logics.Tile;
 public class GameManagerTest {
 
 	private Map<Pair<Integer, Integer>, Tile> grid = new HashMap<>();
-	private int score;
-
 	GameManager gm = new GameManager(4);
 
 	/**
@@ -58,7 +56,7 @@ public class GameManagerTest {
 	public void testScore() {
 		grid = gm.getGrid();
 		gm.initGrid();
-		score = gm.getScore();
+		final int score = gm.getScore();
 		assertNotEquals(null, score);
 	}
 
@@ -71,10 +69,10 @@ public class GameManagerTest {
 		grid.clear();
 		gm.initGrid();
 		grid = gm.getGrid();
-		var tile1 = new Tile(2);
+		final var tile1 = new Tile(2);
 		tile1.setPosition(new Pair<>(0, 1));
 		grid.put(tile1.getPosition(), tile1);
-		Tile tile = new Tile(2);
+		final Tile tile = new Tile(2);
 		tile.setPosition(new Pair<>(0, 0));
 		grid.put(tile.getPosition(), tile);
 		assertTrue(gm.isMergeable(tile1.getPosition(), tile.getPosition()));
@@ -88,10 +86,10 @@ public class GameManagerTest {
 		grid.clear();
 		gm.initGrid();
 		grid = gm.getGrid();
-		var tile1 = new Tile(1024);
+		final var tile1 = new Tile(1024);
 		tile1.setPosition(new Pair<>(0, 0));
 		grid.put(tile1.getPosition(), tile1);
-		var tile2 = new Tile(1024);
+		final var tile2 = new Tile(1024);
 		tile2.setPosition(new Pair<>(0, 1));
 		grid.put(tile2.getPosition(), tile2);
 		gm.moveTiles(Direction.DOWN);
@@ -109,7 +107,7 @@ public class GameManagerTest {
 		int value = 2;
 		for (int i = 0; i < 4; i++) {
 			for (int j = 0; j < 4; j++) {
-				var tile = new Tile(value);
+				final var tile = new Tile(value);
 				grid.put(new Pair<>(i, j), tile);
 				tile.setPosition(new Pair<>(i, j));
 				value = value * 2;

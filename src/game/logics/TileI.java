@@ -2,14 +2,14 @@ package game.logics;
 
 public interface TileI {
 
-    public int getValue();
+    int getValue();
 
-    public Pair<Integer, Integer> getPosition();
+    Pair<Integer, Integer> getPosition();
 
-    public void setPosition(Pair<Integer, Integer> p);
+    void setPosition(Pair<Integer, Integer> p);
 
-    public void setMerged(boolean b);
+    void setMerged(boolean b);
 
-    public boolean isMerged();
+    boolean isMerged();
 
 }

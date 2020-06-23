@@ -23,7 +23,7 @@ public class HighScore implements Serializable {
 	 * @param gameMode
 	 * @param size
 	 */
-	public HighScore(String name, int score, GameMode gameMode, int size) {
+	public HighScore(final String name, final int score, final GameMode gameMode, final int size) {
 		if (name.length() > MAX_STRING) {
 			this.name = name.substring(0, MAX_STRING - 1);
 		} else {

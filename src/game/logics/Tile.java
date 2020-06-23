@@ -20,7 +20,7 @@ public class Tile implements TileI {
 	 * 
 	 * @param value
 	 */
-	public Tile(int value) {
+	public Tile(final int value) {
 		this.position = null;
 		this.value = value;
 		this.merged = false;
@@ -69,7 +69,7 @@ public class Tile implements TileI {
 	 *
 	 * @param p
 	 */
-	public void setPosition(Pair<Integer, Integer> p){
+	public void setPosition(final Pair<Integer, Integer> p) {
 		this.position = p;
 	}
 
@@ -78,14 +78,14 @@ public class Tile implements TileI {
 	 * 
 	 * @param b
 	 */
-	public void setMerged(boolean b) {
+	public void setMerged(final boolean b) {
 		merged = b;
 	}
 
 	/**
 	 * This method return the status of the merge, if is merged or not.
 	 * 
-	 *@return boolean
+	 * @return boolean
 	 */
 	public boolean isMerged() {
 		return merged;

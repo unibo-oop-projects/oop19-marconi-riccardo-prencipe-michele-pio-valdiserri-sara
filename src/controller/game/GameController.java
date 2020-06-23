@@ -32,13 +32,13 @@ public class GameController extends Pane implements GameControllerI {
 	private final int gridSize;
 	private int turn;
 	private int tileTurn;
-	private int size;
-	private boolean isKeyPressed = false;
+	private final int size;
+	private boolean isKeyPressed;
 	private GameManagerI gameManager;
 	private GameBoard gameBoard;
 	private EndGameView endGameView;
 	private GameManagerI.GameStatus status;
-	private GameMode gameMode;
+	private final GameMode gameMode;
 	private RankingManager ranking;
 	private int score;
 
@@ -48,7 +48,7 @@ public class GameController extends Pane implements GameControllerI {
 	 * @param sizeG
 	 * @param mode
 	 */
-	public GameController(int sizeG, GameMode mode) {
+	public GameController(final int sizeG, final GameMode mode) {
 		gridSize = sizeG;
 		this.size = sizeG;
 		this.gameMode = mode;
@@ -58,10 +58,14 @@ public class GameController extends Pane implements GameControllerI {
 		switch (gameMode) {
 		case CLASSIC:
 			gameManager = new GameManager(gridSize);
+			gameManager.initGrid();
+			gameManager.startGame();
 			this.gameBoard.updateGridClassic(gameManager.getGrid());
 			break;
 		case ALTERNATIVE:
 			gameManager = new AlternativeManager(gridSize);
+			gameManager.initGrid();
+			gameManager.startGame();
 			this.gameBoard.updateGridAlternative(gameManager.getGrid(),
 					((AlternativeManager) gameManager).getAlternativeGrid());
 			break;
@@ -75,8 +79,10 @@ public class GameController extends Pane implements GameControllerI {
 		this.addKeyListener();
 	}
 
-	@Override
-	public void addKeyListener() {
+	/**
+	 * This method listen the commands from the keyboard and set the directions.
+	 */
+	private void addKeyListener() {
 		this.setOnKeyPressed(e -> {
 			if (!isKeyPressed && (status != GameManagerI.GameStatus.EXIT) && (status != GameManagerI.GameStatus.LOST)
 					&& (status != GameManagerI.GameStatus.WIN)) {
@@ -84,23 +90,18 @@ public class GameController extends Pane implements GameControllerI {
 				switch (e.getCode()) {
 				case ESCAPE:
 					gameManager.quitGame();
-					System.out.println("Hai premuto " + e.getCode());
 					break;
 				case S:
 					move(Direction.DOWN);
-					System.out.println("Hai premuto " + e.getCode());
 					break;
 				case D:
 					move(Direction.RIGHT);
-					System.out.println("Hai premuto " + e.getCode());
 					break;
 				case A:
 					move(Direction.LEFT);
-					System.out.println("Hai premuto " + e.getCode());
 					break;
 				case W:
 					move(Direction.UP);
-					System.out.println("Hai premuto " + e.getCode());
 					break;
 				default:
 					System.out.println("Tasto errato: " + e.getCode() + " usa 'A' 'W' 'S' 'D' per muovere la griglia");
@@ -113,9 +114,9 @@ public class GameController extends Pane implements GameControllerI {
 	}
 
 	@Override
-	public void move(Direction direction) {
+	public void move(final Direction direction) {
 		gameManager.moveTiles(direction);
-		var findPosition = gameManager.findRandomFreePosition();
+		final var findPosition = gameManager.findRandomFreePosition();
 		updateManager(findPosition);
 		this.score += gameManager.getScore();
 		gameBoard.updateScore(gameManager.getScore());
@@ -126,7 +127,7 @@ public class GameController extends Pane implements GameControllerI {
 	}
 
 	@Override
-	public void updateManager(Pair<Integer, Integer> position) {
+	public void updateManager(final Pair<Integer, Integer> position) {
 		switch (gameMode) {
 		case CLASSIC:
 			if (position != null && gameManager.isTileMoved()) {
@@ -162,7 +163,7 @@ public class GameController extends Pane implements GameControllerI {
 
 	@Override
 	public void endGameControl() {
-		this.endGameView = new EndGameView(this.gameMode, this);
+		this.endGameView = new EndGameView(this);
 		if (status == GameManagerI.GameStatus.LOST) {
 			endGameView.setLost(this.score);
 			this.getChildren().add(endGameView);
@@ -188,7 +189,7 @@ public class GameController extends Pane implements GameControllerI {
 	}
 
 	@Override
-	public void addRankingScore(String name) {
+	public void addRankingScore(final String name) {
 		ranking = new RankingManager();
 		ranking.addScore(name, this.score, this.gameMode, this.size);
 	}
@@ -199,8 +200,8 @@ public class GameController extends Pane implements GameControllerI {
 	}
 
 	@Override
-	public void pressRT(ActionEvent e) {
-		Button btn = (Button) e.getSource();
+	public void pressRT(final ActionEvent e) {
+		final Button btn = (Button) e.getSource();
 		btn.getScene().getWindow().hide();
 		new Game2048().startGame(gridSize, this.gameMode);
 	}

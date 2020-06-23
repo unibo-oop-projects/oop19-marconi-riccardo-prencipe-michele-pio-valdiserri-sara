@@ -31,7 +31,7 @@ public class ModeSelectionController {
 	 * @throws IOException
 	 */
 	@FXML
-	private void pressTurnBackCM(ActionEvent event) throws IOException {
+	private void pressTurnBackCM(final ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
 		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
 		this.rootPane.getChildren().add(root);
@@ -44,8 +44,8 @@ public class ModeSelectionController {
 	 * @throws IOException
 	 */
 	@FXML
-	private void pressAlternative(ActionEvent event) throws IOException {
-		Button btn = (Button) event.getSource();
+	private void pressAlternative(final ActionEvent event) throws IOException {
+		final Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
 		new Game2048().startGame(CLASSIC_SIZE, GameMode.ALTERNATIVE);
 	}
@@ -57,8 +57,8 @@ public class ModeSelectionController {
 	 * @throws IOException
 	 */
 	@FXML
-	private void pressClassic(ActionEvent event) throws IOException {
-		Button btn = (Button) event.getSource();
+	private void pressClassic(final ActionEvent event) throws IOException {
+		final Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
 		new Game2048().startGame(CLASSIC_SIZE, GameMode.CLASSIC);
 	}
@@ -70,9 +70,9 @@ public class ModeSelectionController {
 	 * @throws IOException
 	 */
 	@FXML
-	private void pressCustom(ActionEvent event) throws IOException {
+	private void pressCustom(final ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
-		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
+		final Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.CUSTOM.getPath()));
 		this.rootPane.getChildren().add(root);
 	}
 

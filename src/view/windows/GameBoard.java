@@ -28,24 +28,24 @@ import javafx.util.Duration;
  */
 public class GameBoard extends Pane {
 
-	private Label score;
-	private Label points;
-	private Label title;
-	private Label movePoints;
-	private Rectangle background;
+	private final Label score;
+	private final Label points;
+	private final Label title;
+	private final Label movePoints;
+	private final Rectangle background;
 	private Group gridGroup;
 	private VBox vBox;
 	private HBox hBottom;
 	private HBox scoreGroup;
-	private Button turnBack;
-	private Button reset;
+	private final Button turnBack;
+	private final Button reset;
 	private AlternativeTileView alternativeTileV;
 	private TileView tileV;
-	private static int gridSize;
+	private final int gridSize;
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
-	private GameController gameController;
-	private GameMode mode;
+	private final GameController gameController;
+	private final GameMode mode;
 	private int cellSize;
 	private int width;
 	private int squareSize;
@@ -57,7 +57,7 @@ public class GameBoard extends Pane {
 	 * @param gameMode
 	 * @param gameController
 	 */
-	public GameBoard(int size, GameMode gameMode, GameController gameController) {
+	public GameBoard(final int size, final GameMode gameMode, final GameController gameController) {
 
 		gridSize = size;
 		this.mode = gameMode;
@@ -90,6 +90,8 @@ public class GameBoard extends Pane {
 			this.squareSize = 65;
 			this.width = 3;
 			break;
+		default:
+			break;
 		}
 		setBackgroundColor();
 		setTitle();
@@ -119,7 +121,6 @@ public class GameBoard extends Pane {
 		this.reset.setOnAction(e -> gameController.pressRT(e));
 		this.getChildren().add(this.reset);
 	}
-
 
 	/**
 	 * This method set the move points.
@@ -179,6 +180,9 @@ public class GameBoard extends Pane {
 			case 7:
 				this.title.setText("7x7 MODE");
 				break;
+			default:
+				this.title.setText("NO MODE");
+				break;
 			}
 		} else {
 			this.title.setText("ALTERNATIVE MODE");
@@ -197,8 +201,8 @@ public class GameBoard extends Pane {
 	 * @param j
 	 * @return
 	 */
-	private Rectangle createCell(int i, int j) {
-		var cell = new Rectangle(i * cellSize, j * cellSize, cellSize, cellSize);
+	private Rectangle createCell(final int i, final int j) {
+		final var cell = new Rectangle(i * cellSize, j * cellSize, cellSize, cellSize);
 		switch (gridSize) {
 		case 4:
 			cell.getStyleClass().add("game-grid-cell4");
@@ -211,6 +215,8 @@ public class GameBoard extends Pane {
 			break;
 		case 7:
 			cell.getStyleClass().add("game-grid-cell7");
+			break;
+		default:
 			break;
 		}
 		return cell;
@@ -253,6 +259,8 @@ public class GameBoard extends Pane {
 		case 7:
 			vBox.setLayoutY(172);
 			break;
+		default:
+			break;
 		}
 		this.getChildren().add(this.vBox);
 	}
@@ -274,9 +282,9 @@ public class GameBoard extends Pane {
 	 * 
 	 * @param tile
 	 */
-	public void addTile(Tile tile) {
-		double layoutX = tile.getPosition().getX() * cellSize + width;
-		double layoutY = tile.getPosition().getY() * cellSize + width;
+	private void addTile(final Tile tile) {
+		final double layoutX = tile.getPosition().getX() * cellSize + width;
+		final double layoutY = tile.getPosition().getY() * cellSize + width;
 		this.tileV = new TileView(tile, squareSize, gridSize);
 		this.tileV.setLayoutX(layoutX);
 		this.tileV.setLayoutY(layoutY);
@@ -288,9 +296,9 @@ public class GameBoard extends Pane {
 	 * 
 	 * @param score
 	 */
-	public void updateScore(int score) {
+	public void updateScore(final int score) {
 		animateScore(score);
-		int myScore = Integer.parseInt(points.getText()) + score;
+		final int myScore = Integer.parseInt(points.getText()) + score;
 		this.points.setText(Integer.toString(myScore));
 	}
 
@@ -299,7 +307,7 @@ public class GameBoard extends Pane {
 	 * 
 	 * @param score
 	 */
-	private void animateScore(int score) {
+	private void animateScore(final int score) {
 		if (score == 0) {
 			return;
 		}
@@ -307,7 +315,7 @@ public class GameBoard extends Pane {
 		this.movePoints.setText("+" + score);
 		this.movePoints.setOpacity(1);
 
-		double posX = movePoints.localToScene(movePoints.getWidth() / 2d, 0).getX();
+		final double posX = movePoints.localToScene(movePoints.getWidth() / 2d, 0).getX();
 		this.movePoints.setTranslateX(0);
 		this.movePoints.setTranslateX(movePoints.sceneToLocal(posX, 0).getX() - movePoints.getWidth() / 2d);
 		this.movePoints.setLayoutY(20);
@@ -315,7 +323,7 @@ public class GameBoard extends Pane {
 		final var kvO = new KeyValue(movePoints.opacityProperty(), 0);
 		final var kvY = new KeyValue(movePoints.layoutYProperty(), 100);
 
-		var animationDuration = Duration.millis(600);
+		final var animationDuration = Duration.millis(600);
 		final KeyFrame kfO = new KeyFrame(animationDuration, kvO);
 		final KeyFrame kfY = new KeyFrame(animationDuration, kvY);
 
@@ -332,7 +340,7 @@ public class GameBoard extends Pane {
 	 * 
 	 * @param grid
 	 */
-	public void updateGridClassic(Map<Pair<Integer, Integer>, Tile> grid) {
+	public void updateGridClassic(final Map<Pair<Integer, Integer>, Tile> grid) {
 		this.gridGroup.getChildren().clear();
 		createGrid();
 		grid.values().stream().filter(Objects::nonNull).forEach(t -> this.addTile(t));
@@ -344,8 +352,8 @@ public class GameBoard extends Pane {
 	 * @param tiles
 	 * @param alternativeTiles
 	 */
-	public void updateGridAlternative(Map<Pair<Integer, Integer>, Tile> tiles,
-			Map<Pair<Integer, Integer>, AlternativeTile> alternativeTiles) {
+	public void updateGridAlternative(final Map<Pair<Integer, Integer>, Tile> tiles,
+			final Map<Pair<Integer, Integer>, AlternativeTile> alternativeTiles) {
 		this.gridGroup.getChildren().clear();
 		createGrid();
 		alternativeTiles.values().stream().filter(Objects::nonNull).forEach(t -> this.addAlternativeTile(t));
@@ -357,9 +365,9 @@ public class GameBoard extends Pane {
 	 * 
 	 * @param t
 	 */
-	private void addAlternativeTile(AlternativeTile t) {
-		double layoutX = t.getPosition().getX() * cellSize + width;
-		double layoutY = t.getPosition().getY() * cellSize + width;
+	private void addAlternativeTile(final AlternativeTile t) {
+		final double layoutX = t.getPosition().getX() * cellSize + width;
+		final double layoutY = t.getPosition().getY() * cellSize + width;
 		this.alternativeTileV = new AlternativeTileView(t);
 		this.alternativeTileV.setLayoutX(layoutX);
 		this.alternativeTileV.setLayoutY(layoutY);

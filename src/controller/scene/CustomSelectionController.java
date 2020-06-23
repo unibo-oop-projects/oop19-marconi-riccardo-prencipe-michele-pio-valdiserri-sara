@@ -19,7 +19,6 @@ import view.utils.FXMLPath;
  */
 public class CustomSelectionController {
 
-	private Random r;
 	private final static int BASE_SIZE = 4;
 	private final static int SIZE_5 = 5;
 	private final static int SIZE_6 = 6;
@@ -43,9 +42,10 @@ public class CustomSelectionController {
 	 * @param event
 	 */
 	@FXML
-	private void pressRandom(ActionEvent event) {
+	private void pressRandom(final ActionEvent event) {
+		final Random r;
 		r = new Random();
-		Button btn = (Button) event.getSource();
+		final Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
 		new Game2048().startGame(r.nextInt(4) + BASE_SIZE, GameMode.CLASSIC);
 	}
@@ -56,8 +56,8 @@ public class CustomSelectionController {
 	 * @param event
 	 */
 	@FXML
-	private void press5X5(ActionEvent event) {
-		Button btn = (Button) event.getSource();
+	private void press5X5(final ActionEvent event) {
+		final Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
 		new Game2048().startGame(SIZE_5, GameMode.CLASSIC);
 	}
@@ -68,8 +68,8 @@ public class CustomSelectionController {
 	 * @param event
 	 */
 	@FXML
-	private void press6X6(ActionEvent event) {
-		Button btn = (Button) event.getSource();
+	private void press6X6(final ActionEvent event) {
+		final Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
 		new Game2048().startGame(SIZE_6, GameMode.CLASSIC);
 	}
@@ -80,8 +80,8 @@ public class CustomSelectionController {
 	 * @param event
 	 */
 	@FXML
-	private void press7X7(ActionEvent event) {
-		Button btn = (Button) event.getSource();
+	private void press7X7(final ActionEvent event) {
+		final Button btn = (Button) event.getSource();
 		btn.getScene().getWindow().hide();
 		new Game2048().startGame(SIZE_7, GameMode.CLASSIC);
 	}
@@ -93,9 +93,9 @@ public class CustomSelectionController {
 	 * @throws IOException
 	 */
 	@FXML
-	private void pressTBCustom(ActionEvent event) throws IOException {
+	private void pressTBCustom(final ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
-		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
+		final Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
 		this.rootPane.getChildren().add(root);
 	}
 

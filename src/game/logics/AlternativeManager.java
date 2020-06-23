@@ -7,15 +7,15 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 /**
- * This class manage the alternative game mode, extending the Game Manager class.
+ * This class manage the alternative game mode, extending the Game Manager
+ * class.
  */
 public class AlternativeManager extends GameManager {
 
 	private Map<Pair<Integer, Integer>, AlternativeTile> alternativeTilesGrid;
-	private AlternativeTile alternativeTile;
 	private List<Integer> traversalX;
 	private List<Integer> traversalY;
-	private int size;
+	private final int size;
 	private int value;
 
 	/**
@@ -23,7 +23,7 @@ public class AlternativeManager extends GameManager {
 	 * 
 	 * @param gridSize
 	 */
-	public AlternativeManager(int gridSize) {
+	public AlternativeManager(final int gridSize) {
 		super(gridSize);
 		this.size = gridSize;
 		initTilesGrid();
@@ -52,8 +52,9 @@ public class AlternativeManager extends GameManager {
 	 * @param value
 	 * @param randomPosition
 	 */
-	public void addAlternativeTile(int value, Pair<Integer, Integer> randomPosition) {
-		this.alternativeTile = new AlternativeTile(value, randomPosition);
+	public void addAlternativeTile(final int value, final Pair<Integer, Integer> randomPosition) {
+		final AlternativeTile alternativeTile;
+		alternativeTile = new AlternativeTile(value, randomPosition);
 		alternativeTile.setPosition(randomPosition);
 		alternativeTilesGrid.put(randomPosition, alternativeTile);
 	}
@@ -66,19 +67,16 @@ public class AlternativeManager extends GameManager {
 	public void controlAlternativePos() {
 		traversalX.forEach(x -> {
 			traversalY.forEach(y -> {
-				var pos = new Pair<Integer, Integer>(x, y);
+				final var pos = new Pair<Integer, Integer>(x, y);
 				if ((grid.get(pos) != null) && (alternativeTilesGrid.get(pos) != null)) {
 					this.value = grid.get(pos).getValue() * alternativeTilesGrid.get(pos).getValue();
-					switch (this.value) {
-					case 0:
+					if (this.value == 0) {
 						grid.replace(pos, null);
-						break;
-					default:
-						var tile = new Tile(this.value);
+					} else {
+						final var tile = new Tile(this.value);
 						tile.setPosition(pos);
 						grid.replace(pos, tile);
 						myScore = myScore + this.value;
-						break;
 					}
 					alternativeTilesGrid.remove(pos);
 				}

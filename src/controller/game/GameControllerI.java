@@ -12,11 +12,6 @@ import javafx.event.ActionEvent;
 public interface GameControllerI {
 
 	/**
-	 * This method listen the commands from the keyboard and set the directions.
-	 */
-	void addKeyListener();
-
-	/**
 	 * This method manages the model and the view.
 	 * 
 	 * @param direction

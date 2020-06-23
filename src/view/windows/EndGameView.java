@@ -4,7 +4,6 @@ import javafx.scene.layout.*;
 import javafx.scene.control.TextArea;
 import controller.game.GameController;
 import game.logics.GameManagerI;
-import game.logics.GameMode;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -14,15 +13,15 @@ import javafx.scene.text.Font;
 
 public class EndGameView extends Pane {
 
-	private Label textFinal;
-	private Label txtLogin;
-	private Rectangle gameFinish;
-	private Button turnBack;
-	private Button reset;
-	private Button save;
-	private TextArea textArea;
-	private GameController controller;
-	private GameManagerI.GameStatus status;
+	private final Label textFinal;
+	private final Label txtLogin;
+	private final Rectangle gameFinish;
+	private final Button turnBack;
+	private final Button reset;
+	private final Button save;
+	private final TextArea textArea;
+	private final GameController controller;
+	private final GameManagerI.GameStatus status;
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
 
@@ -33,7 +32,7 @@ public class EndGameView extends Pane {
 	 * @param gameMode
 	 * @param gameController
 	 */
-	public EndGameView(GameMode gameMode, GameController gameController) {
+	public EndGameView(final GameController gameController) {
 		this.textFinal = new Label();
 		this.txtLogin = new Label();
 		this.gameFinish = new Rectangle();
@@ -52,7 +51,7 @@ public class EndGameView extends Pane {
 	 * 
 	 * @param score
 	 */
-	public void setWin(int score) {
+	public void setWin(final int score) {
 		this.gameFinish.setFill(Color.ORANGE);
 		this.textFinal.setPrefSize(500, 200);
 		this.textFinal.setText("  YOU WIN!\nSCORE: " + score);
@@ -71,7 +70,7 @@ public class EndGameView extends Pane {
 	 * 
 	 * @param score
 	 */
-	public void setLost(int score) {
+	public void setLost(final int score) {
 		this.gameFinish.setFill(Color.BLACK);
 		this.textFinal.setAlignment(Pos.CENTER);
 		this.textFinal.setText("GAME \n OVER");
@@ -146,7 +145,7 @@ public class EndGameView extends Pane {
 	 * This method allows to save the result in the ranking and it will be linked 
 	 * to the name insert in the login.
 	 */
-	void pressSave() {
+	public void pressSave() {
 		this.controller.addRankingScore(textArea.getText().toString());
 		this.save.setDisable(true);
 		System.out.println("Salvato");

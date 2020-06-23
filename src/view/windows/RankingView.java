@@ -23,12 +23,12 @@ public class RankingView extends Pane {
 
 	private static final int SCREEN_WIDTH = 900;
 	private static final int SCREEN_HEIGTH = 700;
-	private Rectangle background;
-	private RankingManager rankingM;
-	private Button turnBack;
-	private Label title;
+	private final Rectangle background;
+	private final RankingManager rankingM;
+	private final Button turnBack;
+	private final Label title;
 	private GridPane gridPane;
-	private ArrayList<HighScore> score;
+	private final ArrayList<HighScore> score;
 
 	/**
 	 * Constructor.
@@ -83,11 +83,12 @@ public class RankingView extends Pane {
 	 * @param score
 	 * @return label
 	 */
-	private Label createCell(int rows, int cols, ArrayList<HighScore> score) {
-		Label cell = new Label();
+	private Label createCell(final int rows, final int cols, ArrayList<HighScore> score) {
+		final Label cell = new Label();
+		int r = rows;
 		cell.setAlignment(Pos.CENTER);
 		cell.setPrefSize(200, 200);
-		switch (rows) {
+		switch (r) {
 		case 0:
 			cell.getStyleClass().add("ranking-tables");
 			switch (cols) {
@@ -106,26 +107,30 @@ public class RankingView extends Pane {
 			case 4:
 				cell.setText("GRID SIZE");
 				break;
+			default:
+				break;
 			}
 			break;
 		default:
 			cell.getStyleClass().add("ranking-cell");
-			rows = rows - 1;
+			r = r - 1;
 			switch (cols) {
 			case 0:
-				cell.setText(Integer.toString(rows + 1));
+				cell.setText(Integer.toString(r + 1));
 				break;
 			case 1:
-				cell.setText(Integer.toString(score.get(rows).getScore()));
+				cell.setText(Integer.toString(score.get(r).getScore()));
 				break;
 			case 2:
-				cell.setText(score.get(rows).getName());
+				cell.setText(score.get(r).getName());
 				break;
 			case 3:
-				cell.setText(score.get(rows).getMode().toString());
+				cell.setText(score.get(r).getMode().toString());
 				break;
 			case 4:
-				cell.setText(Integer.toString(score.get(rows).getSize()));
+				cell.setText(Integer.toString(score.get(r).getSize()));
+				break;
+			default:
 				break;
 			}
 			break;

@@ -27,9 +27,9 @@ public class MenuController {
 	 * @throws IOException
 	 */
 	@FXML
-	private void pressHowToPlay(ActionEvent event) throws IOException {
+	private void pressHowToPlay(final ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
-		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.HOWTOPLAY.getPath()));
+		final Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.HOWTOPLAY.getPath()));
 		this.rootPane.getChildren().add(root);
 	}
 
@@ -40,9 +40,9 @@ public class MenuController {
 	 * @throws IOException
 	 */
 	@FXML
-	private void pressModeSelection(ActionEvent event) throws IOException {
+	private void pressModeSelection(final ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
-		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
+		final Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
 		this.rootPane.getChildren().add(root);
 	}
 
@@ -53,9 +53,9 @@ public class MenuController {
 	 * @throws IOException
 	 */
 	@FXML
-	private void pressRanking(ActionEvent event) throws IOException {
+	private void pressRanking(final ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
-		Parent root = new RankingView();
+		final Parent root = new RankingView();
 		this.rootPane.getChildren().add(root);
 	}
 

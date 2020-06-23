@@ -23,7 +23,7 @@ public class Game2048 extends Stage {
 		this.getIcons().add(ImageViewObject.LOGO.getImage());
 	}
 
-	public void startGame(int size, GameMode mode) {
+	public void startGame(final int size, final GameMode mode) {
 		this.gameController = new GameController(size, mode);
 		this.scene = new Scene(gameController);
 		this.scene.getStylesheets().add("view/style/style.css");
