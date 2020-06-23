@@ -5,18 +5,18 @@ package game.logics;
  */
 public enum GameMode {
 
-	/**
-	 * This mode is set when there isn't a mode.
-	 */
-	NO_MODE,
+    /**
+     * This mode is set when there isn't a mode.
+     */
+    NO_MODE,
 
-	/**
-	 * Classic game mode.
-	 */
-	CLASSIC,
+    /**
+     * Classic game mode.
+     */
+    CLASSIC,
 
-	/**
-	 * Alternative game mode.
-	 */
-	ALTERNATIVE
+    /**
+     * Alternative game mode.
+     */
+    ALTERNATIVE
 }

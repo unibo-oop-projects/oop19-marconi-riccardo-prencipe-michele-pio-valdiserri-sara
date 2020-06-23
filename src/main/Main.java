@@ -13,6 +13,6 @@ public class Main {
      * @param args of method
      */
     public static void main(final String[] args) {
-	Application.launch(view.sceneLoader.SceneLoader.class, args);
+        Application.launch(view.sceneLoader.SceneLoader.class, args);
     }
 }

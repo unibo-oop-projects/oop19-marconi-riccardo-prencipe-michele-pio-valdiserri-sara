@@ -4,45 +4,40 @@ import java.util.Map;
 
 /**
  *
- * this is the interface for gameManager
+ * This is the interface for gameManager.
  *
  */
 public interface GameManagerI {
-    
-    
+
     /**
-     * enum for the game status
+     * Enumeration for the game status.
      *
      */
     enum GameStatus {
-	EXIT, PLAYING, WIN, LOST,
+        EXIT, PLAYING, WIN, LOST,
     }
 
-    
     /**
-     * this method initialize a new grid with its positions.
+     * This method initialize a new grid with its positions.
      */
     void initGrid();
-    
+
     /**
-     * this method start a new game with two new tile in two random positions
+     * This method start a new game with two new tile in two random positions.
      */
     void startGame();
 
-    
     /**
-     * this method deals with add a new tile in random position
+     * This method deals with add a new tile in random position.
      * 
      * @param randomPosition
      */
     void addNewTile(Pair<Integer, Integer> randomPosition);
-    
-    
 
     /**
      * 
-     * this method moves the tiles from a starting position towards its farthest
-     * square in the direction with the necessary checks
+     * This method moves the tiles from a starting position towards its farthest
+     * square in the direction with the necessary checks.
      * 
      * @param direction
      */
@@ -53,27 +48,32 @@ public interface GameManagerI {
      */
     int getScore();
 
-    
     /**
      * @return grid with updated positions
      */
     Map<Pair<Integer, Integer>, Tile> getGrid();
 
-    
+    /**
+     * This method return the game status.
+     * 
+     * @return gameStatus
+     */
     GameStatus getGameStatus();
 
     /**
-     * @return a new random free position 
+     * @return a new random free position
      */
     Pair<Integer, Integer> findRandomFreePosition();
 
+    /**
+     * This method allow to quit the game.
+     */
     void quitGame();
 
-    
     /**
      * @param thisPos
      * @param nextPosition
-     * @return if two tiles are mergeable
+     * @return if two tiles are merge able.
      */
     boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition);
 

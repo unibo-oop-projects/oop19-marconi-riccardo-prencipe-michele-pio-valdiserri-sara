@@ -21,159 +21,159 @@ import view.utils.FXMLPath;
  */
 public class RankingView extends Pane {
 
-	private static final int SCREEN_WIDTH = 900;
-	private static final int SCREEN_HEIGTH = 700;
-	private final Rectangle background;
-	private final RankingManager rankingM;
-	private final Button turnBack;
-	private final Label title;
-	private GridPane gridPane;
-	private final ArrayList<HighScore> score;
+    private static final int SCREEN_WIDTH = 900;
+    private static final int SCREEN_HEIGTH = 700;
+    private final Rectangle background;
+    private final RankingManager rankingM;
+    private final Button turnBack;
+    private final Label title;
+    private GridPane gridPane;
+    private final ArrayList<HighScore> score;
 
-	/**
-	 * Constructor.
-	 */
-	public RankingView() {
-		this.rankingM = new RankingManager();
-		this.background = new Rectangle();
-		this.turnBack = new Button();
-		this.title = new Label();
-		this.gridPane = new GridPane();
-		this.score = rankingM.getHighscore();
-		setBackgroundColor();
-		setTitle();
-		createGrid();
-		setButtons();
-	}
+    /**
+     * Constructor.
+     */
+    public RankingView() {
+        this.rankingM = new RankingManager();
+        this.background = new Rectangle();
+        this.turnBack = new Button();
+        this.title = new Label();
+        this.gridPane = new GridPane();
+        this.score = rankingM.getHighscore();
+        setBackgroundColor();
+        setTitle();
+        createGrid();
+        setButtons();
+    }
 
-	/**
-	 * This method set title of the ranking view.
-	 */
-	private void setTitle() {
-		this.title.setText("RANKING");
-		this.title.setAlignment(Pos.CENTER);
-		this.title.setPrefSize(500, 75);
-		this.title.getStyleClass().add("game-title");
-		this.title.setLayoutX(((SCREEN_WIDTH / 2) - 250));
-		this.getChildren().add(this.title);
-	}
+    /**
+     * This method set title of the ranking view.
+     */
+    private void setTitle() {
+        this.title.setText("RANKING");
+        this.title.setAlignment(Pos.CENTER);
+        this.title.setPrefSize(500, 75);
+        this.title.getStyleClass().add("game-title");
+        this.title.setLayoutX(((SCREEN_WIDTH / 2) - 250));
+        this.getChildren().add(this.title);
+    }
 
-	/**
-	 * This method create the grid of the ranking.
-	 */
-	private void createGrid() {
-		this.gridPane = new GridPane();
-		this.gridPane.setPrefSize(650, 500);
-		this.gridPane.setLayoutX((SCREEN_WIDTH / 2) - 325);
-		this.gridPane.setLayoutY(150);
-		this.gridPane.setAlignment(Pos.CENTER);
-		for (int rows = 0; rows < 11; rows++) {
-			for (int cols = 0; cols < 5; cols++) {
-				this.gridPane.add(createCell(rows, cols, this.score), cols, rows);
-			}
-		}
-		this.getChildren().add(gridPane);
-	}
+    /**
+     * This method create the grid of the ranking.
+     */
+    private void createGrid() {
+        this.gridPane = new GridPane();
+        this.gridPane.setPrefSize(650, 500);
+        this.gridPane.setLayoutX((SCREEN_WIDTH / 2) - 325);
+        this.gridPane.setLayoutY(150);
+        this.gridPane.setAlignment(Pos.CENTER);
+        for (int rows = 0; rows < 11; rows++) {
+            for (int cols = 0; cols < 5; cols++) {
+                this.gridPane.add(createCell(rows, cols, this.score), cols, rows);
+            }
+        }
+        this.getChildren().add(gridPane);
+    }
 
-	/**
-	 * This method create the cell of the grid.
-	 * 
-	 * @param rows
-	 * @param cols
-	 * @param score
-	 * @return label
-	 */
-	private Label createCell(final int rows, final int cols, ArrayList<HighScore> score) {
-		final Label cell = new Label();
-		int r = rows;
-		cell.setAlignment(Pos.CENTER);
-		cell.setPrefSize(200, 200);
-		switch (r) {
-		case 0:
-			cell.getStyleClass().add("ranking-tables");
-			switch (cols) {
-			case 0:
-				cell.setText("N.");
-				break;
-			case 1:
-				cell.setText("SCORE");
-				break;
-			case 2:
-				cell.setText("NAME");
-				break;
-			case 3:
-				cell.setText("MODE");
-				break;
-			case 4:
-				cell.setText("GRID SIZE");
-				break;
-			default:
-				break;
-			}
-			break;
-		default:
-			cell.getStyleClass().add("ranking-cell");
-			r = r - 1;
-			switch (cols) {
-			case 0:
-				cell.setText(Integer.toString(r + 1));
-				break;
-			case 1:
-				cell.setText(Integer.toString(score.get(r).getScore()));
-				break;
-			case 2:
-				cell.setText(score.get(r).getName());
-				break;
-			case 3:
-				cell.setText(score.get(r).getMode().toString());
-				break;
-			case 4:
-				cell.setText(Integer.toString(score.get(r).getSize()));
-				break;
-			default:
-				break;
-			}
-			break;
-		}
-		return cell;
-	}
+    /**
+     * This method create the cell of the grid.
+     * 
+     * @param rows
+     * @param cols
+     * @param score
+     * @return label
+     */
+    private Label createCell(final int rows, final int cols, ArrayList<HighScore> score) {
+        final Label cell = new Label();
+        int r = rows;
+        cell.setAlignment(Pos.CENTER);
+        cell.setPrefSize(200, 200);
+        switch (r) {
+        case 0:
+            cell.getStyleClass().add("ranking-tables");
+            switch (cols) {
+            case 0:
+                cell.setText("N.");
+                break;
+            case 1:
+                cell.setText("SCORE");
+                break;
+            case 2:
+                cell.setText("NAME");
+                break;
+            case 3:
+                cell.setText("MODE");
+                break;
+            case 4:
+                cell.setText("GRID SIZE");
+                break;
+            default:
+                break;
+            }
+            break;
+        default:
+            cell.getStyleClass().add("ranking-cell");
+            r = r - 1;
+            switch (cols) {
+            case 0:
+                cell.setText(Integer.toString(r + 1));
+                break;
+            case 1:
+                cell.setText(Integer.toString(score.get(r).getScore()));
+                break;
+            case 2:
+                cell.setText(score.get(r).getName());
+                break;
+            case 3:
+                cell.setText(score.get(r).getMode().toString());
+                break;
+            case 4:
+                cell.setText(Integer.toString(score.get(r).getSize()));
+                break;
+            default:
+                break;
+            }
+            break;
+        }
+        return cell;
+    }
 
-	/**
-	 * This method set the background of the window.
-	 */
-	private void setBackgroundColor() {
-		this.background.setLayoutX(0);
-		this.background.setWidth(SCREEN_WIDTH);
-		this.background.setHeight(SCREEN_HEIGTH);
-		this.background.setFill(Color.ORANGE);
-		this.background.setStroke(Paint.valueOf("#793101"));
-		this.getChildren().add(this.background);
-	}
+    /**
+     * This method set the background of the window.
+     */
+    private void setBackgroundColor() {
+        this.background.setLayoutX(0);
+        this.background.setWidth(SCREEN_WIDTH);
+        this.background.setHeight(SCREEN_HEIGTH);
+        this.background.setFill(Color.ORANGE);
+        this.background.setStroke(Paint.valueOf("#793101"));
+        this.getChildren().add(this.background);
+    }
 
-	/**
-	 * This method set the buttons of the view.
-	 */
-	private void setButtons() {
-		this.turnBack.setPrefSize(80, 80);
-		this.turnBack.setLayoutX(800);
-		this.turnBack.setLayoutY(590);
-		this.turnBack.setText("TURN\nBACK");
-		this.turnBack.getStyleClass().add("turnback-button");
-		this.turnBack.setOnAction(e -> pressTB());
-		this.getChildren().add(this.turnBack);
-	}
+    /**
+     * This method set the buttons of the view.
+     */
+    private void setButtons() {
+        this.turnBack.setPrefSize(80, 80);
+        this.turnBack.setLayoutX(800);
+        this.turnBack.setLayoutY(590);
+        this.turnBack.setText("TURN\nBACK");
+        this.turnBack.getStyleClass().add("turnback-button");
+        this.turnBack.setOnAction(e -> pressTB());
+        this.getChildren().add(this.turnBack);
+    }
 
-	/**
-	 * This method allow to return to the main menu window.
-	 */
-	private void pressTB() {
-		this.getChildren().clear();
-		Parent root;
-		try {
-			root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
-			this.getChildren().add(root);
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
+    /**
+     * This method allow to return to the main menu window.
+     */
+    private void pressTB() {
+        this.getChildren().clear();
+        Parent root;
+        try {
+            root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
+            this.getChildren().add(root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }

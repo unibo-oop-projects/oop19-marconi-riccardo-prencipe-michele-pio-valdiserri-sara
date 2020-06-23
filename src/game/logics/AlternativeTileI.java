@@ -5,24 +5,24 @@ package game.logics;
  */
 public interface AlternativeTileI {
 
-	/**
-	 * This method return the value of an alternative tile.
-	 * 
-	 * @return value
-	 */
-	int getValue();
+    /**
+     * This method return the value of an alternative tile.
+     * 
+     * @return value
+     */
+    int getValue();
 
-	/**
-	 * This method return the position of an alternative tile.
-	 * 
-	 * @return position
-	 */
-	Pair<Integer, Integer> getPosition();
+    /**
+     * This method return the position of an alternative tile.
+     * 
+     * @return position
+     */
+    Pair<Integer, Integer> getPosition();
 
-	/**
-	 * This method set the position of an alternative tile.
-	 * 
-	 * @param p
-	 */
-	void setPosition(Pair<Integer, Integer> p);
+    /**
+     * This method set the position of an alternative tile.
+     * 
+     * @param p
+     */
+    void setPosition(Pair<Integer, Integer> p);
 }
