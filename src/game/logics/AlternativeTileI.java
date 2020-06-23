@@ -22,7 +22,7 @@ public interface AlternativeTileI {
     /**
      * This method set the position of an alternative tile.
      * 
-     * @param p
+     * @param position
      */
-    void setPosition(Pair<Integer, Integer> p);
+    void setPosition(Pair<Integer, Integer> position);
 }

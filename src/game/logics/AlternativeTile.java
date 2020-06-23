@@ -17,7 +17,6 @@ public class AlternativeTile implements AlternativeTileI {
     public AlternativeTile(final int valueI, final Pair<Integer, Integer> positionI) {
         this.value = valueI;
         this.position = positionI;
-
     }
 
     @Override
