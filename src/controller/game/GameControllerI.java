@@ -33,12 +33,14 @@ public interface GameControllerI {
     /**
      * This method return the grid of the game.
      * 
-     * @return GameManager
+     * @return gameManager
      */
     Map<Pair<Integer, Integer>, Tile> getGameManager();
 
     /**
-     * @return This method return the size of the grid.
+     * This method return the size of the grid.
+     * 
+     * @return grid
      */
     int getGridDim();
 

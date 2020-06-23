@@ -12,17 +12,16 @@ public enum Direction {
     /**
      * This direction moves up a tile.
      */
-
     UP(0, -1),
+
     /**
      * This direction moves right a tile.
      */
-
     RIGHT(1, 0),
+
     /**
      * This direction moves down a tile.
      */
-
     DOWN(0, 1),
 
     /**

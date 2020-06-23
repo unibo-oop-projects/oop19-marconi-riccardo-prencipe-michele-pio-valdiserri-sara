@@ -34,14 +34,13 @@ public class AlternativeTile implements TileI {
         this.position = p;
     }
 
-	@Override
-	public void setMerged(boolean b) {
-	}
+    @Override
+    public void setMerged(boolean b) {
+    }
 
-
-	@Override
-	public boolean isMerged() {
-		return false;
-	}
+    @Override
+    public boolean isMerged() {
+        return false;
+    }
 
 }

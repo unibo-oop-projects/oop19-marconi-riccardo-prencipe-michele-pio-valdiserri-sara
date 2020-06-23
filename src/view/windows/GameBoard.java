@@ -342,34 +342,21 @@ public class GameBoard extends Pane implements GameBoardI {
         this.gridGroup.getChildren().add(alternativeTileV);
     }
 
-    /**
-     * This method update the score of the game.
-     * 
-     * @param score
-     */
+    @Override
     public void updateScore(final int score) {
         animateScore(score);
         final int myScore = Integer.parseInt(points.getText()) + score;
         this.points.setText(Integer.toString(myScore));
     }
 
-    /**
-     * This method update the grid when the mode is set on classic.
-     * 
-     * @param grid
-     */
+    @Override
     public void updateGridClassic(final Map<Pair<Integer, Integer>, Tile> grid) {
         this.gridGroup.getChildren().clear();
         createGrid();
         grid.values().stream().filter(Objects::nonNull).forEach(t -> this.addTile(t));
     }
 
-    /**
-     * This method update the grid when the mode is set on alternative.
-     * 
-     * @param tiles
-     * @param alternativeTiles
-     */
+    @Override
     public void updateGridAlternative(final Map<Pair<Integer, Integer>, Tile> tiles,
             final Map<Pair<Integer, Integer>, AlternativeTile> alternativeTiles) {
         this.gridGroup.getChildren().clear();
