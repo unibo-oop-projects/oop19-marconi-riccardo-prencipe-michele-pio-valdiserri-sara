@@ -135,16 +135,16 @@ public class GameControllerImpl extends Pane implements GameController {
             gameBoard.updateGridClassic(gameManager.getGrid());
             break;
         case ALTERNATIVE:
-        	this.turn = this.turn + 1;
-        	if ((position != null) && (this.turn % FIVE_TURN != 0)) {
-        		gameManager.addNewTile(position);
-        	} else if (position != null) {
-        		if (tileTurn % 2 == 0) {
-        			this.tileTurn = this.tileTurn + 1;
-        			((AlternativeManagerImpl) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X0, position);
-        		} else {
-        			this.tileTurn = this.tileTurn + 1;
-        			((AlternativeManagerImpl) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X2, position);
+            this.turn = this.turn + 1;
+            if ((position != null) && (this.turn % FIVE_TURN != 0)) {
+                gameManager.addNewTile(position);
+            } else if (position != null) {
+                if (tileTurn % 2 == 0) {
+                    this.tileTurn = this.tileTurn + 1;
+                    ((AlternativeManagerImpl) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X0, position);
+                } else {
+                    this.tileTurn = this.tileTurn + 1;
+                    ((AlternativeManagerImpl) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X2, position);
                 }
             }
             ((AlternativeManagerImpl) gameManager).controlAlternativePos();

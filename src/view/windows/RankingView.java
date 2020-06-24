@@ -24,6 +24,8 @@ public class RankingView extends Pane {
     private static final int SCREEN_WIDTH = 900;
     private static final int SCREEN_HEIGTH = 700;
     private static final int CELL_SIZE = 200;
+    private static final int GRID_X = 650;
+    private static final int GRID_Y = 500;
     private static final int N_OF_COLS = 5;
     private static final int N_OF_ROWS = 11;
     private final Rectangle background;
@@ -66,8 +68,8 @@ public class RankingView extends Pane {
      */
     private void createGrid() {
         this.gridPane = new GridPane();
-        this.gridPane.setPrefSize(650, 500);
-        this.gridPane.setLayoutX((SCREEN_WIDTH / 2) - 325);
+        this.gridPane.setPrefSize(GRID_X, GRID_Y);
+        this.gridPane.setLayoutX((SCREEN_WIDTH / 2) - GRID_X / 2);
         this.gridPane.setLayoutY(150);
         this.gridPane.setAlignment(Pos.CENTER);
         for (int rows = 0; rows < N_OF_ROWS; rows++) {

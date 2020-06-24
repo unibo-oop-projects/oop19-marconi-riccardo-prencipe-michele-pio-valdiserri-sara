@@ -5,10 +5,6 @@ package view.utils;
  *
  */
 public enum FXMLPath {
-    /**
-     * Ranking menu.
-     */
-    RANKING("Ranking"),
 
     /**
      * Main menu.
@@ -24,11 +20,6 @@ public enum FXMLPath {
      * Mode selection menu.
      */
     MODE("ModeSelection"),
-
-    /**
-     * Classic game view.
-     */
-    CLASSIC("ClassicGame"),
 
     /**
      * Custom mode selection menu.

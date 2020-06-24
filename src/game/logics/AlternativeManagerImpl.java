@@ -82,7 +82,6 @@ public class AlternativeManagerImpl extends GameManagerImpl {
                 }
             });
         });
-
     }
 
     /**
