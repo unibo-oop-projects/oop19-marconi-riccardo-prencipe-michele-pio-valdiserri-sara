@@ -74,22 +74,22 @@ public class GameBoard extends Pane implements GameBoardI {
         this.turnBack = new Button();
         this.reset = new Button();
         switch (gridSize) {
-        case 4:
+        case SIZE_4:
             this.cellSize = 105;
             this.squareSize = 90;
             this.width = 8;
             break;
-        case 5:
+        case SIZE_5:
             cellSize = 95;
             this.squareSize = 85;
             this.width = 5;
             break;
-        case 6:
+        case SIZE_6:
             cellSize = 80;
             this.squareSize = 73;
             this.width = 4;
             break;
-        case 7:
+        case SIZE_7:
             cellSize = 70;
             this.squareSize = 65;
             this.width = 3;

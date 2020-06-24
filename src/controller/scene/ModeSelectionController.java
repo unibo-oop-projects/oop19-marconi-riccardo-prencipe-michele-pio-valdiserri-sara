@@ -23,7 +23,7 @@ public class ModeSelectionController {
     private BorderPane rootPane;
 
     private static final int CLASSIC_SIZE = 4;
-    
+
     /**
      * This method allows to turn back to main menu window.
      * 

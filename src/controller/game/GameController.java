@@ -53,7 +53,6 @@ public class GameController extends Pane implements GameControllerI {
         this.size = sizeG;
         this.gameMode = mode;
         this.score = 0;
-
         this.gameBoard = new GameBoard(gridSize, this.gameMode, this);
         switch (gameMode) {
         case CLASSIC:
@@ -74,7 +73,6 @@ public class GameController extends Pane implements GameControllerI {
             break;
         }
         this.gameBoard.updateGridClassic(gameManager.getGrid());
-
         this.getChildren().add(gameBoard);
         this.addKeyListener();
     }

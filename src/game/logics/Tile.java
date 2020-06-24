@@ -8,7 +8,7 @@ public class Tile implements TileI {
 
     private static final int TILE2 = 2;
     private static final int TILE4 = 4;
-    private static final double limit = 0.3;
+    private static final double LIMIT = 0.3;
 
     private final int value;
     private Pair<Integer, Integer> position;
@@ -42,7 +42,7 @@ public class Tile implements TileI {
      * 
      */
     public static Tile newRandomTile() {
-        return new Tile(Math.random() < limit ? TILE2 : TILE4);
+        return new Tile(Math.random() < LIMIT ? TILE2 : TILE4);
     }
 
     /**

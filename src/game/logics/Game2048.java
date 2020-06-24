@@ -6,19 +6,21 @@ import javafx.stage.Stage;
 import view.utils.ImageViewObject;
 
 /**
- * Frame for the game
+ * Frame for the game.
  *
  */
 public class Game2048 extends Stage {
 
     private GameController gameController;
     private Scene scene;
+    private static final int SCREEN_WIDTH = 914;
+    private static final int SCREEN_HEIGTH = 737;
 
     public Game2048() {
         this.setTitle("2048");
         this.setResizable(false);
-        this.setHeight(737);
-        this.setWidth(914);
+        this.setHeight(SCREEN_HEIGTH);
+        this.setWidth(SCREEN_WIDTH);
         this.centerOnScreen();
         this.getIcons().add(ImageViewObject.LOGO.getImage());
     }

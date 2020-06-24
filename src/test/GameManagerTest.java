@@ -1,7 +1,8 @@
 package test;
 
-import static org.junit.Assert.*;
-
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertTrue;
 import java.util.HashMap;
 import java.util.Map;
 import org.junit.Test;
@@ -19,6 +20,7 @@ public class GameManagerTest {
 
     private Map<Pair<Integer, Integer>, Tile> grid = new HashMap<>();
     private GameManager gm = new GameManager(4);
+    private static final int SCORE_TO_WIN = 2048;
 
     /**
      * This method check the initialize grid.
@@ -111,7 +113,7 @@ public class GameManagerTest {
                 grid.put(new Pair<>(i, j), tile);
                 tile.setPosition(new Pair<>(i, j));
                 value = value * 2;
-                if (value == 2048) {
+                if (value == SCORE_TO_WIN) {
                     value = 2;
                 }
             }

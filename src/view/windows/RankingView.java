@@ -23,6 +23,7 @@ public class RankingView extends Pane {
 
     private static final int SCREEN_WIDTH = 900;
     private static final int SCREEN_HEIGTH = 700;
+    private static final int CELL_SIZE = 200;
     private final Rectangle background;
     private final RankingManager rankingM;
     private final Button turnBack;
@@ -87,7 +88,7 @@ public class RankingView extends Pane {
         final Label cell = new Label();
         int r = rows;
         cell.setAlignment(Pos.CENTER);
-        cell.setPrefSize(200, 200);
+        cell.setPrefSize(CELL_SIZE, CELL_SIZE);
         switch (r) {
         case 0:
             cell.getStyleClass().add("ranking-tables");

@@ -1,23 +1,38 @@
 package view.utils;
 
 /**
- * This class create the string path to upload the scene of the game
+ * This class create the string path to upload the scene of the game.
  *
  */
 public enum FXMLPath {
     /**
-     * Fields to manage panels of the game.
+     * Ranking menu.
      */
     RANKING("Ranking"),
 
+    /**
+     * Main menu.
+     */
     MAINMENU("MainMenu"),
 
+    /**
+     * How To Play menu.
+     */
     HOWTOPLAY("HowToPlay"),
 
+    /**
+     * Mode selection menu.
+     */
     MODE("ModeSelection"),
 
+    /**
+     * Classic game view.
+     */
     CLASSIC("ClassicGame"),
 
+    /**
+     * Custom mode selection menu.
+     */
     CUSTOM("CustomModeSelection");
 
     /**
@@ -33,7 +48,7 @@ public enum FXMLPath {
      * @param nameScene of the scene to upload.
      */
     FXMLPath(final String nameScene) {
-	this.name = nameScene;
+        this.name = nameScene;
     }
 
     /**
@@ -42,6 +57,6 @@ public enum FXMLPath {
      * @return path of the scene to upload.
      */
     public String getPath() {
-	return this.path + this.name + this.extension;
+        return this.path + this.name + this.extension;
     }
 }
