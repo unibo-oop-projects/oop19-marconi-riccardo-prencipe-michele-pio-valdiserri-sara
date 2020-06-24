@@ -1,11 +1,13 @@
 package test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.HashMap;
 import java.util.Map;
-import org.junit.Test;
+import org.junit.jupiter.api.*;
+import org.junit.platform.commons.annotation.*;
 import game.logics.Direction;
 import game.logics.GameManagerImpl;
 import game.logics.Pair;
@@ -27,8 +29,10 @@ public class GameManagerTest {
      */
     @Test
     public void testInitializeBoardProducesTwoTiles() {
-        grid = gm.getGrid();
+        
         gm.initGrid();
+        grid = gm.getGrid();
+        gm.startGame();
         int numOfTilesFound = 0;
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -45,7 +49,10 @@ public class GameManagerTest {
      */
     @Test
     public void testMove() {
-        gm.moveTiles(Direction.UP);
+    	grid.clear();
+    	gm.initGrid();
+        gm.startGame();
+    	gm.moveTiles(Direction.UP);
         gm.moveTiles(Direction.LEFT);
         grid = gm.getGrid();
         assertTrue(grid.get(new Pair<>(0, 0)) != null);
@@ -58,8 +65,8 @@ public class GameManagerTest {
     public void testScore() {
         grid = gm.getGrid();
         gm.initGrid();
-        final int score = gm.getScore();
-        assertNotEquals(null, score);
+        final int score = gm.getScore();        
+        assertEquals(0,score);
     }
 
     /**
