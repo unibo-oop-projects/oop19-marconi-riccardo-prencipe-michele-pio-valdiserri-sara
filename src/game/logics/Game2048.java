@@ -1,6 +1,6 @@
 package game.logics;
 
-import controller.game.GameController;
+import controller.game.GameControllerImpl;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import view.utils.ImageViewObject;
@@ -11,7 +11,7 @@ import view.utils.ImageViewObject;
  */
 public class Game2048 extends Stage {
 
-    private GameController gameController;
+    private GameControllerImpl gameController;
     private Scene scene;
     private static final int SCREEN_WIDTH = 914;
     private static final int SCREEN_HEIGTH = 737;
@@ -32,7 +32,7 @@ public class Game2048 extends Stage {
      * @param mode
      */
     public void startGame(final int size, final GameMode mode) {
-        this.gameController = new GameController(size, mode);
+        this.gameController = new GameControllerImpl(size, mode);
         this.scene = new Scene(gameController);
         this.scene.getStylesheets().add("view/style/style.css");
         this.setScene(scene);

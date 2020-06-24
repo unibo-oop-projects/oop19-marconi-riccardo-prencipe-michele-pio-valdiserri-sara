@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.junit.Test;
 import game.logics.Direction;
-import game.logics.GameManager;
+import game.logics.GameManagerImpl;
 import game.logics.Pair;
 import game.logics.Tile;
 
@@ -19,7 +19,7 @@ import game.logics.Tile;
 public class GameManagerTest {
 
     private Map<Pair<Integer, Integer>, Tile> grid = new HashMap<>();
-    private GameManager gm = new GameManager(4);
+    private GameManagerImpl gm = new GameManagerImpl(4);
     private static final int SCORE_TO_WIN = 2048;
 
     /**

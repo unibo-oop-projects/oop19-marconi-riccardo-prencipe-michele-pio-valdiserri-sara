@@ -10,7 +10,7 @@ import java.util.stream.IntStream;
  * This class manage the alternative game mode, extending the Game Manager
  * class.
  */
-public class AlternativeManager extends GameManager {
+public class AlternativeManager extends GameManagerImpl {
 
     private Map<Pair<Integer, Integer>, AlternativeTile> alternativeTilesGrid;
     private List<Integer> traversalX;

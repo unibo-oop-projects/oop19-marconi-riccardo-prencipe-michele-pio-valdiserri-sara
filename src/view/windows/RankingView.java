@@ -3,7 +3,7 @@ package view.windows;
 import java.io.IOException;
 import java.util.ArrayList;
 import game.score.HighScore;
-import game.score.RankingManager;
+import game.score.RankingManagerImpl;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
@@ -25,7 +25,7 @@ public class RankingView extends Pane {
     private static final int SCREEN_HEIGTH = 700;
     private static final int CELL_SIZE = 200;
     private final Rectangle background;
-    private final RankingManager rankingM;
+    private final RankingManagerImpl rankingM;
     private final Button turnBack;
     private final Label title;
     private GridPane gridPane;
@@ -35,7 +35,7 @@ public class RankingView extends Pane {
      * Constructor.
      */
     public RankingView() {
-        this.rankingM = new RankingManager();
+        this.rankingM = new RankingManagerImpl();
         this.background = new Rectangle();
         this.turnBack = new Button();
         this.title = new Label();
