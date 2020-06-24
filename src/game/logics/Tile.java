@@ -45,27 +45,47 @@ public class Tile implements TileImpl {
         return new Tile(Math.random() < LIMIT ? TILE2 : TILE4);
     }
 
-    @Override
+    /**
+     * This method return the value of the tile.
+     * 
+     * @return value
+     */
     public int getValue() {
         return value;
     }
 
-    @Override
+    /**
+     * This method return the position of the Tile.
+     * 
+     * @return Position
+     */
     public Pair<Integer, Integer> getPosition() {
         return position;
     }
 
-   @Override
+    /**
+     * This method sets the position of the tile inside the grid.
+     *
+     * @param p
+     */
     public void setPosition(final Pair<Integer, Integer> p) {
         this.position = p;
     }
 
-    @Override
+    /**
+     * This method set the merged status of the tile.
+     * 
+     * @param b
+     */
     public void setMerged(final boolean b) {
         merged = b;
     }
 
-    @Override
+    /**
+     * This method return the status of the merge, if is merged or not.
+     * 
+     * @return boolean
+     */
     public boolean isMerged() {
         return merged;
     }
