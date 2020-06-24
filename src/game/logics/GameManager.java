@@ -59,7 +59,6 @@ public interface GameManager {
      * @return gameStatus
      */
     GameStatus getGameStatus();
-    
     /**
      * @return a new random free position
      */

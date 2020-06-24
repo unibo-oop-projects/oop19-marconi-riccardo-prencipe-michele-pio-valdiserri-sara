@@ -40,7 +40,6 @@ public class GameManagerImpl implements GameManager {
     private final int gridSize;
     private List<Integer> traversalX;
     private List<Integer> traversalY;
-    private int maxValue;
     private GameManager.GameStatus status;
     private int mergePossible;
 
@@ -93,6 +92,11 @@ public class GameManagerImpl implements GameManager {
         grid.put(randomPosition, tile);
     }
 
+    /**
+     * Sort traverse if Direction is RIGHT or DOWN
+     * 
+     * @param direction
+     */
     private void sortGrid(final Direction direction) {
         Collections.sort(traversalX,
                 direction.equals(Direction.RIGHT) ? Collections.reverseOrder() : Integer::compareTo);
@@ -106,22 +110,22 @@ public class GameManagerImpl implements GameManager {
         sortGrid(direction);
         traversalX.forEach(x -> {
             traversalY.forEach(y -> {
-                final var thisPos = new Pair<>(x, y);
-                final var opTile = optionalTile(thisPos);
-                final var farthest = findFarthestPosition(thisPos, direction);
-                final var nextPosition = farthest.offset(direction);
-                if (optionalTile(nextPosition).isPresent() && opTile.isPresent() && isMergeable(thisPos, nextPosition)
-                        && !(optionalTile(nextPosition).get().isMerged())) {
+                final Pair<Integer,Integer> thisPos = new Pair<>(x, y);
+                final Optional<Tile> opTile = optionalTile(thisPos);
+                final Pair<Integer,Integer> farthest = findFarthestPosition(thisPos, direction);
+                final Pair<Integer,Integer> nextPosition = farthest.offset(direction);
+                final Optional<Tile> opNext= optionalTile(nextPosition);
+                if (opNext.isPresent() && opTile.isPresent() && isMergeable(thisPos, nextPosition)
+                        && !(opNext.get().isMerged())) {
                     final Tile tile = merge(opTile.get().getValue(), optionalTile(thisPos).get().getValue(),
                             nextPosition);
                     grid.replace(thisPos, null);
                     myScore += tile.getValue();
-                    this.maxValue = tile.getValue();
-                    if (maxValue == MAX_VALUE_TO_WIN) {
+                    if (tile.getValue() == MAX_VALUE_TO_WIN) {
                         this.status = GameManager.GameStatus.WIN;
                     }
                 } else if (opTile.isPresent() && !farthest.equals(thisPos)) {
-                    final var tile = opTile.get();
+                    final Tile tile = opTile.get();
                     grid.put(farthest, tile);
                     grid.replace(thisPos, null);
                     tile.setPosition(farthest);
@@ -153,9 +157,9 @@ public class GameManagerImpl implements GameManager {
         sortGrid(direction);
         traversalX.forEach(x -> {
             traversalY.forEach(y -> {
-                final var thisPos = new Pair<>(x, y);
-                final var opTile = optionalTile(thisPos);
-                final var nextPosition = thisPos.offset(direction);
+                final Pair<Integer,Integer> thisPos = new Pair<>(x, y);
+                final Optional<Tile> opTile = optionalTile(thisPos);
+                final Pair<Integer,Integer> nextPosition = thisPos.offset(direction);
                 if (optionalTile(nextPosition).isPresent() && opTile.isPresent()
                         && isMergeable(thisPos, nextPosition)) {
                     mergePossible++;
@@ -181,8 +185,8 @@ public class GameManagerImpl implements GameManager {
 
     @Override
     public boolean isMergeable(final Pair<Integer, Integer> thisPos, final Pair<Integer, Integer> nextPosition) {
-        final var first = optionalTile(thisPos).get();
-        final var second = optionalTile(nextPosition).get();
+        final Tile first = optionalTile(thisPos).get();
+        final Tile second = optionalTile(nextPosition).get();
         return first.getValue() == second.getValue();
     }
 
@@ -202,11 +206,12 @@ public class GameManagerImpl implements GameManager {
 
     @Override
     public Pair<Integer, Integer> findRandomFreePosition() {
-        final var freePositions = positions.stream().filter(l -> grid.get(l) == null).collect(Collectors.toList());
+        final List<Pair<Integer,Integer>> freePositions = positions.stream().filter(l -> grid.get(l) == null).collect(Collectors.toList());
+        Random rnd=new Random();
         if (freePositions.isEmpty()) {
             return null;
         }
-        return freePositions.get(new Random().nextInt(freePositions.size()));
+        return freePositions.get(rnd.nextInt(freePositions.size()));
     }
 
     /**

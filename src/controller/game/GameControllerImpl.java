@@ -29,6 +29,7 @@ public class GameControllerImpl extends Pane implements GameController {
     private static final int ALTERNATIVE_TILE_X0 = 0;
     private static final int ALTERNATIVE_TILE_X2 = 2;
     private static final int FIVE_TURN = 5;
+    
     private final int gridSize;
     private int turn;
     private int tileTurn;
