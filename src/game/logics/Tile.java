@@ -4,7 +4,7 @@ package game.logics;
  * This class describe how the tile is made.
  */
 
-public class Tile implements TileI {
+public class Tile implements TileImpl {
 
     private static final int TILE2 = 2;
     private static final int TILE4 = 4;

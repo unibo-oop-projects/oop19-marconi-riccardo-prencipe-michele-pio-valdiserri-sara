@@ -17,7 +17,7 @@ import view.windows.EndGameViewImpl;
 import view.windows.GameBoardImpl;
 import java.io.IOException;
 import java.util.Map;
-import game.logics.AlternativeManager;
+import game.logics.AlternativeManagerImpl;
 import game.logics.Direction;
 import game.logics.Game2048;
 
@@ -62,11 +62,11 @@ public class GameControllerImpl extends Pane implements GameController {
             this.gameBoard.updateGridClassic(gameManager.getGrid());
             break;
         case ALTERNATIVE:
-            gameManager = new AlternativeManager(gridSize);
+            gameManager = new AlternativeManagerImpl(gridSize);
             gameManager.initGrid();
             gameManager.startGame();
             this.gameBoard.updateGridAlternative(gameManager.getGrid(),
-                    ((AlternativeManager) gameManager).getAlternativeGrid());
+                    ((AlternativeManagerImpl) gameManager).getAlternativeGrid());
             break;
         default:
             System.out.println("NO GAME MODE");
@@ -142,16 +142,16 @@ public class GameControllerImpl extends Pane implements GameController {
                 } else if (position != null && gameManager.isTileMoved()) {
                     if (tileTurn % 2 == 0) {
                         this.tileTurn = this.tileTurn + 1;
-                        ((AlternativeManager) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X0, position);
+                        ((AlternativeManagerImpl) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X0, position);
                     } else {
                         this.tileTurn = this.tileTurn + 1;
-                        ((AlternativeManager) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X2, position);
+                        ((AlternativeManagerImpl) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X2, position);
                     }
                 }
             }
-            ((AlternativeManager) gameManager).controlAlternativePos();
+            ((AlternativeManagerImpl) gameManager).controlAlternativePos();
             gameBoard.updateGridAlternative(gameManager.getGrid(),
-                    ((AlternativeManager) gameManager).getAlternativeGrid());
+                    ((AlternativeManagerImpl) gameManager).getAlternativeGrid());
             break;
         default:
             System.out.println("NO GAME MODE");
