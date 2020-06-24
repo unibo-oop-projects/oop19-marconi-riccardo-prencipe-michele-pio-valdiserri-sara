@@ -42,7 +42,6 @@ public class GameManagerImpl implements GameManager {
     private List<Integer> traversalY;
     private int maxValue;
     private GameManager.GameStatus status;
-    private boolean tilesMoved;
     private int mergePossible;
 
     /**
@@ -104,7 +103,6 @@ public class GameManagerImpl implements GameManager {
     public void moveTiles(final Direction direction) {
         myScore = 0;
         sortGrid(direction);
-        tilesMoved = false;
         traversalX.forEach(x -> {
             traversalY.forEach(y -> {
                 final var thisPos = new Pair<>(x, y);
@@ -129,7 +127,6 @@ public class GameManagerImpl implements GameManager {
                 }
             });
         });
-        tilesMoved = true;
         grid.values().stream().filter(Objects::nonNull).forEach(t -> t.setMerged(false));
     }
 
@@ -245,11 +242,6 @@ public class GameManagerImpl implements GameManager {
     @Override
     public void quitGame() {
         System.exit(0);
-    }
-
-    @Override
-    public boolean isTileMoved() {
-        return tilesMoved;
     }
 
     @Override

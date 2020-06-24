@@ -59,7 +59,7 @@ public interface GameManager {
      * @return gameStatus
      */
     GameStatus getGameStatus();
-
+    
     /**
      * @return a new random free position
      */
@@ -86,10 +86,5 @@ public interface GameManager {
      * @return if you are lost
      */
     boolean lostControl();
-
-    /**
-     * @return if tile were moved
-     */
-    boolean isTileMoved();
 
 }

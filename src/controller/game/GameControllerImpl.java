@@ -128,25 +128,23 @@ public class GameControllerImpl extends Pane implements GameController {
     public void updateManager(final Pair<Integer, Integer> position) {
         switch (gameMode) {
         case CLASSIC:
-            if (position != null && gameManager.isTileMoved()) {
+            if (position != null) {
                 this.turn = this.turn + 1;
                 gameManager.addNewTile(position);
             }
             gameBoard.updateGridClassic(gameManager.getGrid());
             break;
         case ALTERNATIVE:
-            if (gameManager.isTileMoved()) {
-                this.turn = this.turn + 1;
-                if ((position != null) && (this.turn % FIVE_TURN != 0) && gameManager.isTileMoved()) {
-                    gameManager.addNewTile(position);
-                } else if (position != null && gameManager.isTileMoved()) {
-                    if (tileTurn % 2 == 0) {
-                        this.tileTurn = this.tileTurn + 1;
-                        ((AlternativeManagerImpl) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X0, position);
-                    } else {
-                        this.tileTurn = this.tileTurn + 1;
-                        ((AlternativeManagerImpl) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X2, position);
-                    }
+        	this.turn = this.turn + 1;
+        	if ((position != null) && (this.turn % FIVE_TURN != 0)) {
+        		gameManager.addNewTile(position);
+        	} else if (position != null) {
+        		if (tileTurn % 2 == 0) {
+        			this.tileTurn = this.tileTurn + 1;
+        			((AlternativeManagerImpl) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X0, position);
+        		} else {
+        			this.tileTurn = this.tileTurn + 1;
+        			((AlternativeManagerImpl) gameManager).addAlternativeTile(ALTERNATIVE_TILE_X2, position);
                 }
             }
             ((AlternativeManagerImpl) gameManager).controlAlternativePos();
