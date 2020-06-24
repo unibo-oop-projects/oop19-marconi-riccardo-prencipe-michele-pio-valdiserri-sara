@@ -3,7 +3,7 @@ package game.logics;
 /**
  * This class describe the alternative tile of the game.
  */
-public class AlternativeTile implements TileImpl {
+public class AlternativeTile implements TileI {
 
     private final int value;
     private Pair<Integer, Integer> position;

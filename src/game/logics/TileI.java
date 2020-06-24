@@ -1,6 +1,6 @@
 package game.logics;
 
-public interface TileImpl {
+public interface TileI {
 
     int getValue();
 
