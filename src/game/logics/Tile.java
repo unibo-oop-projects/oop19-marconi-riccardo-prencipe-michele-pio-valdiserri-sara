@@ -26,7 +26,7 @@ public class Tile implements TileI {
     }
 
     /**
-     * This method return a Tile with value '0', this tile is empty.
+     * This method return a Tile with value 0, this tile is empty.
      * 
      * @return Tile
      */
