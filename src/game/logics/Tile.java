@@ -9,7 +9,6 @@ public class Tile implements TileI {
     private static final int TILE2 = 2;
     private static final int TILE4 = 4;
     private static final double LIMIT = 0.3;
-
     private final int value;
     private Pair<Integer, Integer> position;
     private boolean merged;
@@ -60,12 +59,12 @@ public class Tile implements TileI {
         this.position = p;
     }
 
-   @Override
+    @Override
     public void setMerged(final boolean b) {
         merged = b;
     }
 
-   @Override
+    @Override
     public boolean isMerged() {
         return merged;
     }

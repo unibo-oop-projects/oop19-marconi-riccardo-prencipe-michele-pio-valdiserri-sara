@@ -74,13 +74,13 @@ public class GameManagerImpl implements GameManager {
         final Pair<Integer, Integer> position0 = findRandomFreePosition();
         final Tile tile0;
         final Tile tile1;
-        Pair<Integer,Integer> position1 = findRandomFreePosition();
-        while(position0.equals(position1)) {
-        	position1 = findRandomFreePosition();             
+        Pair<Integer, Integer> position1 = findRandomFreePosition();
+        while (position0.equals(position1)) {
+            position1 = findRandomFreePosition();
         }
-        tile0= Tile.newRandomTile();
-        tile1= Tile.newRandomTile();
-        
+        tile0 = Tile.newRandomTile();
+        tile1 = Tile.newRandomTile();
+
         tile0.setPosition(position0);
         tile1.setPosition(position1);
         Arrays.asList(tile0, tile1).stream().filter(Objects::nonNull).forEach(t -> grid.put(t.getPosition(), t));
@@ -202,7 +202,7 @@ public class GameManagerImpl implements GameManager {
 
     @Override
     public Pair<Integer, Integer> findRandomFreePosition() {
-    	final var freePositions = positions.stream().filter(l -> grid.get(l) == null).collect(Collectors.toList());
+        final var freePositions = positions.stream().filter(l -> grid.get(l) == null).collect(Collectors.toList());
         if (freePositions.isEmpty()) {
             return null;
         }
