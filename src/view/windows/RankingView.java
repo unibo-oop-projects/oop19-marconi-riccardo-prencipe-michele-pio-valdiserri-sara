@@ -24,6 +24,8 @@ public class RankingView extends Pane {
     private static final int SCREEN_WIDTH = 900;
     private static final int SCREEN_HEIGTH = 700;
     private static final int CELL_SIZE = 200;
+    private static final int N_OF_COLS = 5;
+    private static final int N_OF_ROWS = 11;
     private final Rectangle background;
     private final RankingManagerImpl rankingM;
     private final Button turnBack;
@@ -68,8 +70,8 @@ public class RankingView extends Pane {
         this.gridPane.setLayoutX((SCREEN_WIDTH / 2) - 325);
         this.gridPane.setLayoutY(150);
         this.gridPane.setAlignment(Pos.CENTER);
-        for (int rows = 0; rows < 11; rows++) {
-            for (int cols = 0; cols < 5; cols++) {
+        for (int rows = 0; rows < N_OF_ROWS; rows++) {
+            for (int cols = 0; cols < N_OF_COLS; cols++) {
                 this.gridPane.add(createCell(rows, cols, this.score), cols, rows);
             }
         }
@@ -84,7 +86,7 @@ public class RankingView extends Pane {
      * @param score
      * @return label
      */
-    private Label createCell(final int rows, final int cols, ArrayList<HighScore> score) {
+    private Label createCell(final int rows, final int cols, final ArrayList<HighScore> score) {
         final Label cell = new Label();
         int r = rows;
         cell.setAlignment(Pos.CENTER);

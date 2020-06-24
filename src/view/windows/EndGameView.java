@@ -7,13 +7,13 @@ public interface EndGameView {
      * 
      * @param score
      */
-    void setWin(final int score);
-    
+    void setWin(int score);
+
     /**
      * This method, contrary to the win, set the scene to 'Game Over' because the
      * user lost the game.
      * 
      * @param score
      */
-    void setLost(final int score);
+    void setLost(int score);
 }

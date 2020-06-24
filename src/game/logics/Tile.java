@@ -4,7 +4,7 @@ package game.logics;
  * This class describe how the tile is made.
  */
 
-public class Tile implements TileI {
+public class Tile implements TileImpl {
 
     private static final int TILE2 = 2;
     private static final int TILE4 = 4;
@@ -45,47 +45,27 @@ public class Tile implements TileI {
         return new Tile(Math.random() < LIMIT ? TILE2 : TILE4);
     }
 
-    /**
-     * This method return the value of the tile.
-     * 
-     * @return value
-     */
+    @Override
     public int getValue() {
         return value;
     }
 
-    /**
-     * This method return the position of the Tile.
-     * 
-     * @return Position
-     */
+    @Override
     public Pair<Integer, Integer> getPosition() {
         return position;
     }
 
-    /**
-     * This method sets the position of the tile inside the grid.
-     *
-     * @param p
-     */
+   @Override
     public void setPosition(final Pair<Integer, Integer> p) {
         this.position = p;
     }
 
-    /**
-     * This method set the merged status of the tile.
-     * 
-     * @param b
-     */
+    @Override
     public void setMerged(final boolean b) {
         merged = b;
     }
 
-    /**
-     * This method return the status of the merge, if is merged or not.
-     * 
-     * @return boolean
-     */
+    @Override
     public boolean isMerged() {
         return merged;
     }

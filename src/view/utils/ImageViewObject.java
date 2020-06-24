@@ -9,15 +9,17 @@ import javafx.scene.image.Image;
 public enum ImageViewObject {
 
     /**
-     * 
+     * 2048 image.
      */
     LOGO("view/images/2048_logo.png"),
+
     /**
-     * 
+     * Image of how to play.
      */
     HTP("view/images/howtoplay.jpg"),
+
     /**
-     * 
+     * Image of 2048.
      */
     IMAGE2048("view/images/2048.png");
 
