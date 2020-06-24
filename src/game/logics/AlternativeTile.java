@@ -35,7 +35,7 @@ public class AlternativeTile implements TileImpl {
     }
 
     @Override
-    public void setMerged(boolean b) {
+    public void setMerged(final boolean b) {
     }
 
     @Override
