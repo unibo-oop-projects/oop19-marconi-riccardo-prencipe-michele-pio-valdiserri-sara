@@ -9,7 +9,7 @@ import javafx.scene.image.Image;
 public enum ImageViewObject {
 
     /**
-     * 2048 image.
+     * Application icon 2048.
      */
     LOGO("view/images/2048_logo.png"),
 

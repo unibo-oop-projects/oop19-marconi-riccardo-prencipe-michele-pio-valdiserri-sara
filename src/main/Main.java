@@ -3,7 +3,7 @@ package main;
 import javafx.application.Application;
 
 /**
- * This class start the game.
+ * This class start the application.
  */
 public class Main {
 
