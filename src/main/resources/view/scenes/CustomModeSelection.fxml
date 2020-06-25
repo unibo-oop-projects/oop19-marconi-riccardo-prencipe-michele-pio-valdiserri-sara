@@ -16,7 +16,7 @@
             <Font name="Ebrima Bold" size="64.0" />
          </font>
       </Label>
-      <Button layoutX="723.0" layoutY="613.0" mnemonicParsing="false" onAction="#pressTBCustom" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: red;" text="TURN BACK">
+      <Button layoutX="723.0" layoutY="613.0" mnemonicParsing="false" onAction="#pressTurnBackCustom" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: red;" text="TURN BACK">
          <font>
             <Font name="Ebrima Bold" size="14.0" />
          </font>
