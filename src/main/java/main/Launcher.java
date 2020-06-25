@@ -7,9 +7,6 @@ import javafx.application.Application;
  */
 public class Launcher {
 
-  private Launcher() {
-  }
-
   /**
    * This method start the game.
    */

@@ -49,7 +49,7 @@ public class EndGameViewImpl extends Pane implements EndGameView {
     this.textFinal.setText("  YOU WIN!\nSCORE: " + score);
     this.textFinal.setBackground(getBackground());
     this.textFinal.setAlignment(Pos.CENTER);
-    this.textFinal.setLayoutX((SCREEN_WIDTH / 2) - 250);
+    this.textFinal.setLayoutX(SCREEN_WIDTH / 2 - 250);
     this.textFinal.setLayoutY(180);
     this.textFinal.getStyleClass().add("game-title");
     this.gameFinish.setOpacity(0.7);
@@ -77,7 +77,7 @@ public class EndGameViewImpl extends Pane implements EndGameView {
     this.txtLogin.setText("INSERT YOUR USERNAME HERE\n       TO SAVE YOUR SCORE:");
     this.txtLogin.setPrefSize(500, 100);
     this.txtLogin.setAlignment(Pos.CENTER);
-    this.txtLogin.setLayoutX((SCREEN_WIDTH / 2) - 250);
+    this.txtLogin.setLayoutX(SCREEN_WIDTH / 2 - 250);
     this.txtLogin.setLayoutY(450);
     switch (this.status) {
       case WIN:
@@ -143,7 +143,7 @@ public class EndGameViewImpl extends Pane implements EndGameView {
   private void insertUsername() {
     textArea.setPrefSize(350, 40);
     textArea.setFont(Font.font(20));
-    textArea.setLayoutX((SCREEN_WIDTH / 2) - 220);
+    textArea.setLayoutX(SCREEN_WIDTH / 2 - 220);
     textArea.setLayoutY(580);
     textArea.setAccessibleText(getAccessibleText());
     this.getChildren().add(textArea);

@@ -198,10 +198,11 @@ public class GameManagerImpl implements GameManager {
 
   @Override
   public Pair<Integer, Integer> findRandomFreePosition() {
+    final Random rnd;
+    rnd = new Random();
     final List<Pair<Integer, Integer>> freePositions = 
         positions.stream().filter(l -> grid.get(l) == null)
         .collect(Collectors.toList());
-    Random rnd = new Random();
     if (freePositions.isEmpty()) {
       return null;
     }

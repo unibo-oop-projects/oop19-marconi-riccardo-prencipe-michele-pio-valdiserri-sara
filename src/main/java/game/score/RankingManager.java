@@ -1,7 +1,7 @@
 package game.score;
 
 import game.logics.GameMode;
-import java.util.ArrayList;
+import java.util.List;
 
 /**
  * This is interface to memorize data in a file.
@@ -45,5 +45,5 @@ public interface RankingManager {
    * 
    * @return
    */
-  ArrayList<HighScore> getHighscore();
+  List<HighScore> getHighscore();
 }

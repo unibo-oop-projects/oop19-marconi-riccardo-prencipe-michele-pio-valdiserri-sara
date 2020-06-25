@@ -11,6 +11,7 @@ import java.net.URLDecoder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.List;
 
 /**
  * This class manipulate the file for the ranking.
@@ -20,8 +21,9 @@ public class RankingManagerImpl implements RankingManager {
 
   private static final int NUM_PLAYER_RANKING = 10;
   private static final String HIGHSCORE_FILE = "scores.dat";
+  private static final String UTF_8 = "UTF-8";
   private static final String SP = File.separator;
-  private ArrayList<HighScore> scores;
+  private List<HighScore> scores;
 
   /**
    * Constructor.
@@ -36,7 +38,7 @@ public class RankingManagerImpl implements RankingManager {
    * Control for the max size of the ranking list.
    */
   private void arrayControl() {
-    ArrayList<HighScore> scores;
+    List<HighScore> scores;
     scores = getScores();
     int size = scores.size();
     final int max = 10;
@@ -46,14 +48,14 @@ public class RankingManagerImpl implements RankingManager {
     }
   }
 
-  private ArrayList<HighScore> getScores() {
+  private List<HighScore> getScores() {
     loadScoreFile();
     return scores;
   }
 
   @Override
-  public void addScore(final String name, 
-      final int score, final GameMode gameMode, final int size) {
+  public void addScore(final String name, final int score, 
+      final GameMode gameMode, final int size) {
     scores.add(new HighScore(name, score, gameMode, size));
     sort();
     if (scores.size() == NUM_PLAYER_RANKING + 1) {
@@ -63,7 +65,7 @@ public class RankingManagerImpl implements RankingManager {
   }
 
   @Override
-  public ArrayList<HighScore> getHighscore() {
+  public List<HighScore> getHighscore() {
     return this.scores;
   }
 
@@ -86,8 +88,8 @@ public class RankingManagerImpl implements RankingManager {
     String jarPath = "";
     String completePath = "";
     try {
-      jarPath = URLDecoder.decode(getClass()
-          .getProtectionDomain().getCodeSource().getLocation().getPath(), "UTF-8");
+      jarPath = URLDecoder.decode(getClass().getProtectionDomain()
+          .getCodeSource().getLocation().getPath(), UTF_8);
     } catch (final UnsupportedEncodingException e1) {
       e1.printStackTrace();
     }
@@ -108,7 +110,7 @@ public class RankingManagerImpl implements RankingManager {
     String completePath = "";
     try {
       jarPath = URLDecoder.decode(getClass()
-          .getProtectionDomain().getCodeSource().getLocation().getPath(), "UTF-8");
+          .getProtectionDomain().getCodeSource().getLocation().getPath(), UTF_8);
     } catch (final UnsupportedEncodingException e1) {
       e1.printStackTrace();
     }
@@ -125,7 +127,7 @@ public class RankingManagerImpl implements RankingManager {
     String jarPath = "";
     try {
       jarPath = URLDecoder.decode(getClass()
-          .getProtectionDomain().getCodeSource().getLocation().getPath(), "UTF-8");
+          .getProtectionDomain().getCodeSource().getLocation().getPath(), UTF_8);
     } catch (final UnsupportedEncodingException e1) {
       e1.printStackTrace();
     }
@@ -155,7 +157,7 @@ public class RankingManagerImpl implements RankingManager {
     String completePath = "";
     try {
       jarPath = URLDecoder.decode(getClass()
-          .getProtectionDomain().getCodeSource().getLocation().getPath(), "UTF-8");
+          .getProtectionDomain().getCodeSource().getLocation().getPath(), UTF_8);
 
     } catch (final UnsupportedEncodingException e1) {
       e1.printStackTrace();

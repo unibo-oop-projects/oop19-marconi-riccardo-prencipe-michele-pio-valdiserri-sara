@@ -1,9 +1,11 @@
 package view.windows;
 
 import game.score.HighScore;
+import game.score.RankingManager;
 import game.score.RankingManagerImpl;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
@@ -29,11 +31,11 @@ public class RankingView extends Pane {
   private static final int N_OF_COLS = 5;
   private static final int N_OF_ROWS = 11;
   private final Rectangle background;
-  private final RankingManagerImpl rankingM;
+  private final RankingManager rankingM;
   private final Button turnBack;
   private final Label title;
   private GridPane gridPane;
-  private final ArrayList<HighScore> score;
+  private final List<HighScore> score;
 
   /**
    * Constructor.
@@ -59,7 +61,7 @@ public class RankingView extends Pane {
     this.title.setAlignment(Pos.CENTER);
     this.title.setPrefSize(500, 75);
     this.title.getStyleClass().add("game-title");
-    this.title.setLayoutX(((SCREEN_WIDTH / 2) - 250));
+    this.title.setLayoutX(SCREEN_WIDTH / 2 - 250);
     this.getChildren().add(this.title);
   }
 
@@ -69,7 +71,7 @@ public class RankingView extends Pane {
   private void createGrid() {
     this.gridPane = new GridPane();
     this.gridPane.setPrefSize(GRID_X, GRID_Y);
-    this.gridPane.setLayoutX((SCREEN_WIDTH / 2) - GRID_X / 2);
+    this.gridPane.setLayoutX(SCREEN_WIDTH / 2 - GRID_X / 2);
     this.gridPane.setLayoutY(150);
     this.gridPane.setAlignment(Pos.CENTER);
     for (int rows = 0; rows < N_OF_ROWS; rows++) {
@@ -84,7 +86,7 @@ public class RankingView extends Pane {
    * This method create the cell of the grid.
    * @return label
    */
-  private Label createCell(final int rows, final int cols, final ArrayList<HighScore> score) {
+  private Label createCell(final int rows, final int cols, final List<HighScore> score) {
     final Label cell = new Label();
     int r = rows;
     cell.setAlignment(Pos.CENTER);

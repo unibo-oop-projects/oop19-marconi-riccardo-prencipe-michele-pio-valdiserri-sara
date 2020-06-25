@@ -79,9 +79,8 @@ public class GameControllerImpl extends Pane implements GameController {
    */
   private void addKeyListener() {
     this.setOnKeyPressed(e -> {
-      if (!isKeyPressed && (status != GameManager.GameStatus.EXIT) 
-          && (status != GameManager.GameStatus.LOST)
-          && (status != GameManager.GameStatus.WIN)) {
+      if (!isKeyPressed && status != GameManager.GameStatus.EXIT && status 
+          != GameManager.GameStatus.LOST && status != GameManager.GameStatus.WIN) {
         isKeyPressed = true;
         switch (e.getCode()) {
           case ESCAPE:

@@ -27,7 +27,7 @@ public class Tile implements TileI {
    * 
    * @return Tile
    */
-  static Tile empty() {
+  public static Tile empty() {
     return new Tile(0);
   }
 
