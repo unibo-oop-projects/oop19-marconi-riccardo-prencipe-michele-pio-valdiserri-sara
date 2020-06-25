@@ -39,7 +39,7 @@ public class SceneLoader extends Application {
   private void showGame() throws IOException {
     Parent root;
     final FXMLLoader loader = new FXMLLoader();
-    loader.setLocation((getClass().getResource(FXMLPath.MAINMENU.getPath())));
+    loader.setLocation(getClass().getResource(FXMLPath.MAINMENU.getPath()));
     root = loader.load();
     primaryStage.setScene(new Scene(root));
     primaryStage.show();

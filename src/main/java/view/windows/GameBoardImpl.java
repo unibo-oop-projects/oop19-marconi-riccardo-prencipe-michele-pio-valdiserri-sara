@@ -40,8 +40,8 @@ public class GameBoardImpl extends Pane implements GameBoard {
   private final Label movePoints;
   private final Rectangle background;
   private Group gridGroup;
-  private VBox vBox;
-  private HBox hBottom;
+  private VBox verticalBox;
+  private HBox horizontalBottom;
   private HBox scoreGroup;
   private final Button turnBack;
   private final Button reset;
@@ -237,7 +237,7 @@ public class GameBoardImpl extends Pane implements GameBoard {
    */
   private void createGrid() {
     this.gridGroup = new Group();
-    this.vBox = new VBox();
+    this.verticalBox = new VBox();
     for (int i = 0; i < gridSize; i++) {
       for (int j = 0; j < gridSize; j++) {
         gridGroup.getChildren().add(createCell(j, i));
@@ -247,32 +247,32 @@ public class GameBoardImpl extends Pane implements GameBoard {
     this.gridGroup.setLayoutX(5);
     this.gridGroup.setLayoutY(5);
 
-    this.hBottom = new HBox();
-    this.hBottom.setMinSize(450, 450);
-    this.hBottom.setPrefSize(450, 450);
-    this.hBottom.setMaxSize(450, 450);
-    this.hBottom.getChildren().add(gridGroup);
+    this.horizontalBottom = new HBox();
+    this.horizontalBottom.setMinSize(450, 450);
+    this.horizontalBottom.setPrefSize(450, 450);
+    this.horizontalBottom.setMaxSize(450, 450);
+    this.horizontalBottom.getChildren().add(gridGroup);
 
-    this.vBox.getChildren().add(hBottom);
-    this.vBox.setLayoutX((SCREEN_WIDTH - cellSize * gridSize) / 2 - 6);
+    this.verticalBox.getChildren().add(horizontalBottom);
+    this.verticalBox.setLayoutX((SCREEN_WIDTH - cellSize * gridSize) / 2 - 6);
 
     switch (gridSize) {
       case SIZE_4:
-        vBox.setLayoutY(236);
+        verticalBox.setLayoutY(236);
         break;
       case SIZE_5:
-        vBox.setLayoutY(185);
+        verticalBox.setLayoutY(185);
         break;
       case SIZE_6:
-        vBox.setLayoutY(180);
+        verticalBox.setLayoutY(180);
         break;
       case SIZE_7:
-        vBox.setLayoutY(172);
+        verticalBox.setLayoutY(172);
         break;
       default:
         break;
     }
-    this.getChildren().add(this.vBox);
+    this.getChildren().add(this.verticalBox);
   }
 
   /**

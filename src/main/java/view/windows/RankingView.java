@@ -4,7 +4,6 @@ import game.score.HighScore;
 import game.score.RankingManager;
 import game.score.RankingManagerImpl;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
