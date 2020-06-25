@@ -9,20 +9,16 @@ import javafx.scene.control.Label;
  */
 public class TileView extends Label {
 
-    /**
-     * Constructor.
-     * 
-     * @param tile
-     * @param squareSize
-     * @param gridSize
-     */
-    public TileView(final Tile tile, final int squareSize, final int gridSize) {
-        this.setMinSize(squareSize, squareSize);
-        this.setMaxSize(squareSize, squareSize);
-        this.setPrefSize(squareSize, squareSize);
-        this.setAlignment(Pos.CENTER);
-        final int value = tile.getValue();
-        this.setText(Integer.toString(value));
-        this.getStyleClass().addAll("game-label", "game-tile-" + value + "-" + gridSize);
-    }
+  /**
+   * Constructor.
+   */
+  public TileView(final Tile tile, final int squareSize, final int gridSize) {
+    this.setMinSize(squareSize, squareSize);
+    this.setMaxSize(squareSize, squareSize);
+    this.setPrefSize(squareSize, squareSize);
+    this.setAlignment(Pos.CENTER);
+    final int value = tile.getValue();
+    this.setText(Integer.toString(value));
+    this.getStyleClass().addAll("game-label", "game-tile-" + value + "-" + gridSize);
+  }
 }
