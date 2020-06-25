@@ -14,56 +14,39 @@ import view.windows.RankingView;
  */
 public class MenuController {
 
-    /**
-     * Field of the scene's panel.
-     */
-    @FXML
-    private Pane rootPane;
+  /**
+   * Field of the scene's panel.
+   */
+  @FXML
+  private Pane rootPane;
 
-    /**
-     * This method allows to turn to how to play window.
-     * 
-     * @param event
-     * @throws IOException
-     */
-    @FXML
-    private void pressHowToPlay(final ActionEvent event) throws IOException {
-        this.rootPane.getChildren().clear();
-        final Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.HOWTOPLAY.getPath()));
-        this.rootPane.getChildren().add(root);
-    }
+  /**
+   * This method allows to turn to how to play window.
+   */
+  @FXML
+  private void pressHowToPlay(final ActionEvent event) throws IOException {
+    this.rootPane.getChildren().clear();
+    final Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.HOWTOPLAY.getPath()));
+    this.rootPane.getChildren().add(root);
+  }
 
-    /**
-     * This method allows to turn to start game window.
-     * 
-     * @param event
-     * @throws IOException
-     */
-    @FXML
-    private void pressModeSelection(final ActionEvent event) throws IOException {
-        this.rootPane.getChildren().clear();
-        final Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
-        this.rootPane.getChildren().add(root);
-    }
+  /**
+   * This method allows to turn to start game window.
+   */
+  @FXML
+  private void pressModeSelection(final ActionEvent event) throws IOException {
+    this.rootPane.getChildren().clear();
+    final Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
+    this.rootPane.getChildren().add(root);
+  }
 
-    /**
-     * This method allows to turn to ranking window.
-     * 
-     * @param event
-     * @throws IOException
-     */
-    @FXML
-    private void pressRanking(final ActionEvent event) throws IOException {
-        this.rootPane.getChildren().clear();
-        final Parent root = new RankingView();
-        this.rootPane.getChildren().add(root);
-    }
-
-    /**
-     * This method initialize a root pane if it doesn't exist.
-     */
-    @FXML
-    private void initialize() {
-        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'HowToPlay.fxml'.";
-    }
+  /**
+   * This method allows to turn to ranking window.
+   */
+  @FXML
+  private void pressRanking(final ActionEvent event) throws IOException {
+    this.rootPane.getChildren().clear();
+    final Parent root = new RankingView();
+    this.rootPane.getChildren().add(root);
+  }
 }

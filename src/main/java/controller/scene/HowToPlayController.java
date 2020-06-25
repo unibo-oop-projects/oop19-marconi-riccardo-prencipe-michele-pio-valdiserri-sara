@@ -13,30 +13,19 @@ import view.utils.FXMLPath;
  */
 public class HowToPlayController {
 
-    /**
-     * Field of the scene's panel.
-     */
-    @FXML
-    private BorderPane rootPane;
+  /**
+   * Field of the scene's panel.
+   */
+  @FXML
+  private BorderPane rootPane;
 
-    /**
-     * This method allows to turn back to main menu.
-     * 
-     * @param event
-     * @throws IOException
-     */
-    @FXML
-    private void pressTurnBackHTP(final ActionEvent event) throws IOException {
-        this.rootPane.getChildren().clear();
-        final Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
-        this.rootPane.getChildren().add(root);
-    }
-
-    /**
-     * This method initialize a root pane if it doesn't exist.
-     */
-    @FXML
-    private void initialize() {
-        assert rootPane != null : "fx:id=\"rootPane\" was not injected: check your FXML file 'HowToPlay.fxml'.";
-    }
+  /**
+   * This method allows to turn back to main menu.
+   */
+  @FXML
+  private void pressTurnBackHowToPlay(final ActionEvent event) throws IOException {
+    this.rootPane.getChildren().clear();
+    final Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MAINMENU.getPath()));
+    this.rootPane.getChildren().add(root);
+  }
 }
