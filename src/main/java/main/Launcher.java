@@ -7,12 +7,13 @@ import javafx.application.Application;
  */
 public class Launcher {
 
-    /**
-     * This method start the game.
-     * 
-     * @param args of method
-     */
-    public static void main(final String[] args) {
-        Application.launch(view.sceneLoader.SceneLoader.class, args);
-    }
+  private Launcher() {
+  }
+
+  /**
+   * This method start the game.
+   */
+  public static void main(final String[] args) {
+    Application.launch(view.sceneLoader.SceneLoader.class, args);
+  }
 }

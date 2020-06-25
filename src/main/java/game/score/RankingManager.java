@@ -1,8 +1,7 @@
 package game.score;
 
-import java.util.ArrayList;
-
 import game.logics.GameMode;
+import java.util.ArrayList;
 
 /**
  * This is interface to memorize data in a file.
@@ -10,42 +9,41 @@ import game.logics.GameMode;
  */
 public interface RankingManager {
 
-    /**
-     * This method add a score.
-     * 
-     * @param name
-     * @param score
-     * @param gameMode
-     * @param size
-     */
-    void addScore(String name, int score, GameMode gameMode, int size);
+  /**
+   * This method add a score.
+   */
+  void addScore(String name, int score, GameMode gameMode, int size);
 
-    /**
-     * 
-     * @param i
-     * @return the name at position i
-     */
-    String getNameAtPosition(int i);
+  /**
+   * This method return the name at position i.
+   * 
+   * @return name
+   */
+  String getNameAtPosition(int i);
 
-    /**
-     * @param i
-     * @return the score at position i
-     */
-    int getScoreAtPosition(int i);
+  /**
+   * This method return the score at position i.
+   * 
+   * @return score
+   */
+  int getScoreAtPosition(int i);
 
-    /**
-     * Clear the file.
-     */
-    void clear();
+  /**
+   * Clear the file.
+   */
+  void clear();
 
-    /**
-     * @return if the file is present
-     */
-    boolean isPresent();
+  /**
+   * This method return true if the file is present.
+   * 
+   * @return boolean
+   */
+  boolean isPresent();
 
-    /**
-     * @return the array list of all scores
-     */
-    ArrayList<HighScore> getHighscore();
-
+  /**
+   * This method return the array list of all scores.
+   * 
+   * @return
+   */
+  ArrayList<HighScore> getHighscore();
 }

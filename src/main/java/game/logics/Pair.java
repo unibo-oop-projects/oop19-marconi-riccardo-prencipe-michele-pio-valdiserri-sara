@@ -1,79 +1,82 @@
 package game.logics;
 
 /**
- * A standard generic Pair<X,Y>, with getters, hashCode, offset(how far is a
+ * A standard generic Pair (X,Y), 
+ * with getters, hashCode, offset(how far is a
  * pair in some direction), equals, and toString well implemented.
- *
- * @param <X>
- * @param <Y>
  */
 public class Pair<X, Y> {
 
-    private final X x;
-    private final Y y;
+  private final X x;
+  private final Y y;
 
-    public Pair(final X x, final Y y) {
-        super();
-        this.x = x;
-        this.y = y;
-    }
+  /**
+   * Constructor.
+   */
+  public Pair(final X x, final Y y) {
+    super();
+    this.x = x;
+    this.y = y;
+  }
 
-    /**
-     * @param direction
-     * @return Pair<Integer,Integer>
-     */
-    public Pair<Integer, Integer> offset(final Direction direction) {
-        return new Pair<>((int) x + direction.getX(), (int) y + direction.getY());
-    }
+  /**
+   * This method return a new position in a direction.
+   * @return Pair(Integer,Integer)
+   */
+  public Pair<Integer, Integer> offset(final Direction direction) {
+    return new Pair<>((int) x + direction.getX(), (int) y + direction.getY());
+  }
 
-    /**
-     * @return x
-     */
-    public X getX() {
-        return x;
-    }
+  /**
+   * This method return the x.
+   * @return x
+   */
+  public X getX() {
+    return x;
+  }
 
-    /**
-     * @return y
-     */
-    public Y getY() {
-        return y;
-    }
+  /**
+   * This method return the y.
+   * @return y
+   */
+  public Y getY() {
+    return y;
+  }
 
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((x == null) ? 0 : x.hashCode());
-        result = prime * result + ((y == null) ? 0 : y.hashCode());
-        return result;
-    }
+  @Override
+  public int hashCode() {
+    final int prime = 31;
+    int result = 1;
+    result = prime * result + ((x == null) ? 0 : x.hashCode());
+    result = prime * result + ((y == null) ? 0 : y.hashCode());
+    return result;
+  }
 
-    @SuppressWarnings("rawtypes")
-    @Override
-    public boolean equals(final Object obj) {
-        if (this == obj)
-            return true;
-        if (obj == null)
-            return false;
-        if (getClass() != obj.getClass())
-            return false;
-        Pair other = (Pair) obj;
-        if (x == null) {
-            if (other.x != null)
-                return false;
-        } else if (!x.equals(other.x))
-            return false;
-        if (y == null) {
-            if (other.y != null)
-                return false;
-        } else if (!y.equals(other.y))
-            return false;
-        return true;
-    }
+  @SuppressWarnings("rawtypes")
+  @Override
+  public boolean equals(final Object obj) {
+    if (this == obj)
+      return true;
+    if (obj == null)
+      return false;
+    if (getClass() != obj.getClass())
+      return false;
+    Pair other = (Pair) obj;
+    if (x == null) {
+      if (other.x != null)
+        return false;
+    } else if (!x.equals(other.x))
+      return false;
+    if (y == null) {
+      if (other.y != null)
+        return false;
+    } else if (!y.equals(other.y))
+      return false;
+    return true;
+  }
 
-    @Override
-    public String toString() {
-        return "Pair [x=" + x + ", y=" + y + "]";
-    }
+  @Override
+  public String toString() {
+    return "Pair [x=" + x + ", y=" + y + "]";
+  }
 }

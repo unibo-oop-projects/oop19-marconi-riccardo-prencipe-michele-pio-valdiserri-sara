@@ -8,31 +8,32 @@ import javafx.scene.image.Image;
  */
 public enum ImageViewObject {
 
-    /**
-     * Application icon 2048.
-     */
-    LOGO("view/images/2048_logo.png"),
+  /**
+   * Application icon 2048.
+   */
+  LOGO("view/images/2048_logo.png"),
 
-    /**
-     * Image of how to play.
-     */
-    HTP("view/images/howtoplay.jpg"),
+  /**
+   * Image of how to play.
+   */
+  HTP("view/images/howtoplay.jpg"),
 
-    /**
-     * Image of 2048.
-     */
-    IMAGE2048("view/images/2048.png");
+  /**
+   * Image of 2048.
+   */
+  IMAGE2048("view/images/2048.png");
 
-    private Image image;
+  private Image image;
 
-    ImageViewObject(final String name) {
-        this.image = new Image(this.getClass().getClassLoader().getResourceAsStream(name));
-    }
+  ImageViewObject(final String name) {
+    this.image = new Image(this.getClass().getClassLoader().getResourceAsStream(name));
+  }
 
-    /**
-     * @return {@link Image}
-     */
-    public Image getImage() {
-        return this.image;
-    }
+  /**
+   * This method return an image.
+   * @return {@link Image}
+   */
+  public Image getImage() {
+    return this.image;
+  }
 }
