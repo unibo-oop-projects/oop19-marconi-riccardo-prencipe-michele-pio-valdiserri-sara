@@ -79,8 +79,9 @@ public class GameControllerImpl extends Pane implements GameController {
    */
   private void addKeyListener() {
     this.setOnKeyPressed(e -> {
-      if (!isKeyPressed && status != GameManager.GameStatus.EXIT && status 
-          != GameManager.GameStatus.LOST && status != GameManager.GameStatus.WIN) {
+      if (!isKeyPressed && status 
+          != GameManager.GameStatus.EXIT && status != GameManager.GameStatus.LOST
+          && status != GameManager.GameStatus.WIN) {
         isKeyPressed = true;
         switch (e.getCode()) {
           case ESCAPE:
@@ -98,8 +99,9 @@ public class GameControllerImpl extends Pane implements GameController {
           case W:
             move(Direction.UP);
             break;
-          default: System.out.println("Tasto errato: "
-              + e.getCode() + " usa 'A' 'W' 'S' 'D' per muovere la griglia");
+          default:
+            System.out.println("Tasto errato: " 
+                + e.getCode() + " usa 'A' 'W' 'S' 'D' per muovere la griglia");
         }
       }
     });
@@ -133,7 +135,7 @@ public class GameControllerImpl extends Pane implements GameController {
         break;
       case ALTERNATIVE:
         this.turn = this.turn + 1;
-        if ((position != null) && (this.turn % FIVE_TURN != 0)) {
+        if (position != null && this.turn % FIVE_TURN != 0) {
           gameManager.addNewTile(position);
         } else if (position != null) {
           if (tileTurn % 2 == 0) {

@@ -31,6 +31,7 @@ public enum ImageViewObject {
 
   /**
    * This method return an image.
+   * 
    * @return {@link Image}
    */
   public Image getImage() {

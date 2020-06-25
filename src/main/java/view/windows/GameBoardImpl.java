@@ -155,8 +155,7 @@ public class GameBoardImpl extends Pane implements GameBoard {
     this.scoreGroup.setMinSize(240, 100);
     this.scoreGroup.setPrefSize(240, 100);
     this.scoreGroup.setMaxSize(240, 100);
-
-    this.scoreGroup.setLayoutX((SCREEN_WIDTH / 2) - 145);
+    this.scoreGroup.setLayoutX(SCREEN_WIDTH / 2 - 145);
     this.scoreGroup.setLayoutY(100);
     this.score.setText("SCORE:");
     this.score.setAlignment(Pos.CENTER_RIGHT);

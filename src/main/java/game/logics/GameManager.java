@@ -39,12 +39,14 @@ public interface GameManager {
 
   /**
    * This method the score update.
+   * 
    * @return score
    */
   int getScore();
 
   /**
    * This method grid with updated positions.
+   * 
    * @return grid
    */
   Map<Pair<Integer, Integer>, Tile> getGrid();
@@ -58,6 +60,7 @@ public interface GameManager {
 
   /**
    * This method return a new random free position.
+   * 
    * @return position
    */
   Pair<Integer, Integer> findRandomFreePosition();
@@ -69,18 +72,21 @@ public interface GameManager {
 
   /**
    * This method if a tile is merge able.
+   * 
    * @return boolean
    */
   boolean isMergeable(Pair<Integer, Integer> thisPos, Pair<Integer, Integer> nextPosition);
 
   /**
    * This method return true if you have won.
-   * @return  boolean
+   * 
+   * @return boolean
    */
   boolean winControl();
 
   /**
    * This method return true if you have lost.
+   * 
    * @return boolean
    */
   boolean lostControl();
