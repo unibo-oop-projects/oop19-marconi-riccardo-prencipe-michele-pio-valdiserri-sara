@@ -12,7 +12,7 @@ public class AlternativeTileView extends Label {
     /**
      * Constructor.
      * 
-     * @param at
+     * @param AlternativeTile
      */
     public AlternativeTileView(final AlternativeTile at) {
         this.setMinSize(90, 90);

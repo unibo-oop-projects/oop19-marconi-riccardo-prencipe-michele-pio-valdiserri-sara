@@ -1,12 +1,12 @@
 #SpotBugs User Preferences
-#Wed Jun 10 15:58:55 CEST 2020
+#Wed Nov 06 11:52:37 CET 2019
 detectorExplicitSerialization=ExplicitSerialization|true
 detectorMultithreadedInstanceAccess=MultithreadedInstanceAccess|true
 detectorConfusionBetweenInheritedAndOuterMethod=ConfusionBetweenInheritedAndOuterMethod|true
 detectorWrongMapIterator=WrongMapIterator|true
 detectorUnnecessaryMath=UnnecessaryMath|true
 detectorUselessSubclassMethod=UselessSubclassMethod|false
-filter_settings=Medium|BAD_PRACTICE,CORRECTNESS,EXPERIMENTAL,I18N,MALICIOUS_CODE,MT_CORRECTNESS,PERFORMANCE,SECURITY,STYLE|false|15
+filter_settings=Low|BAD_PRACTICE,CORRECTNESS,EXPERIMENTAL,I18N,MALICIOUS_CODE,MT_CORRECTNESS,PERFORMANCE,SECURITY,STYLE|false|16
 detectorURLProblems=URLProblems|true
 detectorIteratorIdioms=IteratorIdioms|true
 detectorMutableEnum=MutableEnum|true
@@ -110,18 +110,19 @@ detectorOptionalReturnNull=OptionalReturnNull|true
 detectorStartInConstructor=StartInConstructor|true
 detectorFindUnsatisfiedObligation=FindUnsatisfiedObligation|true
 detectorRedundantConditions=RedundantConditions|true
-effort=default
+effort=max
 detectorRedundantInterfaces=RedundantInterfaces|true
 detectorDuplicateBranches=DuplicateBranches|true
 detectorCheckTypeQualifiers=CheckTypeQualifiers|true
 detectorComparatorIdiom=ComparatorIdiom|true
 detectorFindBadCast2=FindBadCast2|true
 detectorFindMismatchedWaitOrNotify=FindMismatchedWaitOrNotify|true
+excludefilter0=config/spotbugs/excludes.xml|true
 detectorBadResultSetAccess=BadResultSetAccess|true
 detectorIncompatMask=IncompatMask|true
 detectorCovariantArrayAssignment=CovariantArrayAssignment|false
 detectorDumbMethodInvocations=DumbMethodInvocations|true
-run_at_full_build=false
+run_at_full_build=true
 detectorStaticCalendarDetector=StaticCalendarDetector|true
 detectorUncallableMethodOfAnonymousClass=UncallableMethodOfAnonymousClass|true
 detectorVarArgsProblems=VarArgsProblems|true
@@ -137,6 +138,6 @@ detectorFindPuzzlers=FindPuzzlers|true
 detectorCallToUnsupportedMethod=CallToUnsupportedMethod|false
 detectorSuperfluousInstanceOf=SuperfluousInstanceOf|true
 detectorReadReturnShouldBeChecked=ReadReturnShouldBeChecked|true
-detector_threshold=2
+detector_threshold=3
 detectorPublicSemaphores=PublicSemaphores|false
 detectorDumbMethods=DumbMethods|true
