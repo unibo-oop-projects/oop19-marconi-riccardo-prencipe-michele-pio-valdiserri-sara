@@ -5,7 +5,7 @@ import javafx.application.Application;
 /**
  * This class start the application.
  */
-public class Main {
+public class Launcher {
 
     /**
      * This method start the game.
